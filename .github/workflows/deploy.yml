@@ -32,8 +32,12 @@ jobs:
           VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_URL }}
 
       # Host firewall blocks FTP (21) and HTTPS (443) from GitHub runners.
-      # Port 2083 (cPanel) is reachable, so we upload a tarball of dist/
-      # through the UAPI File Manager and extract it into the docroot.
+      # Port 2083 (cPanel) is reachable, so deploys go through the UAPI
+      # File Manager. This host's cPanel has no Cron module and
+      # Fileman::fileop extract does not overwrite, so instead of a tarball
+      # we upload each built file directly (upload_files supports
+      # overwrite). Old hashed assets in assets/ are left behind —
+      # harmless since filenames are content-hashed.
       # Required secrets: CPANEL_USERNAME, CPANEL_API_TOKEN
       # (cPanel > Manage API Tokens). FTP_HOST and FTP_PATH are reused.
       - name: Deploy via cPanel UAPI (port 2083)
@@ -51,50 +55,32 @@ jobs:
           REL="${REL#/}"; REL="${REL%/}"
           echo "Deploying to $DEPLOY_DIR (relative: $REL) on $HOST"
 
-          # Note: Fileman::fileop extract does NOT overwrite existing files,
-          # and 443 is blocked from runners — so extraction runs via a
-          # one-shot cron job added through the UAPI (tar overwrites).
           check() { echo "$1"; echo "$1" | grep -q '"status":1' || { echo "API call FAILED"; exit 1; }; }
 
-          tar -C dist -czf /tmp/deploy.tar.gz .
-
-          echo "== upload tarball =="
-          resp=$(curl -sfS -H "$AUTH" \
-            "https://$HOST:2083/execute/Fileman/upload_files?dir=$REL&overwrite=1" \
-            -F "file-0=@/tmp/deploy.tar.gz;filename=deploy.tar.gz")
-          check "$resp"
-
-          echo "== schedule extract via cron =="
-          resp=$(curl -sfS -G -H "$AUTH" "https://$HOST:2083/execute/Cron/add_line" \
-            --data-urlencode "command=cd ~/$REL && tar xzf deploy.tar.gz && rm -f deploy.tar.gz" \
-            --data-urlencode "minute=*" --data-urlencode "hour=*" \
-            --data-urlencode "day=*" --data-urlencode "month=*" \
-            --data-urlencode "weekday=*")
-          check "$resp"
-
-          echo "== wait for cron to extract (up to ~2 min) =="
-          for i in 1 2; do
-            sleep 75
-            files=$(curl -sfS -H "$AUTH" \
-              "https://$HOST:2083/execute/Fileman/list_files?dir=$REL&types=file")
-            echo "$files" | grep -q deploy.tar.gz || break
-          done
-          echo "$files" | grep -q deploy.tar.gz \
-            && { echo "tarball still present — extract did not run"; exit 1; }
-          echo "extract done (tarball removed by cron)"
-
-          echo "== remove cron line =="
-          list=$(curl -sfS -H "$AUTH" "https://$HOST:2083/execute/Cron/list_cron")
-          LN=$(echo "$list" | jq -r '.data | .. | objects
-                | select(.command? and (.command | contains("deploy.tar.gz")))
-                | .line_number' | head -1)
-          if [ -n "$LN" ]; then
+          # upload_files puts all files into a single `dir`, so batch each
+          # request by target directory (sorting on the "dir<TAB>path" key
+          # keeps files from the same directory contiguous).
+          echo "== upload dist/ files (batched by directory) =="
+          outdir=""; i=0; args=()
+          flush() {
+            [ "$i" -eq 0 ] && return 0
+            if [ "$outdir" = "." ]; then dir="$REL"; else dir="$REL/$outdir"; fi
             resp=$(curl -sfS -H "$AUTH" \
-              "https://$HOST:2083/execute/Cron/remove_line?line_number=$LN")
-            echo "$resp"
-          else
-            echo "cron line not found — check cPanel > Cron Jobs manually"
-          fi
+              "https://$HOST:2083/execute/Fileman/upload_files?dir=$dir&overwrite=1" \
+              "${args[@]}")
+            check "$resp"
+            i=0; args=()
+          }
+          while IFS=$'\t' read -r d f; do
+            [ "$d" != "$outdir" ] && { flush; outdir="$d"; }
+            args+=(-F "file-$i=@dist/$f"); i=$((i+1))
+          done < <(
+            (cd dist && find . -type f | sed 's|^\./||') \
+            | awk -F/ '{ if (NF>1) { d=$0; sub("/[^/]+$","",d) } else d="."
+                         print d "\t" $0 }' | sort
+          )
+          flush
+          echo "upload complete"
 
 # ────────────────────────────────────────────────────────────────────────────
 # NOTES:
