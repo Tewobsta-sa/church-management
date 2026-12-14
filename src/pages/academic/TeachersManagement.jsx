@@ -16,7 +16,6 @@ import {
   HelpCircle,
 } from "lucide-react";
 import { teacherService } from "../../services/teacherService";
-import { sectionService } from "../../services/sectionService";
 import { useAuth } from "../../context/AuthContext";
 import { useFeedback } from "../../context/FeedbackContext";
 
@@ -35,6 +34,7 @@ export default function TeachersManagement() {
   const [formData, setFormData] = useState({
     name: "",
     username: "",
+    email: "",
     password: "",
     password_confirmation: "",
     security_question: "What was the name of your first school?",
@@ -71,6 +71,7 @@ export default function TeachersManagement() {
       setFormData({
         name: teacher.name,
         username: teacher.username,
+        email: teacher.email || "",
         password: "",
         password_confirmation: "",
         security_question:
@@ -84,6 +85,7 @@ export default function TeachersManagement() {
       setFormData({
         name: "",
         username: "",
+        email: "",
         password: "",
         password_confirmation: "",
         security_question: "What was the name of your first school?",
@@ -321,6 +323,23 @@ export default function TeachersManagement() {
                       placeholder="username"
                       disabled={selectedTeacher}
                     />
+                  </div>
+                  <div>
+                    <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5 ml-1">
+                      Email <span className="normal-case font-medium">(optional)</span>
+                    </label>
+                    <input
+                      type="email"
+                      className="w-full px-4 py-3 bg-white border border-slate-200 rounded-2xl outline-none focus:border-brand-500 transition-all font-bold text-slate-700 placeholder:font-medium placeholder:opacity-50 shadow-sm"
+                      value={formData.email}
+                      onChange={(e) =>
+                        setFormData({ ...formData, email: e.target.value })
+                      }
+                      placeholder="teacher@example.com"
+                    />
+                    <p className="mt-1 ml-1 text-[11px] text-slate-400">
+                      If provided, the teacher receives their login details by email.
+                    </p>
                   </div>
                   <div>
                     <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5 ml-1">
