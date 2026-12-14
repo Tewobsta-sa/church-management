@@ -31,18 +31,56 @@ jobs:
         env:
           VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_URL }}
 
-      # Upload the static bundle into the frontend's docroot
-      # (e.g. /home/cpaneluser/public_html/ or a subdomain directory).
-      - name: Deploy via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.3
-        with:
-          server: ${{ secrets.FTP_HOST }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ${{ secrets.FTP_PATH }} # e.g. /home/cpaneluser/public_html/ — must end with '/'
-          local-dir: ./dist/
-          exclude: |
-            **/.git*
+      # Host firewall blocks FTP (21) and HTTPS (443) from GitHub runners.
+      # Port 2083 (cPanel) is reachable, so deploys go through the UAPI
+      # File Manager. This host's cPanel has no Cron module and
+      # Fileman::fileop extract does not overwrite, so instead of a tarball
+      # we upload each built file directly (upload_files supports
+      # overwrite). Old hashed assets in assets/ are left behind —
+      # harmless since filenames are content-hashed.
+      # Required secrets: CPANEL_USERNAME, CPANEL_API_TOKEN
+      # (cPanel > Manage API Tokens). FTP_HOST and FTP_PATH are reused.
+      - name: Deploy via cPanel UAPI (port 2083)
+        env:
+          CPANEL_HOST: ${{ secrets.FTP_HOST }}
+          CPANEL_USER: ${{ secrets.CPANEL_USERNAME }}
+          CPANEL_TOKEN: ${{ secrets.CPANEL_API_TOKEN }}
+          DEPLOY_DIR: ${{ secrets.FTP_PATH }} # e.g. /home/cpaneluser/public_html/
+        run: |
+          set -euo pipefail
+          AUTH="Authorization: cpanel $CPANEL_USER:$CPANEL_TOKEN"
+          HOST="$(echo "$CPANEL_HOST" | tr -d '[:space:]')"
+          HOST="${HOST#*://}"; HOST="${HOST%%/*}"; HOST="${HOST%%:*}"
+          REL="${DEPLOY_DIR#/home/*/}"
+          REL="${REL#/}"; REL="${REL%/}"
+          echo "Deploying to $DEPLOY_DIR (relative: $REL) on $HOST"
+
+          check() { echo "$1"; echo "$1" | grep -q '"status":1' || { echo "API call FAILED"; exit 1; }; }
+
+          # upload_files puts all files into a single `dir`, so batch each
+          # request by target directory (sorting on the "dir<TAB>path" key
+          # keeps files from the same directory contiguous).
+          echo "== upload dist/ files (batched by directory) =="
+          outdir=""; i=0; args=()
+          flush() {
+            [ "$i" -eq 0 ] && return 0
+            if [ "$outdir" = "." ]; then dir="$REL"; else dir="$REL/$outdir"; fi
+            resp=$(curl -sfS -H "$AUTH" \
+              "https://$HOST:2083/execute/Fileman/upload_files?dir=$dir&overwrite=1" \
+              "${args[@]}")
+            check "$resp"
+            i=0; args=()
+          }
+          while IFS=$'\t' read -r d f; do
+            [ "$d" != "$outdir" ] && { flush; outdir="$d"; }
+            args+=(-F "file-$i=@dist/$f"); i=$((i+1))
+          done < <(
+            (cd dist && find . -type f | sed 's|^\./||') \
+            | awk -F/ '{ if (NF>1) { d=$0; sub("/[^/]+$","",d) } else d="."
+                         print d "\t" $0 }' | sort
+          )
+          flush
+          echo "upload complete"
 
 # ────────────────────────────────────────────────────────────────────────────
 # NOTES:

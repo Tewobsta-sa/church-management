@@ -22,6 +22,8 @@ export default defineConfig({
   },
   build: {
     chunkSizeWarningLimit: 1500,
+    // Never ship source maps — keeps the minified bundle opaque in DevTools.
+    sourcemap: false,
     rollupOptions: {
       output: {
         // Keep react/router in a stable vendor chunk so repeat visitors
