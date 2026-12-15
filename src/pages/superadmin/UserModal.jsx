@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { X, Save, UserPlus } from "lucide-react";
+import { X, Save, UserPlus, Check, Circle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useFeedback } from "../../context/FeedbackContext";
 
@@ -68,12 +68,53 @@ export default function UserModal({
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  const passwordRules = [
+    { test: (p) => p.length >= 8, label: t("users.modal.pwRuleLength") },
+    { test: (p) => /[a-z]/.test(p) && /[A-Z]/.test(p), label: t("users.modal.pwRuleCase") },
+    { test: (p) => /\d/.test(p), label: t("users.modal.pwRuleNumber") },
+  ];
+  const unmetRules = passwordRules.filter((r) => !r.test(formData.password));
+  const passwordEntered = formData.password.length > 0;
+  const confirmationEntered = formData.password_confirmation.length > 0;
+  const passwordsMatch = formData.password === formData.password_confirmation;
+
+  const passwordChecklist = passwordEntered && (
+    <ul className="mt-2 space-y-1">
+      {passwordRules.map((rule) => {
+        const ok = rule.test(formData.password);
+        return (
+          <li
+            key={rule.label}
+            className={`flex items-center gap-1.5 text-xs ${ok ? "text-emerald-600" : "text-slate-400"}`}
+          >
+            {ok ? <Check className="w-3.5 h-3.5" /> : <Circle className="w-3.5 h-3.5" />}
+            {rule.label}
+          </li>
+        );
+      })}
+    </ul>
+  );
+
+  const matchHint = confirmationEntered && (
+    <p className={`mt-1 text-xs ${passwordsMatch ? "text-emerald-600" : "text-red-500"}`}>
+      {passwordsMatch ? t("users.modal.passwordsMatch") : t("users.modal.passwordsMismatch")}
+    </p>
+  );
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (formData.password && formData.password !== formData.password_confirmation) {
-      notify(t("users.modal.passwordsMismatch"), "error");
-      return;
+    // On create both fields are required; on edit a blank password keeps
+    // the current one, so only validate when something was typed.
+    if (formData.password || formData.password_confirmation) {
+      if (!passwordsMatch) {
+        notify(t("users.modal.passwordsMismatch"), "error");
+        return;
+      }
+      if (unmetRules.length > 0) {
+        notify(t("users.modal.pwRequirements"), "error");
+        return;
+      }
     }
 
     setIsSubmitting(true);
@@ -81,8 +122,11 @@ export default function UserModal({
       await onSave(formData, isEdit ? user.id : null);
       onClose();
     } catch (err) {
-      console.log(err.response);
-      notify(err.response?.data?.error || "Failed to save user", "error");
+      const data = err.response?.data;
+      const message = data?.errors
+        ? Object.values(data.errors).flat().join(" ")
+        : data?.error || data?.message || t("users.modal.saveFailed");
+      notify(message, "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -193,6 +237,7 @@ export default function UserModal({
                   required
                   className="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
                 />
+                {passwordChecklist}
               </div>
 
               <div>
@@ -207,6 +252,7 @@ export default function UserModal({
                   required
                   className="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
                 />
+                {matchHint}
               </div>
             </>
           ) : (
@@ -225,6 +271,7 @@ export default function UserModal({
                   placeholder="Min. 8 characters"
                   className="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 bg-white"
                 />
+                {passwordChecklist}
               </div>
               <div>
                 <label className="block text-sm font-medium mb-1">{t("users.modal.confirmNewPassword")}</label>
@@ -235,6 +282,7 @@ export default function UserModal({
                   onChange={handleChange}
                   className="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 bg-white"
                 />
+                {matchHint}
               </div>
             </div>
           )}

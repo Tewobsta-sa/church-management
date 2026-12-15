@@ -544,6 +544,12 @@
       "securityAnswer": "Security Answer",
       "updateUser": "Update User",
       "passwordsMismatch": "Passwords do not match",
+      "passwordsMatch": "Passwords match",
+      "pwRuleLength": "At least 8 characters",
+      "pwRuleCase": "Uppercase and lowercase letters",
+      "pwRuleNumber": "At least one number",
+      "pwRequirements": "Password must be at least 8 characters with mixed case and a number",
+      "saveFailed": "Failed to save user",
       "usernameLocked": "Username cannot be changed."
     }
   },
