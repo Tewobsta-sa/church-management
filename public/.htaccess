@@ -3,6 +3,18 @@
 # settings. Re-allow camera for our own origin so the QR scanner works.
 <IfModule mod_headers.c>
   Header always set Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+
+  # The host's default Cache-Control (public, ~1 month) makes browsers keep
+  # the old index.html after each deploy, so users see stale builds until a
+  # hard refresh. The HTML shell and the service worker must revalidate
+  # every visit; hashed /assets filenames change per build and are safe to
+  # cache forever.
+  <FilesMatch "\.(js|css|woff|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "^(index\.html|sw\.js|manifest\.json)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
 </IfModule>
 
 <IfModule mod_rewrite.c>
