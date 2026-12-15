@@ -153,7 +153,7 @@ export default function Grades() {
       link.remove();
       window.URL.revokeObjectURL(url);
     } catch (err) {
-      setError(err.response?.data?.message || "Failed to download template");
+      setError(formatApiError(err, "Failed to download template"));
     } finally {
       setLoading(false);
     }

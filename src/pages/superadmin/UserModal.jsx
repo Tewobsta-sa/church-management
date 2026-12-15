@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { X, Save, UserPlus, Check, Circle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useFeedback } from "../../context/FeedbackContext";
+import { useAuth } from "../../context/AuthContext";
+import { formatApiError } from "../../services/api";
 
 // Canonical 5 system roles only
 const availableRoles = [
@@ -21,6 +23,7 @@ export default function UserModal({
 }) {
   const { notify } = useFeedback();
   const { t } = useTranslation();
+  const { user: currentUser } = useAuth();
   const [formData, setFormData] = useState({
     name: "",
     username: "",
@@ -36,6 +39,11 @@ export default function UserModal({
   const isEdit = mode === "edit";
   const defaultRole = "super_admin";
   const selectableRoles = availableRoles;
+
+  // A super admin may not touch another super admin's credentials or
+  // recovery settings — hide those fields entirely for that case.
+  const targetRole = user?.roles?.[0]?.name || user?.role;
+  const isSuperAdminPeer = isEdit && targetRole === "super_admin" && user?.id !== currentUser?.id;
 
   useEffect(() => {
     if (user && isEdit) {
@@ -119,14 +127,18 @@ export default function UserModal({
 
     setIsSubmitting(true);
     try {
-      await onSave(formData, isEdit ? user.id : null);
+      const payload = { ...formData };
+      if (isSuperAdminPeer) {
+        delete payload.email;
+        delete payload.password;
+        delete payload.password_confirmation;
+        delete payload.security_question;
+        delete payload.security_answer;
+      }
+      await onSave(payload, isEdit ? user.id : null);
       onClose();
     } catch (err) {
-      const data = err.response?.data;
-      const message = data?.errors
-        ? Object.values(data.errors).flat().join(" ")
-        : data?.error || data?.message || t("users.modal.saveFailed");
-      notify(message, "error");
+      notify(formatApiError(err, t("users.modal.saveFailed")), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -204,23 +216,25 @@ export default function UserModal({
             )}
           </div>
 
-          {/* Email (optional) */}
-          <div>
-            <label className="block text-sm font-medium mb-1">
-              Email <span className="text-slate-400 font-normal">(optional)</span>
-            </label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              className="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
-            />
-            <p className="mt-1 text-xs text-slate-500">
-              If provided, the user receives their login details and later
-              updates by email.
-            </p>
-          </div>
+          {/* Email (optional) — hidden for super admin peers */}
+          {!isSuperAdminPeer && (
+            <div>
+              <label className="block text-sm font-medium mb-1">
+                Email <span className="text-slate-400 font-normal">(optional)</span>
+              </label>
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                className="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
+              />
+              <p className="mt-1 text-xs text-slate-500">
+                If provided, the user receives their login details and later
+                updates by email.
+              </p>
+            </div>
+          )}
 
           {/* Password — required on create; optional reset on edit */}
           {!isEdit ? (
@@ -255,6 +269,12 @@ export default function UserModal({
                 {matchHint}
               </div>
             </>
+          ) : isSuperAdminPeer ? (
+            <p className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs font-semibold text-slate-500">
+              This account is a Super Admin. Only its name and role can be
+              updated here — credentials and recovery settings are managed by
+              the account owner.
+            </p>
           ) : (
             <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4 space-y-4">
               <p className="text-xs font-bold text-amber-800 uppercase tracking-wider">

@@ -23,6 +23,7 @@ import {
 import { Html5Qrcode } from "html5-qrcode";
 import { Link, useNavigate } from "react-router-dom";
 import { attendanceService } from "../../services/attendanceService";
+import { formatApiError } from "../../services/api";
 import { assignmentService } from "../../services/assignmentService";
 import { useAuth } from "../../context/AuthContext";
 import { useFeedback } from "../../context/FeedbackContext";
@@ -257,7 +258,7 @@ export default function MobileAttendanceScanner() {
       setRecentScans((prev) => [studentData, ...prev.slice(0, 9)]);
     } catch (err) {
       console.error("Scan attendance error", err);
-      const msg = err.response?.data?.message || "ተማሪውን ማረጋገጥ አልተቻለም።";
+      const msg = formatApiError(err, "ተማሪውን ማረጋገጥ አልተቻለም።");
       setLastScannedStudent({
         error: true,
         message: msg,
@@ -301,7 +302,7 @@ export default function MobileAttendanceScanner() {
       playBeep();
       triggerHaptic();
     } catch (err) {
-      notify(err.response?.data?.message || "ተማሪው አልተገኘም ወይም መመዝገብ አልተቻለም።", "error");
+      notify(formatApiError(err, "ተማሪው አልተገኘም ወይም መመዝገብ አልተቻለም።"), "error");
     } finally {
       setManualSearching(false);
     }

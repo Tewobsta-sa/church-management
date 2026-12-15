@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "../../context/AuthContext";
 import { useFeedback } from "../../context/FeedbackContext";
 import { userService } from "../../services/userService";
+import { formatApiError } from "../../services/api";
 
 export default function ProfileModal({ isOpen, onClose }) {
   const { user } = useAuth();
@@ -43,8 +44,7 @@ export default function ProfileModal({ isOpen, onClose }) {
       onClose();
       if (reload) window.location.reload();
     } catch (err) {
-      const msg = err.response?.data?.error || err.response?.data?.message || "Operation failed";
-      notify(msg, "error");
+      notify(formatApiError(err), "error");
     } finally {
       setIsSubmitting(false);
     }

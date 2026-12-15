@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Lock, User, LifeBuoy, ShieldCheck, Save, AlertCircle, CheckCircle2, KeyRound } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { userService } from '../../services/userService';
+import { formatApiError } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 
 export default function SecuritySettings() {
@@ -31,7 +32,7 @@ export default function SecuritySettings() {
       // Reset sensitive fields
       setFormData(prev => ({ ...prev, current_password: '', password: '', password_confirmation: '', security_answer: '' }));
     } catch (err) {
-      setMessage({ type: 'error', text: err.response?.data?.error || t('settings.updateFailed') });
+      setMessage({ type: 'error', text: formatApiError(err, t('settings.updateFailed')) });
     } finally {
       setLoading(false);
     }

@@ -16,6 +16,7 @@ import {
   HelpCircle,
 } from "lucide-react";
 import { teacherService } from "../../services/teacherService";
+import { formatApiError } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
 import { useFeedback } from "../../context/FeedbackContext";
 
@@ -113,12 +114,7 @@ export default function TeachersManagement() {
       setModalOpen(false);
       fetchTeachers();
     } catch (err) {
-      notify(
-        err.response?.data?.message ||
-          err.response?.data?.error ||
-          "Operation failed",
-        "error",
-      );
+      notify(formatApiError(err), "error");
     }
   };
 
@@ -135,7 +131,7 @@ export default function TeachersManagement() {
       await teacherService.deleteTeacher(id);
       fetchTeachers();
     } catch (err) {
-      notify(err.response?.data?.message || "Error deleting teacher", "error");
+      notify(formatApiError(err), "error");
     }
   };
 

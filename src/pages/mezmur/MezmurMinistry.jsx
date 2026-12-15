@@ -27,6 +27,7 @@ import {
 import jsPDF from "jspdf";
 import { useTranslation } from "react-i18next";
 import { mezmurService } from "../../services/mezmurService";
+import { formatApiError } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
 import { useFeedback } from "../../context/FeedbackContext";
 import EthiopianDateInput from "../../components/common/EthiopianDateInput";
@@ -382,7 +383,7 @@ export default function MezmurMinistry() {
       }
     } catch (err) {
       notify(
-        err.response?.data?.message || "Failed to create ministry",
+        formatApiError(err, "Failed to create ministry"),
         "error",
       );
     } finally {
@@ -409,7 +410,7 @@ export default function MezmurMinistry() {
       fetchData();
       loadExamDetails(res);
     } catch (err) {
-      notify(err.response?.data?.message || "Failed to create exam", "error");
+      notify(formatApiError(err, "Failed to create exam"), "error");
     }
   };
 
@@ -447,7 +448,7 @@ export default function MezmurMinistry() {
       fetchData();
     } catch (err) {
       notify(
-        err.response?.data?.message || "Failed to save exam results",
+        formatApiError(err, "Failed to save exam results"),
         "error",
       );
     } finally {
@@ -492,7 +493,7 @@ export default function MezmurMinistry() {
       }
     } catch (err) {
       notify(
-        err.response?.data?.message || "Failed to forward passed students.",
+        formatApiError(err, "Failed to forward passed students."),
         "error",
       );
     } finally {
@@ -552,7 +553,7 @@ export default function MezmurMinistry() {
       }
     } catch (err) {
       notify(
-        err.response?.data?.message || "Failed to assign students to ministry.",
+        formatApiError(err, "Failed to assign students to ministry."),
         "error",
       );
     } finally {
@@ -601,7 +602,7 @@ export default function MezmurMinistry() {
       fetchData();
     } catch (err) {
       notify(
-        err.response?.data?.message || "Failed to assign candidates.",
+        formatApiError(err, "Failed to assign candidates."),
         "error",
       );
     } finally {
@@ -1592,8 +1593,7 @@ export default function MezmurMinistry() {
                                 fetchData();
                               } catch (err) {
                                 notify(
-                                  err.response?.data?.message ||
-                                    "Failed to assign student to ministry.",
+                                  formatApiError(err, "Failed to assign student to ministry."),
                                   "error",
                                 );
                               }
