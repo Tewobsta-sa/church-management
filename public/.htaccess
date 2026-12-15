@@ -17,6 +17,14 @@
   </FilesMatch>
 </IfModule>
 
+# The host runs LiteSpeed with a public page cache (lscache) that serves
+# stale index.html copies — and even cached 404s — after deploys. The
+# per-file Cache-Control rules above already cover the browser side, so
+# server-side caching is disabled for this docroot entirely.
+<IfModule litespeed>
+  CacheDisable public
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
