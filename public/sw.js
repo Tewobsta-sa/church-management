@@ -1,5 +1,5 @@
 // St. Kidane Mehret Finote Semaetat Service Worker for Mobile Attendance PWA
-const CACHE_NAME = 'jkm-attendance-v2';
+const CACHE_NAME = 'jkm-attendance-v3';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -32,8 +32,10 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  const url = new URL(event.request.url);
+
   // Let API requests pass directly to network
-  if (event.request.url.includes('/api/')) {
+  if (url.pathname.startsWith('/api/')) {
     return;
   }
 
@@ -41,12 +43,30 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first: always try to serve the freshest build so deployed
-  // fixes reach installed PWAs. Fall back to cache when offline.
+  // Hashed build assets are immutable — serve cache-first so repeat visits
+  // don't wait on the network (the manifest hash changes per deploy).
+  if (url.origin === self.location.origin && url.pathname.startsWith('/assets/')) {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((response) => {
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return response;
+        });
+      })
+    );
+    return;
+  }
+
+  // Network-first for HTML/navigation: always try to serve the freshest
+  // build so deployed fixes reach installed PWAs. Fall back to cache offline.
   event.respondWith(
     fetch(event.request)
       .then((response) => {
-        if (response.ok && event.request.url.startsWith(self.location.origin)) {
+        if (response.ok && url.origin === self.location.origin) {
           const clone = response.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }

@@ -24,6 +24,7 @@ export default function UserModal({
   const [formData, setFormData] = useState({
     name: "",
     username: "",
+    email: "",
     password: "",
     password_confirmation: "",
     role: "super_admin",
@@ -41,6 +42,7 @@ export default function UserModal({
       setFormData({
         name: user.name || "",
         username: user.username || "",
+        email: user.email || "",
         password: "",
         password_confirmation: "",
         role: user.roles?.[0]?.name || "super_admin",
@@ -51,6 +53,7 @@ export default function UserModal({
       setFormData({
         name: "",
         username: "",
+        email: "",
         password: "",
         password_confirmation: "",
         role: defaultRole,
@@ -157,8 +160,26 @@ export default function UserModal({
             )}
           </div>
 
-          {/* Password — required on create; optional reset on edit */}
-          {!isEdit ? (
+          {/* Email (optional) */}
+          <div>
+            <label className="block text-sm font-medium mb-1">
+              Email <span className="text-slate-400 font-normal">(optional)</span>
+            </label>
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              className="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
+            />
+            <p className="mt-1 text-xs text-slate-500">
+              If provided, the user receives their login details and later
+              updates by email.
+            </p>
+          </div>
+
+          {/* Password (only create) */}
+          {!isEdit && (
             <>
               <div>
                 <label className="block text-sm font-medium mb-1">

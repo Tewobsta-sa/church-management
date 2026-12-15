@@ -26,11 +26,11 @@ export default defineConfig({
     sourcemap: false,
     rollupOptions: {
       output: {
-        // Strip all console.* calls from production bundles
-        // (dev server output is unaffected).
-        minify: {
-          compress: { dropConsole: true },
-        },
+        // Keep react/router in a stable vendor chunk so repeat visitors
+        // only re-download app code on deploys. Heavy optional libs
+        // (jspdf, recharts, lucide) must NOT be grouped here — a named
+        // manualChunks group lands in the entry's preload graph and would
+        // force hundreds of KB to load before the login screen renders.
         manualChunks(id) {
           if (id.includes("node_modules")) {
             if (
@@ -39,15 +39,6 @@ export default defineConfig({
               id.includes("react-router-dom")
             ) {
               return "vendor";
-            }
-            if (id.includes("jspdf") || id.includes("html2canvas")) {
-              return "pdf";
-            }
-            if (id.includes("recharts") || id.includes("d3-")) {
-              return "charts";
-            }
-            if (id.includes("lucide-react")) {
-              return "icons";
             }
           }
         },
