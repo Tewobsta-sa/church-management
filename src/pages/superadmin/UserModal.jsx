@@ -178,8 +178,8 @@ export default function UserModal({
             </p>
           </div>
 
-          {/* Password (only create) */}
-          {!isEdit && (
+          {/* Password — required on create; optional reset on edit */}
+          {!isEdit ? (
             <>
               <div>
                 <label className="block text-sm font-medium mb-1">
