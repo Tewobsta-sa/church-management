@@ -8,6 +8,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { userService } from "../../services/userService";
+import { formatApiError } from "../../services/api";
 
 export default function ForgotPassword() {
   const [step, setStep] = useState(1); // 1: Username, 2: Security Q, 3: Success
@@ -41,8 +42,10 @@ export default function ForgotPassword() {
       setStep(2);
     } catch (err) {
       setError(
-        err.response?.data?.message ||
+        formatApiError(
+          err,
           "Account not found. Check your username and retry.",
+        ),
       );
     } finally {
       setLoading(false);
@@ -64,8 +67,10 @@ export default function ForgotPassword() {
       setStep(3);
     } catch (err) {
       setError(
-        err.response?.data?.error ||
+        formatApiError(
+          err,
           "Validation failed. Check your security answer.",
+        ),
       );
     } finally {
       setLoading(false);

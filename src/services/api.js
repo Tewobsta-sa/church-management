@@ -206,8 +206,9 @@ export const formatApiError = (
   }
 
   if (status === 403) {
-    return data?.message
-      ? humanizeFieldKeys(data.message)
+    const forbiddenMsg = data?.error || data?.message;
+    return forbiddenMsg
+      ? humanizeFieldKeys(forbiddenMsg)
       : "ይህን ተግባር ለማከናወን የሚያስችል ፈቃድ የለዎትም (Access denied. You do not have permission for this action.)";
   }
 
@@ -231,12 +232,17 @@ export const formatApiError = (
     }
   }
 
-  if (data?.message) {
-    return humanizeFieldKeys(data.message);
+  if (status >= 500) {
+    // A server-provided "error" string is already user-facing; a raw
+    // "message" on a 5xx is usually an internal detail, so don't show it.
+    const serverMsg = data?.error;
+    return serverMsg && serverMsg !== "Server Error"
+      ? humanizeFieldKeys(serverMsg)
+      : "የአገልጋይ የውስጥ ስህተት አጋጥሟል፤ እባክዎ ቆየት ብለው ይሞክሩ (Internal server error. Please try again later.)";
   }
 
-  if (status >= 500) {
-    return "የአገልጋይ የውስጥ ስህተት አጋጥሟል፤ እባክዎ ቆየት ብለው ይሞክሩ (Internal server error. Please try again later.)";
+  if (data?.error || data?.message) {
+    return humanizeFieldKeys(data?.error || data?.message);
   }
 
   return fallback;

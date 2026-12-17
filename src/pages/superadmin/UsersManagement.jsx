@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
 import { adminService } from "../../services/adminService";
-import { Plus, Trash2, Users, Search, Shield, Settings, Activity } from "lucide-react";
+import { formatApiError } from "../../services/api";
+import { Plus, Trash2, Users, Search, Shield, Settings, Activity, KeyRound } from "lucide-react";
 import UserModal from "./UserModal";
 import SystemLogsViewer from "./SystemLogsViewer";
 import { useAuth } from "../../context/AuthContext";
 import { useFeedback } from "../../context/FeedbackContext";
 
 export default function UsersManagement() {
-  const { hasRole } = useAuth();
+  const { hasRole, user: currentUser } = useAuth();
   const { notify, confirmAction } = useFeedback();
   const [users, setUsers] = useState([]);
   const [stats, setStats] = useState(null);
@@ -65,8 +66,7 @@ export default function UsersManagement() {
       if(isSuperAdmin) fetchStats();
       setModalOpen(false);
     } catch (err) {
-      const msgs = err.response?.data?.errors ? Object.values(err.response.data.errors).flat().join("\n") : err.response?.data?.error || "Operation failed";
-      notify(msgs, "error");
+      notify(formatApiError(err), "error");
     }
   };
 
@@ -83,7 +83,7 @@ export default function UsersManagement() {
       fetchUsers();
       if(isSuperAdmin) fetchStats();
     } catch (err) {
-      notify(err.response?.data?.error || err.response?.data?.message || "Delete failed", "error");
+      notify(formatApiError(err), "error");
     }
   };
 
@@ -187,9 +187,16 @@ export default function UsersManagement() {
                            <button onClick={() => openModal(user, "edit")} className="p-2 text-slate-400 hover:text-amber-500 hover:bg-amber-50 rounded-lg transition-colors tooltip" title="Edit Admin">
                               <Settings className="w-4 h-4" />
                            </button>
-                           <button onClick={() => handleDelete(user.id)} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors tooltip" title="Delete User">
-                              <Trash2 className="w-4 h-4" />
-                           </button>
+                           {(user.id === currentUser?.id || getUserRole(user) !== 'super_admin') && (
+                             <button onClick={() => openModal(user, "edit")} className="p-2 text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors tooltip" title="Reset Password">
+                                <KeyRound className="w-4 h-4" />
+                             </button>
+                           )}
+                           {user.id !== currentUser?.id && getUserRole(user) !== 'super_admin' && (
+                             <button onClick={() => handleDelete(user.id)} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors tooltip" title="Delete User">
+                                <Trash2 className="w-4 h-4" />
+                             </button>
+                           )}
                          </>
                       )}
                     </div>

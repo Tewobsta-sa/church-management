@@ -1,5 +1,5 @@
 import { useState } from "react";
-import api from "../../services/api";
+import api, { formatApiError } from "../../services/api";
 import { useNavigate } from "react-router-dom";
 import { Crown, ShieldCheck, UserPlus, KeyRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -70,7 +70,7 @@ export default function Setup() {
       window.location.reload();
     } catch (err) {
       console.error(err);
-      setError(err.response?.data?.message || "Setup failed");
+      setError(formatApiError(err, "Setup failed"));
     } finally {
       setLoading(false);
     }
