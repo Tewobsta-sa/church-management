@@ -21,12 +21,14 @@ import {
   AlertTriangle,
   Moon,
   Sun,
+  ImagePlus,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useFeedback } from "../../context/FeedbackContext";
 import { useTranslation } from "react-i18next";
 import StudentModal from "./StudentModal";
 import BulkImportModal from "./BulkImportModal";
+import BulkPhotoImportModal from "./BulkPhotoImportModal";
 import IdCardExportModal from "./IdCardExportModal";
 import clsx from "clsx";
 
@@ -71,6 +73,7 @@ export default function StudentsList() {
   const [selectedStudent, setSelectedStudent] = useState(null);
   const [modalMode, setModalMode] = useState("view");
   const [importOpen, setImportOpen] = useState(false);
+  const [photosImportOpen, setPhotosImportOpen] = useState(false);
   const [idCardModalOpen, setIdCardModalOpen] = useState(false);
   const [idCardStudents, setIdCardStudents] = useState([]);
   const [idCardLoading, setIdCardLoading] = useState(false);
@@ -343,6 +346,18 @@ export default function StudentsList() {
             >
               <Upload className="w-4 h-4 text-slate-500" />
               Bulk Import
+            </button>
+          )}
+
+          {/* Bulk Photo Upload Button */}
+          {canImport && (
+            <button
+              type="button"
+              onClick={() => setPhotosImportOpen(true)}
+              className="ui-btn-secondary text-xs uppercase tracking-wider"
+            >
+              <ImagePlus className="w-4 h-4 text-slate-500" />
+              Bulk Photos
             </button>
           )}
 
@@ -779,6 +794,13 @@ export default function StudentsList() {
         isOpen={importOpen}
         onClose={() => setImportOpen(false)}
         track={activeTab}
+        onSuccess={fetchStudents}
+      />
+
+      {/* Bulk Photo Import Modal */}
+      <BulkPhotoImportModal
+        isOpen={photosImportOpen}
+        onClose={() => setPhotosImportOpen(false)}
         onSuccess={fetchStudents}
       />
 
