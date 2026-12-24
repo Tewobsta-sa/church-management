@@ -116,6 +116,7 @@ export default function SystemLogsViewer() {
           </span>
 
           <select
+            aria-label="Filter logs by user"
             value={userFilter}
             onChange={applyFilter(setUserFilter)}
             className={selectClass}
@@ -129,6 +130,7 @@ export default function SystemLogsViewer() {
           </select>
 
           <select
+            aria-label="Filter logs by role"
             value={roleFilter}
             onChange={applyFilter(setRoleFilter)}
             className={selectClass}
@@ -142,6 +144,7 @@ export default function SystemLogsViewer() {
           </select>
 
           <select
+            aria-label="Filter logs by action"
             value={methodFilter}
             onChange={applyFilter(setMethodFilter)}
             className={selectClass}
@@ -156,6 +159,7 @@ export default function SystemLogsViewer() {
 
           <input
             type="date"
+            aria-label="Start date"
             value={startDate}
             onChange={applyFilter(setStartDate)}
             className={dateClass}
@@ -164,6 +168,7 @@ export default function SystemLogsViewer() {
           <span className="text-xs font-bold text-slate-400">—</span>
           <input
             type="date"
+            aria-label="End date"
             value={endDate}
             onChange={applyFilter(setEndDate)}
             className={dateClass}
@@ -185,15 +190,15 @@ export default function SystemLogsViewer() {
 
       <div className="glass-panel overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left">
+          <table className="ui-table w-full text-left">
             <thead>
-              <tr className="bg-slate-50/50 border-b border-slate-200/60 text-slate-500 text-xs uppercase tracking-wider">
-                <th className="px-6 py-4 font-bold">ተጠቃሚ (User)</th>
-                <th className="px-6 py-4 font-bold">ሚና (Role)</th>
-                <th className="px-6 py-4 font-bold">ዘርፍ (Category)</th>
-                <th className="px-6 py-4 font-bold">የተከናወነ ተግባር (Action)</th>
-                <th className="px-6 py-4 font-bold">ኢላማ (Target Path)</th>
-                <th className="px-6 py-4 font-bold text-right">ቀንና ሰዓት (Timestamp)</th>
+              <tr className="ui-table-head">
+                <th className="px-6 py-4">ተጠቃሚ (User)</th>
+                <th className="px-6 py-4">ሚና (Role)</th>
+                <th className="px-6 py-4">ዘርፍ (Category)</th>
+                <th className="px-6 py-4">የተከናወነ ተግባር (Action)</th>
+                <th className="px-6 py-4">ኢላማ (Target Path)</th>
+                <th className="px-6 py-4 text-right">ቀንና ሰዓት (Timestamp)</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -234,23 +239,33 @@ export default function SystemLogsViewer() {
                 </tr>
               ))}
               {logs.length === 0 && !loading && (
-                <tr><td colSpan="6" className="text-center py-10 text-slate-500 font-bold">
-                  {hasFilters ? "No logs match the selected filters." : "No recent activities found."}
+                <tr><td colSpan="6" className="text-center py-12 px-6">
+                  <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                    <Clock className="w-6 h-6" />
+                  </div>
+                  <p className="text-sm font-bold text-slate-700">
+                    {hasFilters ? "No logs match the selected filters." : "No recent activities found."}
+                  </p>
                 </td></tr>
               )}
               {loading && (
-                <tr><td colSpan="6" className="text-center py-10 text-slate-400 font-medium">Loading activity logs...</td></tr>
+                <tr><td colSpan="6" className="text-center py-12 px-6">
+                  <div className="flex flex-col items-center gap-3">
+                    <div className="w-8 h-8 border-4 border-brand-200 border-t-brand-600 rounded-full animate-spin"></div>
+                    <p className="text-sm font-medium text-slate-500">Loading activity logs...</p>
+                  </div>
+                </td></tr>
               )}
             </tbody>
           </table>
         </div>
 
         {totalPages > 1 && (
-          <div className="bg-slate-50/50 px-6 py-4 border-t border-slate-200/60 flex justify-between items-center text-sm font-medium text-slate-500">
+          <div className="bg-slate-50/70 px-6 py-4 border-t border-slate-200/60 flex justify-between items-center text-sm font-medium text-slate-500">
             <span>Viewing page <span className="text-brand-600 font-bold">{currentPage}</span> of {totalPages}</span>
             <div className="flex gap-2">
-              <button onClick={() => setCurrentPage((p) => Math.max(1, p - 1))} disabled={currentPage === 1} className="px-4 py-2 border bg-white rounded-lg disabled:opacity-40 hover:bg-slate-50 transition-colors font-bold">Prev</button>
-              <button onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="px-4 py-2 border bg-white rounded-lg disabled:opacity-40 hover:bg-slate-50 transition-colors font-bold">Next</button>
+              <button type="button" onClick={() => setCurrentPage((p) => Math.max(1, p - 1))} disabled={currentPage === 1} className="ui-page-btn">Previous</button>
+              <button type="button" onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="ui-page-btn">Next</button>
             </div>
           </div>
         )}

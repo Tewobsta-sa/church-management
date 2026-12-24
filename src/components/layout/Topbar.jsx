@@ -2,13 +2,37 @@ import { Menu, UserCircle, Globe, Calendar } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import ProfileModal from "./ProfileModal";
 import { formatEthiopianDate } from "../../utils/ethiopianDate";
+
+const ROUTE_TITLE_KEYS = {
+  "/dashboard": "nav.Dashboard",
+  "/users": "nav.Admin",
+  "/admin/logs": "nav.Logs",
+  "/students": "nav.Students",
+  "/promotions": "nav.Promotions",
+  "/teachers": "nav.Teachers",
+  "/sections": "nav.Sections",
+  "/courses": "nav.Courses",
+  "/assignments": "nav.Schedules",
+  "/attendance": "nav.Attendance",
+  "/attendance/scanner": "nav.MobileScanner",
+  "/attendance/mobile-viewer": "nav.AttendanceViewer",
+  "/grades": "nav.Grading",
+  "/results": "nav.Results",
+  "/mezmur": "nav.Mezmur Ministry",
+  "/reports": "nav.Reports",
+  "/security": "nav.Security",
+};
 
 export default function Topbar({ onMenuClick }) {
   const { user } = useAuth();
   const { t, i18n } = useTranslation();
+  const { pathname } = useLocation();
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
+
+  const pageTitleKey = ROUTE_TITLE_KEYS[pathname] || "nav.Dashboard";
 
   const toggleLanguage = () => {
     const newLang = i18n.language === 'en' ? 'am' : 'en';
@@ -40,10 +64,10 @@ export default function Topbar({ onMenuClick }) {
             </button>
           </div>
           <div className="hidden lg:block">
-            <p className="text-sm font-medium text-slate-400 uppercase tracking-widest">
-              {t('nav.Dashboard')}
+            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">
+              {t(pageTitleKey)}
             </p>
-            <h2 className="text-xl font-bold tracking-tight text-slate-800">
+            <h2 className="text-lg font-bold tracking-tight text-slate-800">
               {t('app.welcomeBack', { name: user?.name?.split(' ')[0] || t('nav.Admin') })}
             </h2>
           </div>
@@ -62,9 +86,11 @@ export default function Topbar({ onMenuClick }) {
             </div>
           </div>
 
-          <button 
+          <button
+            type="button"
             onClick={toggleLanguage}
-            className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-brand-700 bg-brand-50 hover:bg-brand-100 rounded-lg transition-colors border border-brand-200"
+            aria-label={t('nav.Language')}
+            className="flex items-center gap-2 px-3 py-1.5 text-sm font-semibold text-brand-700 bg-brand-50 hover:bg-brand-100 rounded-xl transition-colors border border-brand-200 cursor-pointer"
           >
             <Globe className="h-4 w-4" />
             {i18n.language === 'en' ? 'አማርኛ' : 'English'}
@@ -72,9 +98,11 @@ export default function Topbar({ onMenuClick }) {
           
           <div className="h-8 w-px bg-slate-200 hidden sm:block"></div>
           
-          <div 
+          <button
+             type="button"
              onClick={() => setIsProfileModalOpen(true)}
-             className="flex items-center gap-3 cursor-pointer hover:bg-surface-50 p-1.5 rounded-xl transition-colors"
+             aria-label={t('profile.title')}
+             className="flex items-center gap-3 cursor-pointer hover:bg-surface-50 p-1.5 rounded-xl transition-colors text-left"
           >
             <div className="hidden md:block text-right">
               <p className="text-sm font-semibold text-slate-800">
@@ -88,7 +116,7 @@ export default function Topbar({ onMenuClick }) {
             <div className="h-10 w-10 shrink-0 rounded-full bg-gradient-to-tr from-brand-100 to-brand-300 flex items-center justify-center border border-brand-200">
               <UserCircle className="h-6 w-6 text-brand-600" />
             </div>
-          </div>
+          </button>
         </div>
       </div>
     </header>

@@ -381,11 +381,11 @@ export default function LiveAttendance() {
     return (
       <div className="space-y-6">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight flex items-center gap-3">
+          <h1 className="ui-page-title flex items-center gap-3">
             <ClipboardList className="w-8 h-8 text-brand-600" />
             Attendance records
           </h1>
-          <p className="text-slate-500 font-medium mt-1">
+          <p className="ui-page-subtitle">
             {isSuperAdmin && "All course and mezmur training sessions."}
             {isTmhrt && !isSuperAdmin && "Course schedule attendance only."}
             {isMezmur &&
@@ -514,9 +514,9 @@ export default function LiveAttendance() {
 
         <div className="glass-panel overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <table className="ui-table w-full text-left text-sm">
               <thead>
-                <tr className="bg-slate-50 border-b border-slate-200 text-[10px] font-black uppercase tracking-widest text-slate-500">
+                <tr className="ui-table-head">
                   <th className="px-4 py-3">Marked at</th>
                   <th className="px-4 py-3">Student</th>
                   <th className="px-4 py-3">Status</th>
@@ -660,8 +660,9 @@ export default function LiveAttendance() {
         <AlertCircle className="w-16 h-16 mb-4 opacity-20" />
         <p className="font-bold text-lg">Session not found</p>
         <button
+          type="button"
           onClick={() => navigate("/attendance")}
-          className="mt-4 px-6 py-2 bg-brand-600 text-white rounded-xl font-bold"
+          className="ui-btn-primary mt-4"
         >
           Back to records
         </button>
@@ -674,12 +675,13 @@ export default function LiveAttendance() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <button
+            type="button"
             onClick={() => navigate("/attendance")}
             className="flex items-center gap-1 text-xs font-black text-brand-600 uppercase tracking-widest mb-2 hover:translate-x-[-4px] transition-transform"
           >
             <ChevronLeft className="w-4 h-4" /> All attendance records
           </button>
-          <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight flex items-center gap-3 flex-wrap">
+          <h1 className="ui-page-title flex items-center gap-3 flex-wrap">
             {liveMode ? "Live presence" : "Attendance (view only)"}
             {assignment && (
               <span className="text-sm font-black bg-brand-50 text-brand-600 px-3 py-1 rounded-full border border-brand-100 uppercase">
@@ -695,7 +697,7 @@ export default function LiveAttendance() {
               </span>
             )}
           </h1>
-          <p className="text-slate-500 font-medium mt-1">
+          <p className="ui-page-subtitle">
             {assignment?.section?.name || assignment?.trainer?.name || "—"}
             {readOnlySession && isSuperAdmin && (
               <span className="ml-2 text-amber-700 font-bold text-xs uppercase">
@@ -816,13 +818,14 @@ export default function LiveAttendance() {
         <div className="glass-panel overflow-hidden">
           <div className="p-6 border-b border-slate-100 flex flex-col md:flex-row justify-between items-center gap-4 bg-slate-50/50">
             <div className="relative w-full md:w-96">
-              <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               <input
                 type="text"
+                aria-label="Search students by name or ID"
                 placeholder="Search by name or ID…"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-2xl font-bold text-sm outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 transition-all"
+                className="ui-input pl-10"
               />
             </div>
             <div className="flex items-center gap-2 text-[10px] font-black uppercase text-slate-400">

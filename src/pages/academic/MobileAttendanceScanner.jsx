@@ -441,6 +441,7 @@ export default function MobileAttendanceScanner() {
                 </p>
               </div>
               <button
+                type="button"
                 onClick={startCamera}
                 className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-brand-700 via-brand-600 to-brand-500 hover:from-brand-600 hover:to-brand-400 text-white font-black text-sm shadow-lg shadow-brand-700/30 active:scale-95 transition-all flex items-center justify-center gap-2"
               >
@@ -468,6 +469,7 @@ export default function MobileAttendanceScanner() {
           {isScanning && (
             <div className="absolute top-3 right-3 flex items-center gap-2 z-20">
               <button
+                type="button"
                 onClick={toggleTorch}
                 className={`w-10 h-10 rounded-xl backdrop-blur-md flex items-center justify-center transition-colors border ${
                   torchEnabled
@@ -479,6 +481,7 @@ export default function MobileAttendanceScanner() {
                 {torchEnabled ? <Flashlight className="w-5 h-5" /> : <FlashlightOff className="w-5 h-5" />}
               </button>
               <button
+                type="button"
                 onClick={flipCamera}
                 className="w-10 h-10 rounded-xl bg-slate-900/70 backdrop-blur-md text-white border border-white/20 flex items-center justify-center transition-colors"
                 title="Flip Camera"
@@ -486,6 +489,7 @@ export default function MobileAttendanceScanner() {
                 <RotateCcw className="w-5 h-5" />
               </button>
               <button
+                type="button"
                 onClick={() => setSoundEnabled(!soundEnabled)}
                 className="w-10 h-10 rounded-xl bg-slate-900/70 backdrop-blur-md text-white border border-white/20 flex items-center justify-center transition-colors"
                 title="Toggle Audio Beep"
@@ -499,6 +503,7 @@ export default function MobileAttendanceScanner() {
           {isScanning && (
             <div className="absolute bottom-3 left-3 right-3 z-20">
               <button
+                type="button"
                 onClick={stopCamera}
                 className="w-full py-2 bg-slate-950/80 backdrop-blur-md hover:bg-slate-900 text-slate-300 text-xs font-bold rounded-xl border border-white/15 transition-all"
               >
@@ -625,6 +630,7 @@ export default function MobileAttendanceScanner() {
         {/* Manual Fallback Trigger */}
         <div className="flex gap-2">
           <button
+            type="button"
             onClick={() => setShowManualModal(true)}
             className="flex-1 py-3 px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-white/10 font-bold text-xs flex items-center justify-center gap-2 transition-colors"
           >
@@ -692,6 +698,7 @@ export default function MobileAttendanceScanner() {
             <form onSubmit={handleManualMark} className="space-y-3">
               <input
                 type="text"
+                aria-label="Student ID or name"
                 placeholder="Student ID ወይም ስም ያስገቡ..."
                 value={manualQuery}
                 onChange={(e) => setManualQuery(e.target.value)}

@@ -50,37 +50,39 @@ export default function SectionModal({ isOpen, onClose, section = null, programT
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-[fade-in_0.2s_ease-out]">
-      <div className="bg-white rounded-3xl w-full max-w-md shadow-2xl transform transition-all animate-[slide-up_0.3s_ease-out] overflow-hidden flex flex-col">
-        <div className="px-8 py-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
-          <h2 className="text-2xl font-black text-slate-800 tracking-tight">{isEdit ? 'Edit Section' : 'Add New Section'}</h2>
-          <button onClick={onClose} className="p-2 bg-slate-200/50 text-slate-500 hover:bg-slate-200 rounded-full transition-colors">
+    <div className="ui-modal-backdrop">
+      <div className="ui-modal-panel max-w-md">
+        <div className="ui-modal-header">
+          <h2 className="ui-modal-title">{isEdit ? 'Edit Section' : 'Add New Section'}</h2>
+          <button type="button" onClick={onClose} className="ui-modal-close" aria-label="Close dialog">
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-8 space-y-6">
-          <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-500 tracking-wide uppercase">Section Name <span className="text-red-500">*</span></label>
+        <form onSubmit={handleSubmit} className="p-6 space-y-5">
+          <div>
+            <label htmlFor="section-name" className="ui-label">Section Name <span className="text-red-500">*</span></label>
             <input
+              id="section-name"
               type="text"
               name="name"
               value={formData.name}
               onChange={handleChange}
               required
               placeholder="e.g. Y1, R2, D3"
-              className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/10 transition-all font-medium text-slate-800"
+              className="ui-input-soft"
             />
           </div>
 
-          <div className="space-y-1.5 flex flex-col justify-end">
-            <label className="text-xs font-bold text-slate-500 tracking-wide uppercase">Program Type <span className="text-red-500">*</span></label>
+          <div>
+            <label htmlFor="section-program-type" className="ui-label">Program Type <span className="text-red-500">*</span></label>
             <select
+              id="section-program-type"
               name="program_type_id"
               value={formData.program_type_id}
               onChange={handleChange}
               required
-              className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/10 transition-all font-medium text-slate-800"
+              className="ui-input-soft"
             >
               <option value="">Select Program Type</option>
               {programTypes.map(pt => (
@@ -91,32 +93,33 @@ export default function SectionModal({ isOpen, onClose, section = null, programT
             </select>
           </div>
 
-          <div className="space-y-1.5">
-            <label className="text-xs font-bold text-slate-500 tracking-wide uppercase">Promotion Rank (Order No)</label>
+          <div>
+            <label htmlFor="section-order-no" className="ui-label">Promotion Rank (Order No)</label>
             <input
+              id="section-order-no"
               type="number"
               name="order_no"
               value={formData.order_no}
               onChange={handleChange}
-              className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/10 transition-all font-medium text-slate-800"
+              className="ui-input-soft"
             />
-            <p className="text-xs text-slate-400 font-medium">Used to determine order when students are promoted.</p>
+            <p className="text-xs text-slate-400 font-medium mt-1">Used to determine order when students are promoted.</p>
           </div>
 
-          <div className="flex gap-3 pt-6 border-t border-slate-100 mt-2">
+          <div className="ui-modal-footer -mx-6 -mb-6 mt-4">
             <button
               type="button"
               onClick={onClose}
-              className="px-6 py-2.5 text-slate-500 font-bold hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-all"
+              className="ui-btn-secondary"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 bg-gradient-to-r from-brand-600 to-brand-500 text-white rounded-xl py-2.5 font-bold shadow-lg shadow-brand-500/30 hover:-translate-y-0.5 hover:shadow-brand-500/40 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+              className="ui-btn-primary flex-1"
             >
-              <Save className="w-5 h-5" />
+              <Save className="w-4 h-4" />
               {isSubmitting ? 'Saving...' : isEdit ? 'Update Section' : 'Create Section'}
             </button>
           </div>

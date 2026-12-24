@@ -427,16 +427,16 @@ export default function StudentModal({
   const qrData = student?.student_id || "";
 
   return (
-    <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-[fade-in_0.2s_ease-out]">
-      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col transform transition-all animate-[slide-up_0.3s_ease-out] overflow-hidden">
+    <div className="ui-modal-backdrop">
+      <div className="ui-modal-panel max-w-4xl max-h-[92vh]">
         {/* Modal Header */}
-        <div className="flex items-center justify-between border-b border-slate-100 px-8 py-5 bg-gradient-to-r from-slate-50 to-white">
+        <div className="ui-modal-header">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-2xl bg-brand-50 flex items-center justify-center text-brand-600 border border-brand-100 font-bold">
+            <div className="h-10 w-10 rounded-2xl bg-brand-50 flex items-center justify-center text-brand-600 border border-brand-100 font-bold shrink-0">
               <User className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-2xl font-black text-slate-800 tracking-tight">
+              <h2 className="ui-modal-title">
                 {isCreate
                   ? t("students.modal.createTitle")
                   : mode === "view"
@@ -456,15 +456,17 @@ export default function StudentModal({
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-500 rounded-full transition-colors"
+            className="ui-modal-close"
+            aria-label="Close dialog"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Modal Body */}
-        <div className="flex-1 overflow-y-auto px-8 py-6 custom-scrollbar relative">
+        <div className="flex-1 overflow-y-auto px-6 py-6 custom-scrollbar relative">
           {mode === "view" && student ? (
             /* VIEW MODE */
             <div className="space-y-6">
@@ -770,15 +772,16 @@ export default function StudentModal({
                     />
 
                     <div>
-                      <label className="text-xs font-bold text-slate-500 tracking-wide uppercase">
+                      <label htmlFor="student-sex" className="ui-label">
                         {t("students.modal.sex")} <span className="text-red-500">*</span>
                       </label>
                       <select
+                        id="student-sex"
                         name="sex"
                         value={formData.sex}
                         onChange={handleChange}
                         required
-                        className="w-full mt-1.5 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-brand-500 focus:bg-white transition-all font-medium text-slate-800"
+                        className="ui-input-soft"
                       >
                         <option value="Male">{t("common.male")}</option>
                         <option value="Female">{t("common.female")}</option>
@@ -799,15 +802,16 @@ export default function StudentModal({
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                   <div>
-                    <label className="text-xs font-bold text-slate-500 tracking-wide uppercase">
+                    <label htmlFor="student-edu-level" className="ui-label">
                       {t("students.fields.educationalLevel")} <span className="text-red-500">*</span>
                     </label>
                     <select
+                      id="student-edu-level"
                       name="educational_level"
                       value={formData.educational_level}
                       onChange={handleChange}
                       required
-                      className="w-full mt-1.5 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-brand-500 focus:bg-white transition-all font-medium text-slate-800"
+                      className="ui-input-soft"
                     >
                       {EDUCATION_LEVELS.map((lvl) => (
                         <option key={lvl.value} value={lvl.value}>
@@ -830,7 +834,7 @@ export default function StudentModal({
                   )}
 
                   <div>
-                    <label className="text-xs font-bold text-slate-500 tracking-wide uppercase">
+                    <label className="ui-label">
                       {t("students.modal.activityStatus")} <span className="text-red-500">*</span>
                     </label>
                     <div className="mt-1.5 flex gap-2">
@@ -1001,10 +1005,11 @@ export default function StudentModal({
 
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-5">
                   <div>
-                    <label className="text-xs font-bold text-slate-500 tracking-wide uppercase">
+                    <label htmlFor="student-track" className="ui-label">
                       {t("students.modal.programTrack")} <span className="text-red-500">*</span>
                     </label>
                     <select
+                      id="student-track"
                       name="track"
                       value={formData.track}
                       onChange={(e) => {
@@ -1021,7 +1026,7 @@ export default function StudentModal({
                         }));
                       }}
                       required
-                      className="w-full mt-1.5 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-brand-500 focus:bg-white font-medium text-slate-800"
+                      className="ui-input-soft"
                     >
                       <option value="PreKG">PreKG</option>
                       <option value="Regular">Regular</option>
@@ -1031,16 +1036,17 @@ export default function StudentModal({
 
                   {formData.track === "Regular" && (
                     <div>
-                      <label className="text-xs font-bold text-slate-500 tracking-wide uppercase">
+                      <label htmlFor="student-classification" className="ui-label">
                         {t("students.modal.regularClassification")}{" "}
                         <span className="text-red-500">*</span>
                       </label>
                       <select
+                        id="student-classification"
                         name="classification"
                         value={formData.classification}
                         onChange={handleChange}
                         required
-                        className="w-full mt-1.5 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-brand-500 focus:bg-white font-medium text-slate-800"
+                        className="ui-input-soft"
                       >
                         {REGULAR_CLASSIFICATIONS.map((c) => (
                           <option key={c.value} value={c.value}>
@@ -1053,7 +1059,7 @@ export default function StudentModal({
 
                   {formData.track === "Regular" && (
                     <div className="flex flex-col justify-end">
-                      <label className="text-xs font-bold text-slate-500 tracking-wide uppercase mb-1.5">
+                      <label className="ui-label">
                         {t("students.modal.shift")}
                       </label>
                       <label className="flex items-center gap-2.5 px-4 py-2.5 bg-indigo-50/80 border border-indigo-200 rounded-xl cursor-pointer hover:bg-indigo-100/70 transition-all select-none">
@@ -1092,22 +1098,23 @@ export default function StudentModal({
                         onChange={handleChange}
                         placeholder="ለምሳሌ፡ 1፣ 2፣ 2016"
                         required
-                        className="w-full mt-1.5 px-4 py-2.5 bg-amber-50/80 border border-amber-300 rounded-xl outline-none focus:border-brand-500 focus:bg-white font-bold text-slate-800 shadow-sm"
+                        className="w-full mt-1.5 px-4 py-2.5 bg-amber-50/80 border border-amber-300 rounded-xl outline-none focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/10 font-bold text-slate-800 transition-all"
                       />
                       <p className="text-[10px] text-amber-700 mt-1 font-medium">የተማሪ መታወቂያ: DIS/<strong>{formData.round || "ዙር"}</strong>/...</p>
                     </div>
                   )}
 
                   <div>
-                    <label className="text-xs font-bold text-slate-500 tracking-wide uppercase">
+                    <label htmlFor="student-section" className="ui-label">
                       {t("students.modal.assignSection")} <span className="text-red-500">*</span>
                     </label>
                     <select
+                      id="student-section"
                       name="section_id"
                       value={formData.section_id}
                       onChange={handleChange}
                       required
-                      className="w-full mt-1.5 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-brand-500 focus:bg-white font-medium text-slate-800"
+                      className="ui-input-soft"
                     >
                       <option value="">{t("students.modal.selectSection")}</option>
                       {filteredSections.map((s) => (
@@ -1119,15 +1126,16 @@ export default function StudentModal({
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-slate-500 tracking-wide uppercase">
+                    <label htmlFor="student-status" className="ui-label">
                       {t("students.modal.enrollmentStatus")} <span className="text-red-500">*</span>
                     </label>
                     <select
+                      id="student-status"
                       name="status"
                       value={formData.status}
                       onChange={handleChange}
                       required
-                      className="w-full mt-1.5 px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-brand-500 focus:bg-white font-medium text-slate-800"
+                      className="ui-input-soft"
                     >
                       <option value="new">{t("students.modal.newStudent")}</option>
                       <option value="regular">{t("students.modal.regularStudent")}</option>
@@ -1188,12 +1196,12 @@ export default function StudentModal({
         </div>
 
         {/* Modal Footer */}
-        <div className="border-t border-slate-100 px-8 py-5 bg-slate-50 flex items-center justify-between">
+        <div className="px-6 py-4 border-t border-slate-100 bg-slate-50/70 flex items-center justify-between shrink-0">
           {!isCreate && canDelete && mode === "edit" && (
             <button
               type="button"
               onClick={handleDelete}
-              className="flex items-center gap-2 text-red-500 font-bold hover:text-red-700 bg-red-50 hover:bg-red-100 px-4 py-2.5 rounded-xl transition-all"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-red-600 bg-red-50 border border-red-200 hover:bg-red-100 hover:text-red-700 transition-all cursor-pointer"
             >
               <Trash2 className="w-4 h-4" /> {t("students.modal.deleteStudent")}
             </button>
@@ -1203,7 +1211,7 @@ export default function StudentModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-6 py-2.5 text-slate-600 font-bold hover:text-slate-800 transition-colors"
+              className="ui-btn-ghost"
             >
               {t("common.close")}
             </button>
@@ -1212,7 +1220,7 @@ export default function StudentModal({
                 form="student-form"
                 type="submit"
                 disabled={isSubmitting}
-                className="flex items-center gap-2 px-7 py-2.5 bg-gradient-to-r from-brand-600 to-brand-500 text-white rounded-xl font-bold shadow-lg shadow-brand-500/20 hover:-translate-y-0.5 transition-all disabled:opacity-50"
+                className="ui-btn-primary"
               >
                 <Save className="w-4 h-4" />
                 {isSubmitting
@@ -1239,18 +1247,19 @@ function InputField({
   required = false,
 }) {
   return (
-    <div className="space-y-1.5">
-      <label className="text-xs font-bold text-slate-500 tracking-wide uppercase">
+    <div>
+      <label htmlFor={`field-${name}`} className="ui-label">
         {label} {required && <span className="text-red-500">*</span>}
       </label>
       <input
+        id={`field-${name}`}
         type={type}
         name={name}
         placeholder={placeholder}
         value={value}
         onChange={onChange}
         required={required}
-        className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/10 transition-all font-medium text-slate-800 text-sm"
+        className="ui-input-soft"
       />
     </div>
   );

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import api, { formatApiError } from "../../services/api";
 import { useNavigate } from "react-router-dom";
-import { Crown, ShieldCheck, UserPlus, KeyRound } from "lucide-react";
+import { Crown, ShieldCheck, UserPlus, KeyRound, AlertCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 export default function Setup() {
@@ -77,14 +77,14 @@ export default function Setup() {
   };
 
   return (
-    <div className="min-h-screen bg-surface-50 flex items-center justify-center relative overflow-hidden font-sans selection:bg-brand-200 p-4">
+    <div className="min-h-screen bg-surface-50 flex items-center justify-center relative overflow-hidden font-sans selection:bg-brand-200 px-6 py-10">
       {/* Immersive Background */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <div className="absolute top-[-25%] right-[-15%] w-[65vw] h-[65vw] rounded-full bg-brand-500/15 filter blur-[120px] animate-pulse"></div>
         <div className="absolute bottom-[-20%] left-[-15%] w-[60vw] h-[60vw] rounded-full bg-amber-500/10 filter blur-[130px]"></div>
       </div>
 
-      <div className="z-10 w-full max-w-[480px] animate-[slide-up_0.6s_cubic-bezier(0.16,1,0.3,1)]">
+      <div className="z-10 w-full max-w-[460px] animate-[slide-up_0.6s_cubic-bezier(0.16,1,0.3,1)]">
         {/* Brand Header */}
         <div className="text-center mb-8">
           <div className="mx-auto w-24 h-24 rounded-3xl p-1 bg-gradient-to-tr from-brand-800 via-brand-600 to-amber-500 shadow-2xl shadow-brand-900/40 flex items-center justify-center mb-5 hover:scale-105 transition-transform">
@@ -109,10 +109,11 @@ export default function Setup() {
         </div>
 
         {/* Glass Card Form */}
-        <div className="glass-panel p-8 md:p-10 border border-white/80 shadow-2xl shadow-brand-950/10">
+        <div className="glass-panel p-6 sm:p-8 md:p-10 border border-white/80 shadow-2xl shadow-brand-950/10">
           {error && (
-            <div className="mb-6 p-4 rounded-xl bg-red-50 text-red-600 text-sm font-medium border border-red-100 animate-[fade-in_0.3s]">
-              {error}
+            <div className="mb-6 p-4 rounded-xl bg-red-50 text-red-600 text-sm font-medium border border-red-100 flex items-center gap-2.5 animate-[fade-in_0.3s]">
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span>{error}</span>
             </div>
           )}
 

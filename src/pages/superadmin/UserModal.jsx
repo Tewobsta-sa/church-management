@@ -147,58 +147,62 @@ export default function UserModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-2xl w-full max-w-lg max-h-[95vh] overflow-hidden flex flex-col shadow-2xl">
+    <div className="ui-modal-backdrop">
+      <div className="ui-modal-panel max-w-lg max-h-[92vh]">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-slate-200 flex items-center justify-between bg-slate-50/70">
+        <div className="ui-modal-header">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center shrink-0">
               <UserPlus className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-xl font-extrabold text-slate-800">
+              <h2 className="ui-modal-title">
                 {isEdit ? t("users.modal.editTitle") : t("users.modal.createTitle")}
               </h2>
-              <p className="text-xs font-semibold text-slate-500 mt-0.5">
+              <p className="text-xs font-medium text-slate-500 mt-0.5">
                 {t("users.modal.manageAccess")}
               </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-white transition-colors"
+            className="ui-modal-close"
             aria-label="Close dialog"
           >
-            <X className="w-6 h-6" />
+            <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Form */}
         <form
+          id="user-modal-form"
           onSubmit={handleSubmit}
-          className="flex-1 overflow-y-auto p-6 space-y-5"
+          className="flex-1 overflow-y-auto p-6 space-y-5 custom-scrollbar"
         >
           {/* Name */}
           <div>
-            <label className="block text-sm font-bold text-slate-700 mb-1.5">
+            <label htmlFor="user-name" className="ui-label">
               {t("users.modal.fullName")} <span className="text-red-500">*</span>
             </label>
             <input
+              id="user-name"
               type="text"
               name="name"
               value={formData.name}
               onChange={handleChange}
               required
-              className="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
+              className="ui-input-soft"
             />
           </div>
 
           {/* Username */}
           <div>
-            <label className="block text-sm font-medium mb-1">
+            <label htmlFor="user-username" className="ui-label">
               {t("users.modal.username")} <span className="text-red-500">*</span>
             </label>
             <input
+              id="user-username"
               type="text"
               name="username"
               value={formData.username}
@@ -207,27 +211,26 @@ export default function UserModal({
               readOnly={isEdit}
               disabled={isEdit}
               title={isEdit ? t("users.modal.usernameLocked") : undefined}
-              className={`w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 ${
-                isEdit ? "bg-slate-100 text-slate-400 cursor-not-allowed" : ""
-              }`}
+              className="ui-input-soft"
             />
             {isEdit && (
-              <p className="text-[11px] text-slate-400 mt-1">{t("users.modal.usernameLocked")}</p>
+              <p className="text-xs text-slate-400 mt-1">{t("users.modal.usernameLocked")}</p>
             )}
           </div>
 
           {/* Email (optional) — hidden for super admin peers */}
           {!isSuperAdminPeer && (
             <div>
-              <label className="block text-sm font-medium mb-1">
-                Email <span className="text-slate-400 font-normal">(optional)</span>
+              <label htmlFor="user-email" className="ui-label">
+                Email <span className="text-slate-400 font-normal lowercase">(optional)</span>
               </label>
               <input
+                id="user-email"
                 type="email"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
+                className="ui-input-soft"
               />
               <p className="mt-1 text-xs text-slate-500">
                 If provided, the user receives their login details and later
@@ -240,31 +243,33 @@ export default function UserModal({
           {!isEdit ? (
             <>
               <div>
-                <label className="block text-sm font-medium mb-1">
+                <label htmlFor="user-password" className="ui-label">
                   {t("users.modal.password")} <span className="text-red-500">*</span>
                 </label>
                 <input
+                  id="user-password"
                   type="password"
                   name="password"
                   value={formData.password}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
+                  className="ui-input-soft"
                 />
                 {passwordChecklist}
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-1">
+                <label htmlFor="user-password-confirm" className="ui-label">
                   {t("users.modal.confirmPassword")} <span className="text-red-500">*</span>
                 </label>
                 <input
+                  id="user-password-confirm"
                   type="password"
                   name="password_confirmation"
                   value={formData.password_confirmation}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
+                  className="ui-input-soft"
                 />
                 {matchHint}
               </div>
@@ -276,31 +281,33 @@ export default function UserModal({
               the account owner.
             </p>
           ) : (
-            <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4 space-y-4">
+            <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-4 space-y-4">
               <p className="text-xs font-bold text-amber-800 uppercase tracking-wider">
                 {t("users.modal.resetOptional")}
               </p>
               <div>
-                <label className="block text-sm font-medium mb-1">{t("users.modal.newPassword")}</label>
+                <label htmlFor="user-new-password" className="ui-label">{t("users.modal.newPassword")}</label>
                 <input
+                  id="user-new-password"
                   type="password"
                   name="password"
                   value={formData.password}
                   onChange={handleChange}
                   minLength={8}
                   placeholder="Min. 8 characters"
-                  className="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 bg-white"
+                  className="ui-input"
                 />
                 {passwordChecklist}
               </div>
               <div>
-                <label className="block text-sm font-medium mb-1">{t("users.modal.confirmNewPassword")}</label>
+                <label htmlFor="user-confirm-new-password" className="ui-label">{t("users.modal.confirmNewPassword")}</label>
                 <input
+                  id="user-confirm-new-password"
                   type="password"
                   name="password_confirmation"
                   value={formData.password_confirmation}
                   onChange={handleChange}
-                  className="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 bg-white"
+                  className="ui-input"
                 />
                 {matchHint}
               </div>
@@ -309,14 +316,15 @@ export default function UserModal({
 
           {/* Role */}
           <div>
-            <label className="block text-sm font-medium mb-1">
+            <label htmlFor="user-role" className="ui-label">
               {t("users.role")} <span className="text-red-500">*</span>
             </label>
             <select
+              id="user-role"
               name="role"
               value={formData.role}
               onChange={handleChange}
-              className="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
+              className="ui-input-soft"
             >
               {selectableRoles.map((role) => (
                 <option key={role.value} value={role.value}>
@@ -330,30 +338,32 @@ export default function UserModal({
           {!isEdit && (
             <>
               <div>
-                <label className="block text-sm font-medium mb-1">
+                <label htmlFor="user-sec-q" className="ui-label">
                   {t("users.modal.securityQuestion")} <span className="text-red-500">*</span>
                 </label>
                 <input
+                  id="user-sec-q"
                   type="text"
                   name="security_question"
                   value={formData.security_question}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
+                  className="ui-input-soft"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium mb-1">
+                <label htmlFor="user-sec-a" className="ui-label">
                   {t("users.modal.securityAnswer")} <span className="text-red-500">*</span>
                 </label>
                 <input
+                  id="user-sec-a"
                   type="text"
                   name="security_answer"
                   value={formData.security_answer}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10"
+                  className="ui-input-soft"
                 />
               </div>
             </>
@@ -361,20 +371,22 @@ export default function UserModal({
         </form>
 
         {/* Footer */}
-        <div className="border-t border-slate-200 px-6 py-4 flex justify-end gap-3 bg-slate-50/70">
+        <div className="ui-modal-footer">
           <button
+            type="button"
             onClick={onClose}
-            className="px-4 py-2.5 text-slate-600 hover:bg-white border border-slate-200 rounded-lg font-bold transition-colors"
+            className="ui-btn-secondary"
           >
             {t("common.cancel")}
           </button>
 
           <button
-            onClick={handleSubmit}
+            type="submit"
+            form="user-modal-form"
             disabled={isSubmitting}
-            className="flex items-center gap-2 bg-brand-600 hover:bg-brand-700 disabled:bg-brand-300 text-white px-4 py-2.5 rounded-lg font-bold shadow-sm transition-colors"
+            className="ui-btn-primary"
           >
-            <Save className="w-5 h-5" />
+            <Save className="w-4 h-4" />
             {isSubmitting
               ? t("common.saving")
               : isEdit

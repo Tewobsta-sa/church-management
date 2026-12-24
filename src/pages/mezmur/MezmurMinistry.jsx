@@ -683,13 +683,13 @@ export default function MezmurMinistry() {
   return (
     <div className="space-y-8 animate-fade-in">
       {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="ui-page-header">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight flex items-center gap-3">
+          <h1 className="ui-page-title flex items-center gap-3">
             <Music className="w-8 h-8 text-brand-600" />
             {t("mezmur.pageTitle")}
           </h1>
-          <p className="text-slate-500 font-medium mt-0.5">
+          <p className="ui-page-subtitle">
             {t("mezmur.pageSubtitle")}
           </p>
         </div>
@@ -698,6 +698,7 @@ export default function MezmurMinistry() {
       {/* Main Tabs */}
       <div className="flex gap-2 p-1.5 bg-slate-100 rounded-2xl w-fit flex-wrap">
         <button
+          type="button"
           onClick={() => setActiveMainTab("groups")}
           className={`px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 ${
             activeMainTab === "groups"
@@ -710,6 +711,7 @@ export default function MezmurMinistry() {
         </button>
 
         <button
+          type="button"
           onClick={() => setActiveMainTab("exams")}
           className={`px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 ${
             activeMainTab === "exams"
@@ -723,6 +725,7 @@ export default function MezmurMinistry() {
 
         {(isYesewHabt || isSuperAdmin) && (
           <button
+            type="button"
             onClick={() => setActiveMainTab("passed_queue")}
             className={`px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 ${
               activeMainTab === "passed_queue"
@@ -756,6 +759,7 @@ export default function MezmurMinistry() {
 
                 {canManageMinistry && (
                   <button
+                    type="button"
                     onClick={() => setCreateMinistryModal(true)}
                     className="flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg text-xs font-bold transition-colors cursor-pointer"
                   >
@@ -821,6 +825,7 @@ export default function MezmurMinistry() {
                         </div>
 
                         <button
+                          type="button"
                           onClick={() => handleExportMinistryPDF(m)}
                           disabled={exportingPdfId === m.id}
                           className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl text-[11px] font-black transition-all shadow-sm disabled:opacity-50 cursor-pointer"
@@ -845,9 +850,9 @@ export default function MezmurMinistry() {
                 </h3>
               </div>
 
-              <table className="w-full text-left">
+              <table className="ui-table w-full text-left">
                 <thead>
-                  <tr className="bg-slate-50/50 border-b border-slate-200/60 text-slate-400 text-xs tracking-wider uppercase font-bold">
+                  <tr className="ui-table-head">
                     <th className="px-8 py-4">{t("mezmur.ministries.squad")}</th>
                     <th className="px-8 py-4">{t("mezmur.ministries.totalStudents")}</th>
                     <th className="px-8 py-4">{t("mezmur.ministries.dates")}</th>
@@ -907,6 +912,7 @@ export default function MezmurMinistry() {
               </h3>
               {canManageMezmur && (
                 <button
+                  type="button"
                   onClick={() => setCreateExamModal(true)}
                   className="p-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 rounded-lg text-xs font-bold cursor-pointer"
                 >
@@ -1010,6 +1016,7 @@ export default function MezmurMinistry() {
                     {canManageMezmur && (
                       <>
                         <button
+                          type="button"
                           onClick={handleSaveAllResults}
                           disabled={savingResults}
                           className="flex items-center gap-1.5 px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow transition-all disabled:opacity-50 cursor-pointer"
@@ -1019,6 +1026,7 @@ export default function MezmurMinistry() {
                         </button>
 
                         <button
+                          type="button"
                           onClick={handleSendPassedToYesewHabt}
                           disabled={sendingPassed}
                           className="flex items-center gap-1.5 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold uppercase tracking-wider transition-all disabled:opacity-50 cursor-pointer"
@@ -1042,6 +1050,7 @@ export default function MezmurMinistry() {
                     </span>
                     <div className="flex items-center gap-2 flex-wrap">
                       <button
+                        type="button"
                         onClick={() => handleBulkMarkStatus("passed")}
                         className="flex items-center gap-1.5 px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer"
                       >
@@ -1049,6 +1058,7 @@ export default function MezmurMinistry() {
                         Mark Passed
                       </button>
                       <button
+                        type="button"
                         onClick={() => handleBulkMarkStatus("failed")}
                         className="flex items-center gap-1.5 px-4 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow-sm transition-all cursor-pointer"
                       >
@@ -1056,6 +1066,7 @@ export default function MezmurMinistry() {
                         Mark Failed
                       </button>
                       <button
+                        type="button"
                         onClick={() => handleBulkMarkStatus("pending")}
                         className="px-4 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
                       >
@@ -1073,6 +1084,7 @@ export default function MezmurMinistry() {
                   <div className="px-6 py-3.5 bg-linear-to-r from-emerald-50 via-teal-50 to-slate-50 border-b border-emerald-100 flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
                       <button
+                        type="button"
                         onClick={toggleSelectAllPassed}
                         className="text-xs font-black uppercase tracking-wider px-3 py-1.5 bg-white border border-emerald-200 text-emerald-800 rounded-lg hover:bg-emerald-100 transition-colors cursor-pointer"
                       >
@@ -1096,7 +1108,7 @@ export default function MezmurMinistry() {
                         onChange={(e) =>
                           setExamTargetMinistryId(e.target.value)
                         }
-                        className="px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none"
+                        className="px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 cursor-pointer transition-all"
                       >
                         <option value="">-- Choose Ministry --</option>
                         {ministries.map((m) => (
@@ -1107,6 +1119,7 @@ export default function MezmurMinistry() {
                       </select>
 
                       <button
+                        type="button"
                         onClick={handleBulkAssignFromExam}
                         disabled={
                           bulkAssigningExam || selectedExamStudents.length === 0
@@ -1125,13 +1138,14 @@ export default function MezmurMinistry() {
                 {/* Search Bar */}
                 <div className="p-4 border-b border-slate-100 bg-white flex items-center gap-4">
                   <div className="relative flex-1 max-w-sm">
-                    <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+                    <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     <input
                       type="text"
+                      aria-label="Filter student candidates"
                       placeholder="Filter student candidates..."
                       value={examSearch}
                       onChange={(e) => setExamSearch(e.target.value)}
-                      className="w-full pl-9 pr-4 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium outline-none"
+                      className="w-full pl-10 pr-4 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 transition-all"
                     />
                   </div>
                   <div className="flex items-center gap-2">
@@ -1146,7 +1160,7 @@ export default function MezmurMinistry() {
 
                 {/* Evaluation Table */}
                 <div className="overflow-x-auto max-h-137.5 custom-scrollbar">
-                  <table className="w-full text-left">
+                  <table className="ui-table w-full text-left">
                     <thead>
                       <tr className="bg-white text-[10px] uppercase font-bold text-slate-400 tracking-wider sticky top-0 z-10 border-b border-slate-200">
                         {(canManageMezmur || isSuperAdmin) && (
@@ -1266,7 +1280,7 @@ export default function MezmurMinistry() {
                                       );
                                     }
                                   }}
-                                  className="w-16 px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-center font-bold text-slate-800 outline-none focus:border-brand-500 text-xs"
+                                  className="w-16 px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-center font-bold text-slate-800 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 focus:bg-white text-xs transition-all"
                                 />
                               </td>
 
@@ -1375,6 +1389,7 @@ export default function MezmurMinistry() {
           <div className="px-6 py-3.5 bg-linear-to-r from-emerald-50 via-teal-50 to-slate-50 border-b border-emerald-100 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <button
+                type="button"
                 onClick={toggleSelectAllQueue}
                 className="text-xs font-black uppercase tracking-wider px-3 py-1.5 bg-white border border-emerald-200 text-emerald-800 rounded-lg hover:bg-emerald-100 transition-colors cursor-pointer"
               >
@@ -1395,7 +1410,7 @@ export default function MezmurMinistry() {
               <select
                 value={queueTargetMinistryId}
                 onChange={(e) => setQueueTargetMinistryId(e.target.value)}
-                className="px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 focus:outline-none"
+                className="px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 cursor-pointer transition-all"
               >
                 <option value="">{t("mezmur.queue.selectTarget")}</option>
                 {ministries
@@ -1412,6 +1427,7 @@ export default function MezmurMinistry() {
               </select>
 
               <button
+                type="button"
                 onClick={handleBulkAssignFromQueue}
                 disabled={
                   bulkAssigningQueue ||
@@ -1429,7 +1445,7 @@ export default function MezmurMinistry() {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full text-left">
+            <table className="ui-table w-full text-left">
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200/60 text-[10px] uppercase font-bold text-slate-400 tracking-wider">
                   <th className="px-4 py-4 w-10 text-center">
@@ -1561,6 +1577,7 @@ export default function MezmurMinistry() {
 
                         <td className="px-6 py-5 text-right">
                           <button
+                            type="button"
                             onClick={async () => {
                               const targetId =
                                 examMinistry?.id ||
@@ -1654,24 +1671,26 @@ export default function MezmurMinistry() {
 
       {/* Create Ministry Modal */}
       {createMinistryModal && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-[fade-in_0.2s_ease-out]">
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden">
-            <div className="flex items-center justify-between px-7 py-5 border-b border-slate-100 bg-slate-50/50">
-              <h3 className="text-xl font-black text-slate-800 flex items-center gap-2">
+        <div className="ui-modal-backdrop">
+          <div className="ui-modal-panel max-w-lg overflow-hidden">
+            <div className="ui-modal-header">
+              <h3 className="ui-modal-title flex items-center gap-2">
                 <Landmark className="w-5 h-5 text-emerald-600" />
                 {t("mezmur.ministries.createTitle")}
               </h3>
               <button
+                type="button"
                 onClick={() => setCreateMinistryModal(false)}
-                className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-500 rounded-full cursor-pointer"
+                className="ui-modal-close"
+                aria-label="Close dialog"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateMinistry} className="p-7 space-y-5">
+            <form onSubmit={handleCreateMinistry} className="p-6 space-y-5">
               <div>
-                <label className="text-xs font-bold text-slate-600 uppercase tracking-wider block mb-1.5">
+                <label className="ui-label">
                   {t("mezmur.ministries.name")} <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -1680,7 +1699,7 @@ export default function MezmurMinistry() {
                   value={ministryName}
                   onChange={(e) => setMinistryName(e.target.value)}
                   required
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium outline-none focus:border-emerald-500"
+                  className="ui-input-soft focus:border-emerald-500 focus:ring-emerald-500/10"
                 />
               </div>
 
@@ -1693,7 +1712,7 @@ export default function MezmurMinistry() {
                 />
 
                 <div>
-                  <label className="text-xs font-bold text-slate-600 uppercase tracking-wider block mb-1.5">
+                  <label className="ui-label">
                     {t("mezmur.ministries.location")}
                   </label>
                   <input
@@ -1701,13 +1720,13 @@ export default function MezmurMinistry() {
                     placeholder={t("mezmur.ministries.locationPlaceholder")}
                     value={ministryLocation}
                     onChange={(e) => setMinistryLocation(e.target.value)}
-                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium outline-none focus:border-emerald-500 text-xs"
+                    className="ui-input-soft focus:border-emerald-500 focus:ring-emerald-500/10 text-xs"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="text-xs font-bold text-slate-600 uppercase tracking-wider block mb-1.5">
+                <label className="ui-label">
                   {t("mezmur.ministries.notes")}
                 </label>
                 <textarea
@@ -1715,22 +1734,22 @@ export default function MezmurMinistry() {
                   value={ministryNotes}
                   onChange={(e) => setMinistryNotes(e.target.value)}
                   rows={3}
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium outline-none focus:border-emerald-500 text-xs"
+                  className="ui-input-soft focus:border-emerald-500 focus:ring-emerald-500/10 text-xs"
                 />
               </div>
 
-              <div className="flex justify-end gap-3 pt-2">
+              <div className="ui-modal-footer -mx-6 -mb-6 mt-2">
                 <button
                   type="button"
                   onClick={() => setCreateMinistryModal(false)}
-                  className="px-5 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer"
+                  className="ui-btn-secondary"
                 >
                   {t("common.cancel")}
                 </button>
                 <button
                   type="submit"
                   disabled={creatingMinistry}
-                  className="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow cursor-pointer disabled:opacity-50"
+                  className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow cursor-pointer disabled:opacity-50 transition-colors"
                 >
                   {creatingMinistry ? t("mezmur.ministries.creating") : t("mezmur.ministries.save")}
                 </button>
@@ -1742,31 +1761,33 @@ export default function MezmurMinistry() {
 
       {/* Create Exam Modal */}
       {createExamModal && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-[fade-in_0.2s_ease-out]">
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-lg overflow-hidden">
-            <div className="flex items-center justify-between px-7 py-5 border-b border-slate-100 bg-slate-50/50">
-              <h3 className="text-xl font-black text-slate-800 flex items-center gap-2">
+        <div className="ui-modal-backdrop">
+          <div className="ui-modal-panel max-w-lg overflow-hidden">
+            <div className="ui-modal-header">
+              <h3 className="ui-modal-title flex items-center gap-2">
                 <Award className="w-5 h-5 text-brand-600" />
                 {t("mezmur.exams.createTitle")}
               </h3>
               <button
+                type="button"
                 onClick={() => setCreateExamModal(false)}
-                className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-500 rounded-full cursor-pointer"
+                className="ui-modal-close"
+                aria-label="Close dialog"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateExam} className="p-7 space-y-5">
+            <form onSubmit={handleCreateExam} className="p-6 space-y-5">
               {/* Linked Ministry Selection */}
               <div>
-                <label className="text-xs font-bold text-slate-600 uppercase tracking-wider block mb-1.5">
+                <label className="ui-label">
                   {t("mezmur.exams.forMinistry")}
                 </label>
                 <select
                   value={examMinistryId}
                   onChange={(e) => setExamMinistryId(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 outline-none focus:border-brand-500 text-sm"
+                  className="ui-input-soft font-bold cursor-pointer"
                 >
                   <option value="">
                     {t("mezmur.exams.generalExam")}
@@ -1784,13 +1805,13 @@ export default function MezmurMinistry() {
 
               {/* Target Student Group */}
               <div>
-                <label className="text-xs font-bold text-slate-600 uppercase tracking-wider block mb-1.5">
+                <label className="ui-label">
                   {t("mezmur.exams.targetGroup")}
                 </label>
                 <select
                   value={examTargetClass}
                   onChange={(e) => setExamTargetClass(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 outline-none focus:border-brand-500 text-sm"
+                  className="ui-input-soft font-bold cursor-pointer"
                 >
                   <option value="">{t("mezmur.exams.allStudents")}</option>
                   <option value="htsanat">ሕፃናት (Htsanat)</option>
@@ -1805,7 +1826,7 @@ export default function MezmurMinistry() {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-slate-600 uppercase tracking-wider block mb-1.5">
+                <label className="ui-label">
                   {t("mezmur.exams.titleField")} <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -1814,7 +1835,7 @@ export default function MezmurMinistry() {
                   value={examTitle}
                   onChange={(e) => setExamTitle(e.target.value)}
                   required
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium outline-none focus:border-brand-500"
+                  className="ui-input-soft"
                 />
               </div>
 
@@ -1828,7 +1849,7 @@ export default function MezmurMinistry() {
               </div>
 
               <div>
-                <label className="text-xs font-bold text-slate-600 uppercase tracking-wider block mb-1.5">
+                <label className="ui-label">
                   {t("mezmur.exams.desc")}
                 </label>
                 <textarea
@@ -1836,21 +1857,21 @@ export default function MezmurMinistry() {
                   value={examDesc}
                   onChange={(e) => setExamDesc(e.target.value)}
                   rows={3}
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium outline-none focus:border-brand-500"
+                  className="ui-input-soft"
                 />
               </div>
 
-              <div className="flex justify-end gap-3 pt-2">
+              <div className="ui-modal-footer -mx-6 -mb-6 mt-2">
                 <button
                   type="button"
                   onClick={() => setCreateExamModal(false)}
-                  className="px-5 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer"
+                  className="ui-btn-secondary"
                 >
                   {t("common.cancel")}
                 </button>
                 <button
                   type="submit"
-                  className="px-6 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-black uppercase tracking-wider shadow cursor-pointer"
+                  className="ui-btn-primary"
                 >
                   {t("mezmur.exams.create")}
                 </button>

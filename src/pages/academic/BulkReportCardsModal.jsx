@@ -201,8 +201,8 @@ export default function BulkReportCardsModal({ isOpen, onClose, initialSectionId
   const currentStudent = reportCards[activePreviewIndex] || null;
 
   return (
-    <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-[fade-in_0.2s_ease-out]">
-      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-6xl max-h-[94vh] flex flex-col overflow-hidden">
+    <div className="ui-modal-backdrop">
+      <div className="ui-modal-panel max-w-6xl max-h-[94vh] flex flex-col overflow-hidden">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center justify-between px-8 py-5 border-b border-slate-100 bg-slate-50/50 gap-4">
           <div>
@@ -223,6 +223,7 @@ export default function BulkReportCardsModal({ isOpen, onClose, initialSectionId
 
           <div className="flex items-center gap-3">
             <button
+              type="button"
               onClick={handleDownloadPDF}
               disabled={downloading || reportCards.length === 0}
               className="flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold shadow-lg transition-all text-xs uppercase tracking-wider text-white disabled:opacity-50"
@@ -244,17 +245,20 @@ export default function BulkReportCardsModal({ isOpen, onClose, initialSectionId
             </button>
 
             <button
+              type="button"
               onClick={handlePrint}
               disabled={reportCards.length === 0 || printing}
-              className="flex items-center gap-2 px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-xs uppercase tracking-wider transition-all disabled:opacity-50"
+              className="ui-btn-secondary"
             >
               <Printer className="w-4 h-4" />
               {printing ? "Preparing..." : "Print"}
             </button>
 
             <button
+              type="button"
               onClick={onClose}
-              className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-500 rounded-full transition-colors ml-2"
+              className="ui-modal-close"
+              aria-label="Close dialog"
             >
               <X className="w-5 h-5" />
             </button>
@@ -341,7 +345,7 @@ export default function BulkReportCardsModal({ isOpen, onClose, initialSectionId
         </div>
 
         {/* Modal Main Body */}
-        <div className="flex-1 overflow-y-auto p-6 bg-slate-100/60 flex flex-col items-center">
+        <div className="flex-1 overflow-y-auto custom-scrollbar p-6 bg-slate-100/60 flex flex-col items-center">
           {loading ? (
             <div className="flex flex-col items-center justify-center py-20">
               <div className="w-12 h-12 border-4 border-brand-500 border-t-transparent rounded-full animate-spin mb-4" />
@@ -367,16 +371,18 @@ export default function BulkReportCardsModal({ isOpen, onClose, initialSectionId
 
                 <div className="flex items-center gap-2">
                   <button
+                    type="button"
                     onClick={() => setActivePreviewIndex((prev) => Math.max(0, prev - 1))}
                     disabled={activePreviewIndex === 0}
-                    className="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold disabled:opacity-30"
+                    className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold disabled:opacity-30 transition-colors"
                   >
                     Previous
                   </button>
                   <button
+                    type="button"
                     onClick={() => setActivePreviewIndex((prev) => Math.min(reportCards.length - 1, prev + 1))}
                     disabled={activePreviewIndex === reportCards.length - 1}
-                    className="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold disabled:opacity-30"
+                    className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold disabled:opacity-30 transition-colors"
                   >
                     Next
                   </button>

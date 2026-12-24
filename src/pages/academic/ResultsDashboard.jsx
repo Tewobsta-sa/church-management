@@ -125,13 +125,13 @@ export default function ResultsDashboard() {
   return (
     <div className="space-y-8 animate-[fade-in_0.3s_ease-out]">
       {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <div className="ui-page-header">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight flex items-center gap-3">
+          <h1 className="ui-page-title flex items-center gap-3">
             <Trophy className="w-8 h-8 text-amber-500" />
             Section Rankings
           </h1>
-          <p className="text-slate-500 font-medium mt-1">
+          <p className="ui-page-subtitle">
             Performance leaderboard for the Young Program sections
           </p>
         </div>
@@ -154,8 +154,9 @@ export default function ResultsDashboard() {
           </div>
 
           <button
+            type="button"
             onClick={() => setBulkReportModalOpen(true)}
-            className="flex items-center gap-2 px-5 py-3 bg-brand-600 hover:bg-brand-700 text-white rounded-2xl font-bold shadow-lg shadow-brand-500/20 text-xs uppercase tracking-wider transition-all cursor-pointer"
+            className="ui-btn-primary"
           >
             <GraduationCap className="w-4 h-4" />
             Bulk Report Cards (PDF)
@@ -250,7 +251,12 @@ export default function ResultsDashboard() {
                   <p className="text-xs text-slate-400">{s.student_id}</p>
                 </div>
 
-                <button onClick={() => handleViewReport(s.id)} className="p-2">
+                <button
+                  type="button"
+                  onClick={() => handleViewReport(s.id)}
+                  className="ui-btn-icon text-slate-400 hover:text-brand-600 hover:bg-brand-50"
+                  aria-label={`View report for ${s.name}`}
+                >
                   <FileText className="w-5 h-5" />
                 </button>
               </div>
@@ -261,12 +267,12 @@ export default function ResultsDashboard() {
 
       {/* Report Modal */}
       {reportModalOpen && (
-        <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center z-50 p-6">
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-6xl max-h-[90vh] overflow-y-auto">
+        <div className="ui-modal-backdrop">
+          <div className="ui-modal-panel max-w-6xl overflow-y-auto custom-scrollbar">
             {/* Header */}
-            <div className="px-10 py-8 border-b border-slate-100 flex justify-between items-start">
+            <div className="ui-modal-header sticky top-0 z-10 !items-start">
               <div>
-                <h2 className="text-3xl font-black text-slate-800">
+                <h2 className="ui-modal-title">
                   Student Report Card
                 </h2>
                 <div className="flex items-center gap-3">
@@ -282,23 +288,29 @@ export default function ResultsDashboard() {
                 </div>
               </div>
 
-              <div className="flex gap-3">
+              <div className="flex items-center gap-2">
                 <button
+                  type="button"
                   onClick={handlePrint}
-                  className="flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-xl"
+                  className="ui-btn-secondary"
                 >
                   <Printer className="w-4 h-4" />
                   Print / Save PDF
                 </button>
 
-                <button onClick={() => setReportModalOpen(false)}>
-                  <X className="w-6 h-6" />
+                <button
+                  type="button"
+                  onClick={() => setReportModalOpen(false)}
+                  className="ui-modal-close"
+                  aria-label="Close dialog"
+                >
+                  <X className="w-5 h-5" />
                 </button>
               </div>
             </div>
 
             {/* Body */}
-            <div className="p-10">
+            <div className="p-6 sm:p-8">
               {reportLoading ? (
                 <div>Loading report...</div>
               ) : (
@@ -315,7 +327,7 @@ export default function ResultsDashboard() {
 
                   {/* Table */}
                   <div className="overflow-x-auto rounded-2xl border border-slate-200">
-                    <table className="w-full text-sm">
+                    <table className="ui-table w-full text-sm">
                       <tbody>
                         {selectedStudentReport?.courses?.map((course) => {
                           const studentId = selectedStudentReport?.student?.id;

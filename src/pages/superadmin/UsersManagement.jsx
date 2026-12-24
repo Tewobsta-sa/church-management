@@ -95,16 +95,17 @@ export default function UsersManagement() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="ui-page-header">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight">System & Users</h1>
-          <p className="text-slate-500 font-medium mt-1">Manage global access and user accounts</p>
+          <h1 className="ui-page-title">System & Users</h1>
+          <p className="ui-page-subtitle">Manage global access and user accounts</p>
         </div>
         <button
+          type="button"
           onClick={() => openModal(null, "create")}
-          className="flex items-center gap-2 bg-gradient-to-r from-brand-600 to-brand-500 text-white px-5 py-2.5 rounded-xl font-bold shadow-lg shadow-brand-500/30 hover:-translate-y-0.5 transition-all"
+          className="ui-btn-primary"
         >
-          <Plus className="w-5 h-5" />
+          <Plus className="w-4 h-4" />
           Register User
         </button>
       </div>
@@ -118,59 +119,62 @@ export default function UsersManagement() {
         </div>
       )}
 
-      <div className="glass-panel p-2">
+      <div className="glass-panel p-3">
         <div className="relative w-full">
-          <Search className="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
           <input
             type="text"
+            aria-label="Search users by name or username"
             placeholder="Search by name or username..."
             value={search}
             onChange={(e) => {
               setSearch(e.target.value);
               setCurrentPage(1);
             }}
-            className="w-full pl-10 pr-4 py-3 bg-white/70 border border-slate-200 rounded-xl outline-none focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/10 font-medium text-slate-800 transition-all"
+            className="ui-input pl-10"
           />
         </div>
       </div>
 
-        <div className="flex gap-4 border-b border-slate-200/60 pb-4 mb-4 mt-6">
-          <button 
-            onClick={() => setActiveTab('users')}
-            className={`px-4 py-2 font-bold rounded-lg transition-all ${activeTab === 'users' ? 'bg-brand-600 text-white shadow-md' : 'text-slate-500 hover:bg-slate-100'}`}
+      <div className="ui-tabs">
+        <button
+          type="button"
+          onClick={() => setActiveTab('users')}
+          className={`ui-tab ${activeTab === 'users' ? 'ui-tab-active' : 'ui-tab-inactive'}`}
+        >
+          User Accounts
+        </button>
+        {isSuperAdmin && (
+          <button
+            type="button"
+            onClick={() => setActiveTab('logs')}
+            className={`ui-tab ${activeTab === 'logs' ? 'ui-tab-active' : 'ui-tab-inactive'}`}
           >
-            User Accounts
+            System Activity Logs
           </button>
-          {isSuperAdmin && (
-            <button 
-              onClick={() => setActiveTab('logs')}
-              className={`px-4 py-2 font-bold rounded-lg transition-all ${activeTab === 'logs' ? 'bg-brand-600 text-white shadow-md' : 'text-slate-500 hover:bg-slate-100'}`}
-            >
-              System Activity Logs
-            </button>
-          )}
-        </div>
+        )}
+      </div>
 
       {activeTab === 'users' ? (
         <div className="glass-panel overflow-hidden">
           <div className="overflow-x-auto">
-          <table className="w-full text-left">
+          <table className="ui-table w-full text-left">
             <thead>
-              <tr className="bg-slate-50/50 border-b border-slate-200/60 text-slate-500 text-sm tracking-wide">
-                <th className="px-6 py-4 font-semibold">User Details</th>
-                <th className="px-6 py-4 font-semibold">System Privileges</th>
-                <th className="px-6 py-4 font-semibold text-right">Actions</th>
+              <tr className="ui-table-head">
+                <th className="px-6 py-4">User Details</th>
+                <th className="px-6 py-4">System Privileges</th>
+                <th className="px-6 py-4 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
               {users.map((user) => (
-                <tr key={user.id} className="hover:bg-slate-50/50 transition-colors group">
+                <tr key={user.id} className="hover:bg-slate-50/70 transition-colors group">
                   <td className="px-6 py-4">
-                    <p className="font-extrabold text-slate-800 flex items-center gap-2">
+                    <p className="font-bold text-slate-800 flex items-center gap-2 text-sm">
                        {user.name} 
                        {getUserRole(user) === 'super_admin' && <Shield className="w-4 h-4 text-amber-500" />}
                     </p>
-                    <p className="text-xs font-semibold text-slate-500 mt-0.5">@{user.username}</p>
+                    <p className="text-xs font-medium text-slate-500 mt-0.5">@{user.username}</p>
                   </td>
                   <td className="px-6 py-4">
                     <span className={`inline-flex px-3 py-1 rounded-full text-[10px] uppercase font-black tracking-widest border
@@ -181,19 +185,19 @@ export default function UsersManagement() {
                     </span>
                   </td>
                   <td className="px-6 py-4 text-right">
-                    <div className="flex gap-2 justify-end opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="flex gap-1.5 justify-end opacity-100 sm:opacity-75 sm:group-hover:opacity-100 transition-opacity">
                       {isSuperAdmin && (
                          <>
-                           <button onClick={() => openModal(user, "edit")} className="p-2 text-slate-400 hover:text-amber-500 hover:bg-amber-50 rounded-lg transition-colors tooltip" title="Edit Admin">
+                           <button type="button" onClick={() => openModal(user, "edit")} className="ui-btn-icon hover:text-amber-600 hover:bg-amber-50" title="Edit Admin" aria-label={`Edit ${user.name}`}>
                               <Settings className="w-4 h-4" />
                            </button>
                            {(user.id === currentUser?.id || getUserRole(user) !== 'super_admin') && (
-                             <button onClick={() => openModal(user, "edit")} className="p-2 text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors tooltip" title="Reset Password">
+                             <button type="button" onClick={() => openModal(user, "edit")} className="ui-btn-icon hover:text-emerald-600 hover:bg-emerald-50" title="Reset Password" aria-label={`Reset password for ${user.name}`}>
                                 <KeyRound className="w-4 h-4" />
                              </button>
                            )}
                            {user.id !== currentUser?.id && getUserRole(user) !== 'super_admin' && (
-                             <button onClick={() => handleDelete(user.id)} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors tooltip" title="Delete User">
+                             <button type="button" onClick={() => handleDelete(user.id)} className="ui-btn-icon hover:text-red-600 hover:bg-red-50" title="Delete User" aria-label={`Delete ${user.name}`}>
                                 <Trash2 className="w-4 h-4" />
                              </button>
                            )}
@@ -204,18 +208,26 @@ export default function UsersManagement() {
                 </tr>
               ))}
               {users.length === 0 && (
-                 <tr><td colSpan="3" className="text-center py-10 text-slate-500 font-bold">No users constructed.</td></tr>
+                 <tr>
+                   <td colSpan="3" className="text-center py-12 px-6">
+                     <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                       <Users className="w-6 h-6" />
+                     </div>
+                     <p className="text-sm font-bold text-slate-700">No user accounts found</p>
+                     <p className="text-xs text-slate-500 mt-1">Adjust your search or register a new user.</p>
+                   </td>
+                 </tr>
               )}
             </tbody>
           </table>
           </div>
 
           {totalPages > 1 && (
-            <div className="bg-slate-50/50 px-6 py-4 border-t border-slate-200/60 flex justify-between items-center text-sm font-medium text-slate-500">
+            <div className="bg-slate-50/70 px-6 py-4 border-t border-slate-200/60 flex justify-between items-center text-sm font-medium text-slate-500">
               <span>Viewing page <span className="text-brand-600 font-bold">{currentPage}</span> of {totalPages}</span>
               <div className="flex gap-2">
-                 <button onClick={() => setCurrentPage((p) => Math.max(1, p - 1))} disabled={currentPage === 1} className="px-4 py-2 border bg-white rounded-lg disabled:opacity-40 hover:bg-slate-50 transition-colors font-bold">Prev</button>
-                 <button onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="px-4 py-2 border bg-white rounded-lg disabled:opacity-40 hover:bg-slate-50 transition-colors font-bold">Next</button>
+                 <button type="button" onClick={() => setCurrentPage((p) => Math.max(1, p - 1))} disabled={currentPage === 1} className="ui-page-btn">Previous</button>
+                 <button type="button" onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages} className="ui-page-btn">Next</button>
               </div>
             </div>
           )}

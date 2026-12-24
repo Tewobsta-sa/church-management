@@ -21,12 +21,14 @@ import {
   AlertTriangle,
   Moon,
   Sun,
+  ImagePlus,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { useFeedback } from "../../context/FeedbackContext";
 import { useTranslation } from "react-i18next";
 import StudentModal from "./StudentModal";
 import BulkImportModal from "./BulkImportModal";
+import BulkPhotoImportModal from "./BulkPhotoImportModal";
 import IdCardExportModal from "./IdCardExportModal";
 import clsx from "clsx";
 
@@ -71,6 +73,7 @@ export default function StudentsList() {
   const [selectedStudent, setSelectedStudent] = useState(null);
   const [modalMode, setModalMode] = useState("view");
   const [importOpen, setImportOpen] = useState(false);
+  const [photosImportOpen, setPhotosImportOpen] = useState(false);
   const [idCardModalOpen, setIdCardModalOpen] = useState(false);
   const [idCardStudents, setIdCardStudents] = useState([]);
   const [idCardLoading, setIdCardLoading] = useState(false);
@@ -304,12 +307,12 @@ export default function StudentsList() {
   return (
     <div className="space-y-6 animate-[fade-in_0.3s_ease-out]">
       {/* Page Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="ui-page-header">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight">
+          <h1 className="ui-page-title">
             Student Management
           </h1>
-          <p className="text-slate-500 font-medium mt-0.5">
+          <p className="ui-page-subtitle">
             Registration, classification progression, ID cards, and student records
           </p>
         </div>
@@ -318,9 +321,10 @@ export default function StudentsList() {
           {/* Export ID Cards Button (Ye Sew Habt / Super Admin only) */}
           {canExportIdCards && (
             <button
+              type="button"
               onClick={handleExportIdCards}
               disabled={students.length === 0 || idCardLoading}
-              className="flex items-center gap-2 bg-white text-brand-700 border border-brand-200 px-4 py-2.5 rounded-xl font-bold shadow-sm hover:bg-brand-50 transition-all text-xs uppercase tracking-wider disabled:opacity-40"
+              className="ui-btn-secondary text-brand-700 border-brand-200 hover:bg-brand-50 text-xs uppercase tracking-wider"
             >
               {idCardLoading ? (
                 <div className="w-4 h-4 border-2 border-brand-600 border-t-transparent rounded-full animate-spin" />
@@ -336,19 +340,33 @@ export default function StudentsList() {
           {/* Import Button */}
           {canImport && (
             <button
+              type="button"
               onClick={() => setImportOpen(true)}
-              className="flex items-center gap-2 bg-white text-slate-700 border border-slate-200 px-4 py-2.5 rounded-xl font-bold hover:bg-slate-50 transition-all text-xs uppercase tracking-wider"
+              className="ui-btn-secondary text-xs uppercase tracking-wider"
             >
               <Upload className="w-4 h-4 text-slate-500" />
               Bulk Import
             </button>
           )}
 
+          {/* Bulk Photo Upload Button */}
+          {canImport && (
+            <button
+              type="button"
+              onClick={() => setPhotosImportOpen(true)}
+              className="ui-btn-secondary text-xs uppercase tracking-wider"
+            >
+              <ImagePlus className="w-4 h-4 text-slate-500" />
+              Bulk Photos
+            </button>
+          )}
+
           {/* Enroll New Student Button */}
           {canCreate && (
             <button
+              type="button"
               onClick={() => openModal(null, "create")}
-              className="flex items-center gap-2 bg-gradient-to-r from-brand-600 to-brand-500 text-white px-5 py-2.5 rounded-xl font-bold shadow-lg shadow-brand-500/25 hover:-translate-y-0.5 transition-all text-xs uppercase tracking-wider"
+              className="ui-btn-primary text-xs uppercase tracking-wider"
             >
               <Plus className="w-4 h-4" />
               Enroll Student
@@ -358,17 +376,16 @@ export default function StudentsList() {
       </div>
 
       {/* Program Track Tabs */}
-      <div className="glass-panel p-2 flex flex-wrap sm:flex-nowrap gap-3 items-center justify-between">
-        <div className="flex gap-1.5 bg-slate-100/90 rounded-2xl p-1.5 overflow-x-auto">
+      <div className="glass-panel p-3 flex flex-wrap sm:flex-nowrap gap-3 items-center justify-between">
+        <div className="ui-tabs overflow-x-auto">
           {TABS.map((tab) => (
             <button
               key={tab.key}
+              type="button"
               onClick={() => handleTabChange(tab.key)}
               className={clsx(
-                "px-5 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all shrink-0",
-                activeTab === tab.key
-                  ? "bg-white text-brand-700 shadow-md shadow-brand-900/5"
-                  : "text-slate-500 hover:text-slate-800"
+                "ui-tab uppercase tracking-wider shrink-0",
+                activeTab === tab.key ? "ui-tab-active" : "ui-tab-inactive"
               )}
             >
               {tab.label}
@@ -383,10 +400,11 @@ export default function StudentsList() {
           </div>
           <input
             type="text"
+            aria-label="Search by name or ID"
             placeholder="Search by name or ID..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 border border-slate-200 rounded-xl focus:border-brand-500 outline-none bg-white text-sm font-medium"
+            className="ui-input pl-10"
           />
         </div>
       </div>
@@ -402,11 +420,12 @@ export default function StudentsList() {
             {REGULAR_SUB_FILTERS.map((f) => (
               <button
                 key={f.key}
+                type="button"
                 onClick={() => setRegularSubFilter(f.key)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
                   regularSubFilter === f.key
-                    ? "bg-brand-50 text-brand-700 border border-brand-200 font-extrabold"
-                    : "bg-slate-50 text-slate-600 hover:bg-slate-100"
+                    ? "bg-brand-50 text-brand-700 border-brand-200 font-extrabold"
+                    : "bg-slate-50 text-slate-600 border-transparent hover:bg-slate-100"
                 }`}
               >
                 {f.label}
@@ -425,7 +444,8 @@ export default function StudentsList() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none hover:border-brand-400 focus:ring-2 focus:ring-brand-500/15 focus:border-brand-500 transition-all shadow-xs cursor-pointer"
+            aria-label="Status filter"
+            className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none hover:border-brand-400 focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-all shadow-xs cursor-pointer"
           >
             <option value="all">All Statuses</option>
             <option value="new">New Students</option>
@@ -442,7 +462,8 @@ export default function StudentsList() {
               setShiftFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none hover:border-brand-400 focus:ring-2 focus:ring-brand-500/15 focus:border-brand-500 transition-all shadow-xs cursor-pointer"
+            aria-label="Shift filter"
+            className="px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none hover:border-brand-400 focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-all shadow-xs cursor-pointer"
           >
             <option value="all">All Shifts (ሁሉም ፈረቃ)</option>
             <option value="day">☀️ ቀን (Day)</option>
@@ -470,9 +491,10 @@ export default function StudentsList() {
 
           <div className="flex items-center gap-3">
             <button
+              type="button"
               onClick={handleBulkUpdateStatus}
               disabled={bulkLoading}
-              className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider shadow transition-all disabled:opacity-50"
+              className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider shadow transition-all disabled:opacity-50 cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4" />
               {bulkLoading ? "Updating..." : "Bulk Update Status (New → Regular)"}
@@ -480,8 +502,9 @@ export default function StudentsList() {
 
             {canExportIdCards && (
               <button
+                type="button"
                 onClick={handleExportIdCards}
-                className="flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all"
+                className="flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
               >
                 <QrCode className="w-4 h-4" />
                 Export Selected IDs
@@ -494,9 +517,9 @@ export default function StudentsList() {
       {/* Students Data Table */}
       <div className="glass-panel overflow-hidden border-slate-200/60 shadow-sm">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+          <table className="ui-table w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50/70 border-b border-slate-200/60 text-slate-500 text-xs tracking-wider uppercase font-bold">
+              <tr className="ui-table-head">
                 <th className="px-5 py-4 w-10">
                   <input
                     type="checkbox"
@@ -547,7 +570,7 @@ export default function StudentsList() {
                       key={student.id}
                       className={clsx(
                         "transition-colors group",
-                        isSelected ? "bg-brand-50/40" : "hover:bg-slate-50/60"
+                        isSelected ? "bg-brand-50/40" : "hover:bg-slate-50/70"
                       )}
                     >
                       {/* Checkbox */}
@@ -658,49 +681,59 @@ export default function StudentsList() {
 
                       {/* Actions */}
                       <td className="px-6 py-4 text-right">
-                        <div className="flex gap-1.5 justify-end opacity-80 group-hover:opacity-100 transition-opacity">
+                        <div className="flex gap-1.5 justify-end opacity-100 sm:opacity-75 sm:group-hover:opacity-100 transition-opacity">
                           {canFlag && (
                             student.is_flagged ? (
                               <button
+                                type="button"
                                 onClick={() => handleUnflag(student)}
                                 disabled={flagLoading}
-                                className="p-2 hover:bg-emerald-50 hover:text-emerald-700 rounded-lg text-rose-600 transition-colors"
+                                className="ui-btn-icon text-rose-600 hover:bg-emerald-50 hover:text-emerald-700"
                                 title="እገዳ አንሳ (Unflag Student)"
+                                aria-label={`Unflag ${student.name}`}
                               >
                                 <FlagOff className="w-4 h-4 text-rose-600" />
                               </button>
                             ) : (
                               <button
+                                type="button"
                                 onClick={() => handleOpenFlagModal(student)}
                                 disabled={flagLoading}
-                                className="p-2 hover:bg-rose-50 hover:text-rose-700 rounded-lg text-slate-400 transition-colors"
+                                className="ui-btn-icon hover:bg-rose-50 hover:text-rose-700"
                                 title="እገድ / Flag Student (Ye Sew Habt)"
+                                aria-label={`Flag ${student.name}`}
                               >
-                                <Flag className="w-4 h-4 text-slate-400 hover:text-rose-600" />
+                                <Flag className="w-4 h-4" />
                               </button>
                             )
                           )}
                           <button
+                            type="button"
                             onClick={() => openModal(student, "view")}
-                            className="p-2 hover:bg-brand-50 hover:text-brand-700 rounded-lg text-slate-400 transition-colors"
+                            className="ui-btn-icon hover:bg-brand-50 hover:text-brand-700"
                             title="View Profile"
+                            aria-label={`View profile of ${student.name}`}
                           >
                             <Eye className="w-4 h-4" />
                           </button>
                           {canEdit && (
                             <button
+                              type="button"
                               onClick={() => openModal(student, "edit")}
-                              className="p-2 hover:bg-amber-50 hover:text-amber-700 rounded-lg text-slate-400 transition-colors"
+                              className="ui-btn-icon hover:bg-amber-50 hover:text-amber-700"
                               title="Edit"
+                              aria-label={`Edit ${student.name}`}
                             >
                               <Edit2 className="w-4 h-4" />
                             </button>
                           )}
                           {canDelete && (
                             <button
+                              type="button"
                               onClick={() => handleDelete(student.id)}
-                              className="p-2 hover:bg-red-50 hover:text-red-700 rounded-lg text-slate-400 transition-colors"
+                              className="ui-btn-icon hover:bg-red-50 hover:text-red-700"
                               title="Delete"
+                              aria-label={`Delete ${student.name}`}
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -724,16 +757,18 @@ export default function StudentsList() {
             </span>
             <div className="flex gap-2">
               <button
+                type="button"
                 onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                 disabled={currentPage === 1}
-                className="px-4 py-2 border border-slate-200 bg-white rounded-xl font-bold text-slate-600 disabled:opacity-40 hover:bg-slate-50 transition-colors"
+                className="ui-page-btn"
               >
                 Previous
               </button>
               <button
+                type="button"
                 onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                 disabled={currentPage === totalPages}
-                className="px-4 py-2 border border-slate-200 bg-white rounded-xl font-bold text-slate-600 disabled:opacity-40 hover:bg-slate-50 transition-colors"
+                className="ui-page-btn"
               >
                 Next
               </button>
@@ -762,6 +797,13 @@ export default function StudentsList() {
         onSuccess={fetchStudents}
       />
 
+      {/* Bulk Photo Import Modal */}
+      <BulkPhotoImportModal
+        isOpen={photosImportOpen}
+        onClose={() => setPhotosImportOpen(false)}
+        onSuccess={fetchStudents}
+      />
+
       {/* Identification Card Export Modal */}
       <IdCardExportModal
         isOpen={idCardModalOpen}
@@ -771,8 +813,8 @@ export default function StudentsList() {
 
       {/* Ye Sew Habt Student Flagging Modal (Mandatory Reason) */}
       {flagModalOpen && studentToFlag && (
-        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-rose-100 animate-scale-in">
+        <div className="ui-modal-backdrop">
+          <div className="ui-modal-panel max-w-md border-rose-100">
             <div className="p-6 bg-gradient-to-r from-rose-900 to-slate-950 text-white flex justify-between items-start">
               <div>
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-800/80 text-rose-200 text-[10px] font-black uppercase tracking-wider mb-2">
@@ -814,7 +856,7 @@ export default function StudentsList() {
               </div>
             </div>
 
-            <div className="p-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+            <div className="ui-modal-footer">
               <button
                 type="button"
                 onClick={() => {
@@ -822,7 +864,7 @@ export default function StudentsList() {
                   setStudentToFlag(null);
                   setFlagReason("");
                 }}
-                className="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-200 rounded-xl transition-colors"
+                className="ui-btn-secondary text-xs"
               >
                 ይቅር (Cancel)
               </button>
@@ -830,7 +872,7 @@ export default function StudentsList() {
                 type="button"
                 onClick={handleConfirmFlag}
                 disabled={flagLoading || !flagReason.trim()}
-                className="px-6 py-2.5 bg-gradient-to-r from-rose-700 to-rose-600 hover:from-rose-600 hover:to-rose-500 text-white font-black text-xs rounded-xl shadow-md transition-all disabled:opacity-50 flex items-center gap-1.5"
+                className="inline-flex items-center gap-1.5 px-6 py-2.5 bg-gradient-to-r from-rose-700 to-rose-600 hover:from-rose-600 hover:to-rose-500 text-white font-black text-xs rounded-xl shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 <Flag className="w-3.5 h-3.5 fill-white" />
                 {flagLoading ? "እየታገደ ነው..." : "እገድ (Confirm Flag)"}

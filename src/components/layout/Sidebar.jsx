@@ -6,10 +6,13 @@ import {
   Users,
   BookOpen,
   Calendar,
-  CheckSquare,
-  Award,
+  ClipboardCheck,
+  GraduationCap,
+  TrendingUp,
+  Trophy,
   Music,
   Settings,
+  UserCog,
   FileDown,
   ShieldCheck,
   Layers,
@@ -28,7 +31,7 @@ const navItems = [
   {
     path: "/users",
     labelKey: "nav.Admin",
-    icon: Settings,
+    icon: UserCog,
     roles: ["super_admin"],
   },
   {
@@ -46,7 +49,7 @@ const navItems = [
   {
     path: "/promotions",
     labelKey: "nav.Promotions",
-    icon: Award,
+    icon: TrendingUp,
     roles: ["super_admin", "yesew_habt", "tmhrt_kfl", "mereja_kfl"],
   },
   {
@@ -70,20 +73,20 @@ const navItems = [
   {
     path: "/attendance",
     labelKey: "nav.Attendance",
-    icon: CheckSquare,
+    icon: ClipboardCheck,
     roles: ["super_admin", "yesew_habt", "tmhrt_kfl", "mezmur_kfl", "mereja_kfl", "teacher"],
   },
 
   {
     path: "/grades",
     labelKey: "nav.Grading",
-    icon: CheckSquare,
+    icon: GraduationCap,
     roles: ["super_admin", "tmhrt_kfl", "mereja_kfl", "teacher"],
   },
   {
     path: "/results",
     labelKey: "nav.Results",
-    icon: Award,
+    icon: Trophy,
     roles: ["super_admin", "tmhrt_kfl", "mereja_kfl"],
   },
   {
@@ -236,6 +239,7 @@ export default function Sidebar({ onNavClick }) {
               to="/security"
               onClick={onNavClick}
               title={t("nav.Settings")}
+              aria-label={t("nav.Settings")}
               className={({ isActive }) =>
                 clsx(
                   "p-3 rounded-xl border transition-all shrink-0",
