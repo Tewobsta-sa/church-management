@@ -143,45 +143,49 @@ export default function TeachersManagement() {
 
   return (
     <div className="space-y-6 animate-[fade-in_0.5s_ease-out]">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="ui-page-header">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight">
+          <h1 className="ui-page-title">
             Teaching Roster
           </h1>
-          <p className="text-slate-500 font-medium mt-1">
+          <p className="ui-page-subtitle">
             Manage academic staff for the Young Program Track
           </p>
         </div>
         {canEdit && (
           <button
+            type="button"
             onClick={() => openModal()}
-            className="flex items-center gap-2 bg-linear-to-r from-brand-700 to-brand-500 text-white px-5 py-2.5 rounded-xl font-bold shadow-lg shadow-brand-500/30 hover:-translate-y-0.5 transition-all"
+            className="ui-btn-primary"
           >
-            <Plus className="w-5 h-5" />
+            <Plus className="w-4 h-4" />
             Register Teacher
           </button>
         )}
       </div>
 
-      <div className="glass-panel p-2 flex flex-col md:flex-row gap-4 items-center bg-slate-50 border-b border-slate-100">
+      <div className="glass-panel p-3 flex flex-col md:flex-row gap-3 items-center">
         <form onSubmit={handleSearch} className="relative flex-1 group w-full">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-brand-500 transition-colors" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-brand-500 transition-colors pointer-events-none" />
           <input
             type="text"
+            aria-label="Search teachers"
             placeholder="Search by name or username..."
-            className="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-2xl outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/5 transition-all font-medium text-sm"
+            className="ui-input pl-10"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
         </form>
         <button
+          type="button"
           onClick={fetchTeachers}
-          className="p-3 bg-white border border-slate-200 rounded-2xl text-slate-400 hover:text-brand-500 hover:border-brand-200 transition-all shadow-sm"
+          aria-label="Refresh"
+          className="ui-btn-icon border border-slate-200 bg-white hover:text-brand-500 hover:border-brand-200 shadow-sm"
         >
           {loading ? (
-            <Loader2 className="w-5 h-5 animate-spin" />
+            <Loader2 className="w-4 h-4 animate-spin" />
           ) : (
-            <Search className="w-5 h-5" />
+            <Search className="w-4 h-4" />
           )}
         </button>
       </div>
@@ -202,20 +206,24 @@ export default function TeachersManagement() {
               key={teacher.id}
               className="group glass-panel p-6 bg-white hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300 border border-slate-100 relative overflow-hidden flex flex-col justify-between h-full"
             >
-              <div className="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                <div className="flex gap-2">
+              <div className="absolute top-0 right-0 p-4 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                <div className="flex gap-1.5">
                   {canEdit && (
                     <button
+                      type="button"
                       onClick={() => openModal(teacher)}
-                      className="p-2 bg-brand-50 text-brand-600 rounded-lg hover:bg-brand-600 hover:text-white transition-all shadow-sm"
+                      className="ui-btn-icon bg-brand-50 text-brand-600 hover:bg-brand-600 hover:text-white shadow-sm"
+                      aria-label={`Edit ${teacher.name}`}
                     >
                       <Edit2 className="w-4 h-4" />
                     </button>
                   )}
                   {canEdit && (
                     <button
+                      type="button"
                       onClick={() => handleDelete(teacher.id)}
-                      className="p-2 bg-red-50 text-red-600 rounded-lg hover:bg-red-600 hover:text-white transition-all shadow-sm"
+                      className="ui-btn-icon bg-red-50 text-red-600 hover:bg-red-600 hover:text-white shadow-sm"
+                      aria-label={`Delete ${teacher.name}`}
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -264,8 +272,9 @@ export default function TeachersManagement() {
           {[...Array(totalPages)].map((_, i) => (
             <button
               key={i}
+              type="button"
               onClick={() => setPage(i + 1)}
-              className={`w-10 h-10 rounded-xl font-black transition-all ${page === i + 1 ? "bg-brand-600 text-white shadow-lg shadow-brand-500/30" : "bg-white text-slate-400 hover:bg-slate-50 border border-slate-100"}`}
+              className={`w-10 h-10 rounded-xl font-black transition-all cursor-pointer ${page === i + 1 ? "bg-brand-600 text-white shadow-lg shadow-brand-500/30" : "bg-white text-slate-400 hover:bg-slate-50 border border-slate-200"}`}
             >
               {i + 1}
             </button>
@@ -275,30 +284,32 @@ export default function TeachersManagement() {
 
       {/* Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 font-sans">
-          <div className="bg-white rounded-4xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto transform animate-slide-up">
-            <div className="px-8 py-6 border-b border-slate-100 flex justify-between items-center sticky top-0 bg-white z-10">
-              <h2 className="text-2xl font-black text-slate-800">
+        <div className="ui-modal-backdrop">
+          <div className="ui-modal-panel max-w-2xl overflow-y-auto custom-scrollbar">
+            <div className="ui-modal-header sticky top-0 z-10">
+              <h2 className="ui-modal-title">
                 {selectedTeacher ? "Update Teacher" : "Register Teacher"}
               </h2>
               <button
+                type="button"
                 onClick={() => setModalOpen(false)}
-                className="p-2 hover:bg-slate-50 rounded-xl transition-colors"
+                className="ui-modal-close"
+                aria-label="Close dialog"
               >
-                <X className="w-6 h-6 text-slate-400" />
+                <X className="w-5 h-5" />
               </button>
             </div>
-            <form onSubmit={handleSubmit} className="p-8 space-y-8">
+            <form onSubmit={handleSubmit} className="p-6 space-y-6">
               <div className="bg-slate-50/50 p-6 rounded-3xl border border-slate-100 space-y-6">
                 <div>
-                  <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5 ml-1">
+                  <label className="ui-label ml-1">
                     Full Name
                   </label>
                   <div className="relative group">
-                    <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-brand-500" />
+                    <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-brand-500 pointer-events-none" />
                     <input
                       required
-                      className="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-2xl outline-none focus:border-brand-500 transition-all font-bold text-slate-700 shadow-sm"
+                      className="ui-input pl-10 font-bold"
                       value={formData.name}
                       onChange={(e) =>
                         setFormData({ ...formData, name: e.target.value })
@@ -308,14 +319,14 @@ export default function TeachersManagement() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
-                    <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5 ml-1">
+                    <label className="ui-label ml-1">
                       Username
                     </label>
                     <input
                       required
-                      className="w-full px-4 py-3 bg-white border border-slate-200 rounded-2xl outline-none focus:border-brand-500 transition-all font-bold text-slate-700 placeholder:font-medium placeholder:opacity-50 shadow-sm"
+                      className="ui-input-soft font-bold"
                       value={formData.username}
                       onChange={(e) =>
                         setFormData({ ...formData, username: e.target.value })
@@ -325,12 +336,12 @@ export default function TeachersManagement() {
                     />
                   </div>
                   <div>
-                    <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5 ml-1">
+                    <label className="ui-label ml-1">
                       Email <span className="normal-case font-medium">(optional)</span>
                     </label>
                     <input
                       type="email"
-                      className="w-full px-4 py-3 bg-white border border-slate-200 rounded-2xl outline-none focus:border-brand-500 transition-all font-bold text-slate-700 placeholder:font-medium placeholder:opacity-50 shadow-sm"
+                      className="ui-input-soft font-bold"
                       value={formData.email}
                       onChange={(e) =>
                         setFormData({ ...formData, email: e.target.value })
@@ -342,15 +353,15 @@ export default function TeachersManagement() {
                     </p>
                   </div>
                   <div>
-                    <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5 ml-1">
+                    <label className="ui-label ml-1">
                       Password {selectedTeacher && "(Optional)"}
                     </label>
                     <div className="relative group">
-                      <KeyRound className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-brand-500" />
+                      <KeyRound className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-brand-500 pointer-events-none" />
                       <input
                         required={!selectedTeacher}
                         type="password"
-                        className="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-2xl outline-none focus:border-brand-500 transition-all font-bold text-slate-700 placeholder:font-medium placeholder:opacity-50 shadow-sm"
+                        className="ui-input pl-10 font-bold"
                         value={formData.password}
                         onChange={(e) =>
                           setFormData({ ...formData, password: e.target.value })
@@ -363,13 +374,13 @@ export default function TeachersManagement() {
 
                 {!selectedTeacher && (
                   <div>
-                    <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5 ml-1">
+                    <label className="ui-label ml-1">
                       Confirm Password
                     </label>
                     <input
                       required
                       type="password"
-                      className="w-full px-4 py-3 bg-white border border-slate-200 rounded-2xl outline-none focus:border-brand-500 transition-all font-bold text-slate-700 shadow-sm"
+                      className="ui-input-soft font-bold"
                       value={formData.password_confirmation}
                       onChange={(e) =>
                         setFormData({
@@ -387,15 +398,15 @@ export default function TeachersManagement() {
                 <h3 className="text-xs font-black text-brand-700 uppercase tracking-widest flex items-center gap-2">
                   <Shield className="w-4 h-4" /> Account Security
                 </h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <div>
-                    <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5 ml-1">
+                    <label className="ui-label ml-1">
                       Security Question
                     </label>
                     <div className="relative group">
-                      <HelpCircle className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-brand-500" />
+                      <HelpCircle className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 group-focus-within:text-brand-500 pointer-events-none" />
                       <select
-                        className="w-full pl-11 pr-4 py-3 bg-white border border-slate-200 rounded-2xl outline-none focus:border-brand-500 font-bold text-slate-700 shadow-sm"
+                        className="ui-input pl-10 font-bold"
                         value={formData.security_question}
                         onChange={(e) =>
                           setFormData({
@@ -412,12 +423,12 @@ export default function TeachersManagement() {
                     </div>
                   </div>
                   <div>
-                    <label className="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-1.5 ml-1">
+                    <label className="ui-label ml-1">
                       Security Answer
                     </label>
                     <input
                       required
-                      className="w-full px-4 py-3 bg-white border border-slate-200 rounded-2xl outline-none focus:border-brand-500 transition-all font-bold text-slate-700 shadow-sm"
+                      className="ui-input-soft font-bold"
                       value={formData.security_answer}
                       onChange={(e) =>
                         setFormData({
@@ -431,12 +442,12 @@ export default function TeachersManagement() {
                 </div>
               </div>
 
-              <div className="pt-4">
+              <div className="ui-modal-footer -mx-6 -mb-6 mt-2">
                 <button
                   type="submit"
-                  className="w-full py-5 bg-brand-600 text-white rounded-3xl font-black uppercase tracking-widest hover:bg-brand-700 transition-all shadow-2xl shadow-brand-500/30 active:scale-[0.98] flex items-center justify-center gap-3"
+                  className="ui-btn-primary flex-1 uppercase tracking-widest"
                 >
-                  <Save className="w-6 h-6" />
+                  <Save className="w-4 h-4" />
                   {selectedTeacher ? "Update Teacher" : "Register Teacher"}
                 </button>
               </div>

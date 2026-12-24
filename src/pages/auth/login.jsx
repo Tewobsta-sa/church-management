@@ -9,7 +9,7 @@ import {
   Eye,
   EyeOff,
   X,
-  HelpCircle,
+  AlertCircle,
   CheckCircle2,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -93,15 +93,15 @@ export default function Login() {
         {/* Glass Card Form */}
         <div className="glass-panel p-8 md:p-10 border border-white/80 shadow-2xl shadow-brand-950/10">
           {error && (
-            <div className="mb-6 p-4 rounded-xl bg-red-50 text-red-600 text-sm font-medium border border-red-100 flex items-start animate-[fade-in_0.3s]">
-              <span className="shrink-0 mt-0.5 mr-2">⚠️</span>
+            <div className="mb-6 p-4 rounded-xl bg-red-50 text-red-600 text-sm font-medium border border-red-100 flex items-center gap-2.5 animate-[fade-in_0.3s]">
+              <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="space-y-2">
-              <label className="text-sm font-semibold tracking-wide text-slate-700">
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label htmlFor="login-username" className="block text-sm font-semibold tracking-wide text-slate-700 mb-1.5">
                 {t("auth.username")}
               </label>
               <div className="relative group">
@@ -109,10 +109,11 @@ export default function Login() {
                   <UserCircle2 className="h-5 w-5" />
                 </div>
                 <input
+                  id="login-username"
                   type="text"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  className="w-full pl-11 pr-4 py-3.5 bg-white/50 border border-slate-200 rounded-xl outline-none focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/10 transition-all font-medium text-slate-800 placeholder:text-slate-400"
+                  className="w-full pl-11 pr-4 py-3 bg-white/70 border border-slate-200 rounded-xl outline-none focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/10 transition-all font-medium text-slate-800 placeholder:text-slate-400"
                   placeholder={t("auth.usernamePlaceholder")}
                   required
                   autoComplete="username"
@@ -121,13 +122,13 @@ export default function Login() {
               </div>
             </div>
 
-            <div className="space-y-2">
-              <div className="flex justify-between items-center text-sm font-semibold tracking-wide text-slate-700">
-                <span>{t("auth.password")}</span>
+            <div>
+              <div className="flex justify-between items-center text-sm font-semibold tracking-wide text-slate-700 mb-1.5">
+                <label htmlFor="login-password">{t("auth.password")}</label>
                 <button
                   type="button"
                   onClick={() => navigate("/forgot-password")}
-                  className="text-xs text-brand-700 hover:text-brand-800 hover:underline font-bold transition-all focus:outline-none"
+                  className="text-xs text-brand-700 hover:text-brand-800 hover:underline font-bold transition-all focus:outline-none cursor-pointer"
                 >
                   {t("auth.forgotPassword")}
                 </button>
@@ -137,10 +138,11 @@ export default function Login() {
                   <KeyRound className="h-5 w-5" />
                 </div>
                 <input
+                  id="login-password"
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-11 pr-11 py-3.5 bg-white/50 border border-slate-200 rounded-xl outline-none focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/10 transition-all font-medium text-slate-800 placeholder:text-slate-400"
+                  className="w-full pl-11 pr-11 py-3 bg-white/70 border border-slate-200 rounded-xl outline-none focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/10 transition-all font-medium text-slate-800 placeholder:text-slate-400"
                   placeholder={t("auth.passwordPlaceholder")}
                   required
                   autoComplete="current-password"
@@ -191,10 +193,10 @@ export default function Login() {
 
       {/* ── FORGOT PASSWORD MODAL ── */}
       {forgotPasswordModal && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-md flex items-center justify-center z-50 p-4 animate-[fade-in_0.2s_ease-out]">
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-md border border-slate-100 overflow-hidden">
+        <div className="ui-modal-backdrop">
+          <div className="ui-modal-panel max-w-md">
             {/* Modal Header */}
-            <div className="px-6 py-5 border-b border-slate-100 flex justify-between items-center bg-gradient-to-r from-brand-900 via-brand-800 to-brand-950 text-white">
+            <div className="px-6 py-5 border-b border-slate-100 flex justify-between items-center bg-gradient-to-r from-brand-900 via-brand-800 to-brand-950 text-white shrink-0">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-white p-1 flex items-center justify-center shadow-xs shrink-0">
                   <img
@@ -213,8 +215,10 @@ export default function Login() {
                 </div>
               </div>
               <button
+                type="button"
                 onClick={() => setForgotPasswordModal(false)}
-                className="p-1.5 hover:bg-white/10 rounded-xl transition-colors text-white/80 hover:text-white"
+                aria-label={t("common.close")}
+                className="p-2 hover:bg-white/10 rounded-full transition-colors text-white/80 hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>

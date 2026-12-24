@@ -78,24 +78,25 @@ export default function CoursesManagement() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="ui-page-header">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight">
+          <h1 className="ui-page-title">
             {t("courses.title")}
           </h1>
-          <p className="text-slate-500 font-medium mt-1">
+          <p className="ui-page-subtitle">
             {t("courses.subtitle")}
           </p>
         </div>
         {canManage && (
           <button
+            type="button"
             onClick={() => {
               setEditing(null);
               setModalOpen(true);
             }}
-            className="flex items-center gap-2 bg-linear-to-r from-brand-600 to-brand-500 text-white px-5 py-2.5 rounded-xl font-bold shadow-lg shadow-brand-500/30 hover:-translate-y-0.5 transition-all"
+            className="ui-btn-primary"
           >
-            <Plus className="w-5 h-5" />
+            <Plus className="w-4 h-4" />
             {t("courses.createCourse")}
           </button>
         )}
@@ -103,25 +104,27 @@ export default function CoursesManagement() {
 
       <div className="glass-panel p-3 flex flex-wrap sm:flex-nowrap gap-3 items-center">
         <div className="relative w-full sm:flex-1 max-w-sm">
-          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
-            <Search className="h-5 w-5" />
+          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+            <Search className="h-4 w-4" />
           </div>
           <input
             type="text"
+            aria-label={t("common.search")}
             placeholder={t("common.search") + "…"}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-11 pr-4 py-2.5 bg-white/70 border border-slate-200 rounded-xl focus:border-brand-500 outline-none focus:ring-4 focus:ring-brand-500/10 transition-all text-sm font-medium"
+            className="ui-input pl-10"
           />
         </div>
         <div className="relative w-full sm:w-64">
-          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
             <Filter className="h-4 w-4" />
           </div>
           <select
             value={programFilter}
             onChange={(e) => setProgramFilter(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-white/70 border border-slate-200 rounded-xl focus:border-brand-500 outline-none focus:ring-4 focus:ring-brand-500/10 transition-all text-sm font-bold text-slate-700"
+            aria-label={t("common.programType")}
+            className="ui-input pl-10 font-bold text-slate-700"
           >
             <option value="">
               {t("common.all")} {t("common.programType")}
@@ -136,22 +139,22 @@ export default function CoursesManagement() {
       </div>
 
       <div className="glass-panel overflow-hidden">
-        <table className="w-full text-left">
+        <table className="ui-table w-full text-left">
           <thead>
-            <tr className="bg-slate-50/50 border-b border-slate-200/60 text-slate-500 text-sm tracking-wide">
-              <th className="px-6 py-4 font-semibold">
+            <tr className="ui-table-head">
+              <th className="px-6 py-4">
                 {t("courses.fields.name")}
               </th>
-              <th className="px-6 py-4 font-semibold">
+              <th className="px-6 py-4">
                 {t("courses.fields.programType")}
               </th>
-              <th className="px-6 py-4 font-semibold">
+              <th className="px-6 py-4">
                 {t("courses.fields.creditHour")}
               </th>
-              <th className="px-6 py-4 font-semibold">
+              <th className="px-6 py-4">
                 {t("courses.assessments.title")}
               </th>
-              <th className="px-6 py-4 font-semibold text-right">
+              <th className="px-6 py-4 text-right">
                 {t("common.actions")}
               </th>
             </tr>
@@ -195,7 +198,7 @@ export default function CoursesManagement() {
                 return (
                   <tr
                     key={course.id}
-                    className="hover:bg-slate-50/50 transition-colors group"
+                    className="hover:bg-slate-50/70 transition-colors group"
                   >
                     <td className="px-6 py-4">
                       <div className="font-bold text-slate-800">
@@ -246,21 +249,25 @@ export default function CoursesManagement() {
                     </td>
                     <td className="px-6 py-4 text-right">
                       {canManage && (
-                        <div className="flex gap-2 justify-end opacity-70 group-hover:opacity-100 transition-opacity">
+                        <div className="flex gap-1.5 justify-end opacity-100 sm:opacity-75 sm:group-hover:opacity-100 transition-opacity">
                           <button
+                            type="button"
                             onClick={() => {
                               setEditing(course);
                               setModalOpen(true);
                             }}
-                            className="p-2 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-all"
+                            className="ui-btn-icon hover:text-amber-600 hover:bg-amber-50"
                             title={t("courses.editCourse")}
+                            aria-label={t("courses.editCourse")}
                           >
                             <Edit2 className="w-4 h-4" />
                           </button>
                           <button
+                            type="button"
                             onClick={() => handleDelete(course)}
-                            className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all"
+                            className="ui-btn-icon hover:text-red-600 hover:bg-red-50"
                             title={t("courses.deleteCourse")}
+                            aria-label={t("courses.deleteCourse")}
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>

@@ -277,12 +277,12 @@ export default function Grades() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="ui-page-header">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight">
+          <h1 className="ui-page-title">
             {t("grades.title")}
           </h1>
-          <p className="text-slate-500 font-medium mt-1">
+          <p className="ui-page-subtitle">
             {t("grades.subtitle")}
           </p>
         </div>
@@ -299,7 +299,7 @@ export default function Grades() {
             onClick={handleDownloadTemplate}
             disabled={loading || !selected?.course_id}
             title="Download CSV template prefilled with enrolled students and assessment columns"
-            className="flex items-center gap-2 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 px-4 py-2.5 rounded-xl font-bold text-sm shadow-sm transition-all disabled:opacity-50"
+            className="ui-btn-secondary"
           >
             <Download className="w-4 h-4 text-brand-600" />
             <span>Download CSV Template</span>
@@ -309,17 +309,18 @@ export default function Grades() {
             onClick={() => fileInputRef.current?.click()}
             disabled={importing || loading || !selected?.course_id}
             title="Upload CSV to bulk import grades for this course"
-            className="flex items-center gap-2 bg-white border border-brand-200 text-brand-700 hover:bg-brand-50 px-4 py-2.5 rounded-xl font-bold text-sm shadow-sm transition-all disabled:opacity-50"
+            className="ui-btn-secondary text-brand-700 border-brand-200 hover:bg-brand-50"
           >
             <Upload className="w-4 h-4 text-brand-600" />
             <span>{importing ? "Importing…" : "Import Grades (CSV)"}</span>
           </button>
           <button
+            type="button"
             onClick={handleSave}
             disabled={saving || !selected || students.length === 0}
-            className="flex items-center gap-2 bg-linear-to-r from-brand-600 to-brand-500 text-white px-6 py-2.5 rounded-xl font-bold shadow-lg shadow-brand-500/30 hover:-translate-y-0.5 transition-all disabled:opacity-50"
+            className="ui-btn-primary"
           >
-            <Save className="w-5 h-5" />
+            <Save className="w-4 h-4" />
             {saving ? t("common.saving") : t("grades.saveGrades")}
           </button>
         </div>
@@ -376,13 +377,14 @@ export default function Grades() {
           </div>
         </div>
         <div className="relative w-full lg:w-64 shrink-0">
-          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
           <input
             type="text"
+            aria-label={t("grades.searchStudent")}
             placeholder={t("grades.searchStudent")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm font-medium bg-white outline-none focus:border-brand-500"
+            className="ui-input pl-10"
           />
         </div>
       </div>
@@ -416,9 +418,9 @@ export default function Grades() {
 
       <div className="glass-panel overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left">
+          <table className="ui-table w-full text-left">
             <thead>
-              <tr className="bg-slate-50/50 border-b border-slate-200/60 text-slate-500 text-xs uppercase tracking-widest font-bold">
+              <tr className="ui-table-head">
                 <th className="px-6 py-4">{t("grades.student")}</th>
                 {assessments.map((a) => (
                   <th key={a.id} className="px-4 py-4 w-36">
@@ -462,7 +464,7 @@ export default function Grades() {
                   return (
                     <tr
                       key={s.id}
-                      className="hover:bg-slate-50/50 transition-colors group"
+                      className="hover:bg-slate-50/70 transition-colors group"
                     >
                       <td className="px-6 py-4">
                         <p className="font-bold text-slate-800">{s.name}</p>
@@ -486,7 +488,7 @@ export default function Grades() {
                             onChange={(e) =>
                               handleGradeChange(s.id, a.id, e.target.value)
                             }
-                            className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-center font-bold text-slate-700 outline-none focus:border-brand-500 focus:bg-white focus:ring-2 focus:ring-brand-500/20 transition-all"
+                            className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-center font-bold text-slate-700 outline-none focus:border-brand-500 focus:bg-white focus:ring-4 focus:ring-brand-500/10 transition-all"
                           />
                         </td>
                       ))}

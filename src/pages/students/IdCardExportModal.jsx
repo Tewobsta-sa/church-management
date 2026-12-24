@@ -211,16 +211,16 @@ export default function IdCardExportModal({ isOpen, onClose, students = [] }) {
   };
 
   return (
-    <div className="fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-6 animate-[fade-in_0.2s_ease-out]">
-      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-6xl max-h-[94vh] flex flex-col overflow-hidden border border-slate-200">
+    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-[fade-in_0.2s_ease-out]">
+      <div className="ui-modal-panel max-w-6xl max-h-[94vh]">
         {/* Header Bar */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/80 gap-3">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between px-6 py-4 sm:py-5 border-b border-slate-100 bg-slate-50/70 gap-3 shrink-0">
           <div>
             <div className="flex items-center gap-2">
               <span className="p-1.5 rounded-lg bg-brand-50 text-brand-700">
                 <QrCode className="w-5 h-5 text-brand-600" />
               </span>
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+              <h2 className="ui-modal-title">
                 የተማሪዎች መታወቂያ ካርድ ማተሚያ (ID Card Center)
               </h2>
             </div>
@@ -231,9 +231,10 @@ export default function IdCardExportModal({ isOpen, onClose, students = [] }) {
 
           <div className="flex items-center gap-2.5 self-end sm:self-auto">
             <button
+              type="button"
               onClick={handleDownloadPDF}
               disabled={downloading}
-              className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-brand-700 to-brand-600 hover:from-brand-600 hover:to-brand-500 text-white rounded-xl font-bold shadow-md shadow-brand-700/20 transition-all text-xs uppercase tracking-wider disabled:opacity-50"
+              className="ui-btn-primary text-xs uppercase tracking-wider"
             >
               {downloading ? (
                 <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -248,17 +249,20 @@ export default function IdCardExportModal({ isOpen, onClose, students = [] }) {
             </button>
 
             <button
+              type="button"
               onClick={handlePrint}
               disabled={printing}
-              className="flex items-center gap-2 px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-xs uppercase tracking-wider transition-all disabled:opacity-50"
+              className="ui-btn-secondary text-xs uppercase tracking-wider"
             >
               <Printer className="w-4 h-4" />
               {printing ? "Preparing..." : "Print"}
             </button>
 
             <button
+              type="button"
               onClick={onClose}
-              className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-500 rounded-full transition-colors ml-1"
+              className="ui-modal-close ml-1"
+              aria-label="Close dialog"
             >
               <X className="w-5 h-5" />
             </button>
@@ -321,12 +325,13 @@ export default function IdCardExportModal({ isOpen, onClose, students = [] }) {
           {previewLimit < students.length && (
             <div className="flex justify-center mt-4">
               <button
+                type="button"
                 onClick={() =>
                   setPreviewLimit((c) =>
                     Math.min(c + PREVIEW_BATCH, students.length)
                   )
                 }
-                className="px-5 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-xl font-bold text-xs uppercase tracking-wider shadow-sm transition-all"
+                className="ui-btn-secondary text-xs uppercase tracking-wider"
               >
                 Show more ({students.length - previewLimit} remaining — all{" "}
                 {students.length} are included in the export)
@@ -390,8 +395,9 @@ export default function IdCardExportModal({ isOpen, onClose, students = [] }) {
             Showing <strong className="text-slate-800">{students.length}</strong> selected student ID card(s) across <strong className="text-slate-800">{chunkedPages.length}</strong> page(s) (9 IDs per page).
           </span>
           <button
+            type="button"
             onClick={onClose}
-            className="px-5 py-2 font-bold text-slate-600 hover:text-slate-900 rounded-xl hover:bg-slate-100 transition-colors"
+            className="ui-btn-ghost"
           >
             Close (ዝጋ)
           </button>

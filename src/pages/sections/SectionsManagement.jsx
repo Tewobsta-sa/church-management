@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { sectionService } from '../../services/sectionService';
-import { Plus, Edit2, Trash2, Eye, BookOpen, Users, UserCheck, Search, Filter } from 'lucide-react';
+import { Plus, Edit2, Trash2, Eye, BookOpen, Users, UserCheck, Search, Filter, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import SectionModal from './SectionModal';
 import { translateTrack } from '../../i18n/tracks';
@@ -116,18 +116,19 @@ export default function SectionsManagement() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="ui-page-header">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight">
+          <h1 className="ui-page-title">
             {selectedProgramType ? programTypes.find(pt => pt.id == selectedProgramType)?.name : 'Academic'} Sections
           </h1>
-          <p className="text-slate-500 font-medium mt-1">Organize student groups & classroom structures</p>
+          <p className="ui-page-subtitle">Organize student groups & classroom structures</p>
         </div>
         <button
+          type="button"
           onClick={openCreateModal}
-          className="flex items-center gap-2 bg-gradient-to-r from-brand-600 to-brand-500 text-white px-5 py-2.5 rounded-xl font-bold shadow-lg shadow-brand-500/30 hover:-translate-y-0.5 transition-all"
+          className="ui-btn-primary"
         >
-          <Plus className="w-5 h-5" />
+          <Plus className="w-4 h-4" />
           Create Section
         </button>
       </div>
@@ -135,25 +136,27 @@ export default function SectionsManagement() {
       {/* Filters Overlay Panel */}
       <div className="glass-panel p-3 flex flex-wrap sm:flex-nowrap gap-3 items-center">
         <div className="relative w-full sm:flex-1 max-w-sm">
-          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
-            <Search className="h-5 w-5" />
+          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+            <Search className="h-4 w-4" />
           </div>
           <input
             type="text"
+            aria-label="Search sections"
             placeholder="Search sections..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-11 pr-4 py-2.5 bg-white/70 border border-slate-200 rounded-xl focus:border-brand-500 outline-none focus:ring-4 focus:ring-brand-500/10 transition-all text-sm font-medium"
+            className="ui-input pl-10"
           />
         </div>
         <div className="relative w-full sm:w-64">
-           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+           <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
              <Filter className="h-4 w-4" />
            </div>
            <select
              value={selectedProgramType}
              onChange={(e) => setSelectedProgramType(e.target.value)}
-             className="w-full pl-10 pr-4 py-2.5 bg-white/70 border border-slate-200 rounded-xl focus:border-brand-500 outline-none focus:ring-4 focus:ring-brand-500/10 transition-all text-sm font-bold text-slate-700"
+             aria-label="Program type filter"
+             className="ui-input pl-10 font-bold text-slate-700"
            >
              <option value="">All Program Types</option>
              {programTypes.map(pt => (
@@ -165,13 +168,13 @@ export default function SectionsManagement() {
 
       {/* Sections Table */}
       <div className="glass-panel overflow-hidden">
-        <table className="w-full text-left">
+        <table className="ui-table w-full text-left">
           <thead>
-            <tr className="bg-slate-50/50 border-b border-slate-200/60 text-slate-500 text-sm tracking-wide">
-              <th className="px-6 py-4 font-semibold">Section ID / Name</th>
-              <th className="px-6 py-4 font-semibold">Track (Program)</th>
-              <th className="px-6 py-4 font-semibold">Order No</th>
-              <th className="px-6 py-4 font-semibold text-right">Actions</th>
+            <tr className="ui-table-head">
+              <th className="px-6 py-4">Section ID / Name</th>
+              <th className="px-6 py-4">Track (Program)</th>
+              <th className="px-6 py-4">Order No</th>
+              <th className="px-6 py-4 text-right">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -181,7 +184,7 @@ export default function SectionsManagement() {
                <tr><td colSpan="4" className="text-center py-10 font-medium text-slate-500">No sections found.</td></tr>
             ) : (
                sections.map(section => (
-                 <tr key={section.id} className="hover:bg-slate-50/50 transition-colors">
+                 <tr key={section.id} className="hover:bg-slate-50/70 transition-colors">
                    <td className="px-6 py-4">
                       <div className="font-bold text-slate-800">{section.name}</div>
                    </td>
@@ -192,15 +195,15 @@ export default function SectionsManagement() {
                    </td>
                    <td className="px-6 py-4 font-semibold text-slate-600">{section.order_no || '-'}</td>
                    <td className="px-6 py-4 text-right">
-                     <div className="flex gap-2 justify-end">
-                       <button onClick={() => viewDetails(section)} className="p-2 text-slate-400 hover:text-brand-600 hover:bg-brand-50 rounded-lg transition-all" title="View details">
-                         <Eye className="w-5 h-5" />
+                     <div className="flex gap-1.5 justify-end">
+                       <button type="button" onClick={() => viewDetails(section)} className="ui-btn-icon hover:text-brand-600 hover:bg-brand-50" title="View details" aria-label={`View details for ${section.name}`}>
+                         <Eye className="w-4 h-4" />
                        </button>
-                       <button onClick={() => openEditModal(section)} className="p-2 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-all">
-                         <Edit2 className="w-5 h-5" />
+                       <button type="button" onClick={() => openEditModal(section)} className="ui-btn-icon hover:text-amber-600 hover:bg-amber-50" title="Edit section" aria-label={`Edit ${section.name}`}>
+                         <Edit2 className="w-4 h-4" />
                        </button>
-                       <button onClick={() => handleDelete(section.id)} className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all">
-                         <Trash2 className="w-5 h-5" />
+                       <button type="button" onClick={() => handleDelete(section.id)} className="ui-btn-icon hover:text-red-600 hover:bg-red-50" title="Delete section" aria-label={`Delete ${section.name}`}>
+                         <Trash2 className="w-4 h-4" />
                        </button>
                      </div>
                    </td>
@@ -213,28 +216,30 @@ export default function SectionsManagement() {
 
       {/* Detail Modal */}
       {detailSection && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-[fade-in_0.2s_ease-out]">
-          <div className="bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col shadow-2xl animate-[slide-up_0.3s_ease-out]">
-            <div className="px-8 py-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+        <div className="ui-modal-backdrop">
+          <div className="ui-modal-panel max-w-4xl">
+            <div className="ui-modal-header">
               <div>
-                <h2 className="text-2xl font-black text-slate-800 tracking-tight">{detailSection.name} Overview</h2>
-                <p className="text-sm font-medium text-slate-500 mt-1 uppercase tracking-widest text-brand-600">
+                <h2 className="ui-modal-title">{detailSection.name} Overview</h2>
+                <p className="text-xs font-bold mt-1 uppercase tracking-widest text-brand-600">
                   {translateTrack(t, programTypes.find(pt => pt.id === detailSection.program_type_id)?.name) || 'Unknown Track'}
                 </p>
               </div>
-              <button onClick={closeDetail} className="p-2 bg-slate-200/50 text-slate-500 hover:bg-slate-200 rounded-full transition-colors">
-                <span className="text-2xl font-bold leading-none">&times;</span>
+              <button type="button" onClick={closeDetail} className="ui-modal-close" aria-label="Close dialog">
+                <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Tabs */}
-            <div className="flex px-4 pt-2 border-b border-slate-200/60 bg-slate-50/50">
+            <div className="px-6 pt-4 border-b border-slate-100 bg-slate-50/70 shrink-0">
+              <div className="ui-tabs mb-4">
               {['courses', 'students', 'teachers'].map(tab => (
                 <button
                   key={tab}
+                  type="button"
                   onClick={() => setDetailTab(tab)}
-                  className={`px-6 py-4 font-bold text-sm tracking-wide transition-colors flex items-center gap-2 border-b-2 ${
-                    detailTab === tab ? 'border-brand-600 text-brand-700' : 'border-transparent text-slate-500 hover:text-slate-700'
+                  className={`ui-tab flex items-center gap-2 ${
+                    detailTab === tab ? 'ui-tab-active' : 'ui-tab-inactive'
                   }`}
                 >
                   {tab === 'courses' && <BookOpen className="w-4 h-4" />}
@@ -243,9 +248,10 @@ export default function SectionsManagement() {
                   {tab.charAt(0).toUpperCase() + tab.slice(1)}
                 </button>
               ))}
+              </div>
             </div>
 
-            <div className="flex-1 overflow-auto p-8 custom-scrollbar">
+            <div className="flex-1 overflow-auto p-6 custom-scrollbar">
               {detailTab === 'courses' && (
                 <div>
                   <h3 className="font-bold text-slate-800 text-lg mb-4">Course Curriculum</h3>

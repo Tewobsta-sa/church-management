@@ -62,17 +62,17 @@ export default function BulkImportModal({ isOpen, onClose, track = "Regular", on
   };
 
   return (
-    <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-[fade-in_0.2s_ease-out]">
-      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden">
-        
+    <div className="ui-modal-backdrop">
+      <div className="ui-modal-panel max-w-xl">
+
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-100 px-7 py-5 bg-slate-50/50">
+        <div className="ui-modal-header">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-brand-50 flex items-center justify-center text-brand-600 border border-brand-100 font-bold">
+            <div className="w-10 h-10 rounded-2xl bg-brand-50 flex items-center justify-center text-brand-600 border border-brand-100 font-bold shrink-0">
               <FileSpreadsheet className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-xl font-extrabold text-slate-800">
+              <h2 className="ui-modal-title">
                 Bulk Student Import
               </h2>
               <p className="text-xs uppercase tracking-wider text-brand-600 font-bold mt-0.5">
@@ -81,8 +81,10 @@ export default function BulkImportModal({ isOpen, onClose, track = "Regular", on
             </div>
           </div>
           <button
+            type="button"
             onClick={close}
-            className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-500 rounded-full transition-colors"
+            className="ui-modal-close"
+            aria-label="Close dialog"
           >
             <X className="w-5 h-5" />
           </button>
@@ -103,7 +105,7 @@ export default function BulkImportModal({ isOpen, onClose, track = "Regular", on
             <button
               type="button"
               onClick={handleDownloadTemplate}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-brand-700 bg-white hover:bg-brand-100 border border-brand-200 rounded-xl shrink-0 shadow-sm transition-all"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-brand-700 bg-white hover:bg-brand-100 border border-brand-200 rounded-xl shrink-0 shadow-sm transition-all cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               Template CSV
@@ -125,7 +127,7 @@ export default function BulkImportModal({ isOpen, onClose, track = "Regular", on
 
           {/* File Input */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+            <label className="ui-label mb-2">
               Select CSV or Excel Spreadsheet (.csv, .xlsx)
             </label>
             <input
@@ -181,18 +183,18 @@ export default function BulkImportModal({ isOpen, onClose, track = "Regular", on
           )}
 
           {/* Footer */}
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="ui-modal-footer -mx-7 -mb-6 mt-4">
             <button
               type="button"
               onClick={close}
-              className="px-5 py-2.5 text-xs font-bold text-slate-600 bg-white border border-slate-200 rounded-xl hover:bg-slate-50"
+              className="ui-btn-secondary text-xs"
             >
               Close
             </button>
             <button
               type="submit"
               disabled={isSubmitting || !file}
-              className="inline-flex items-center gap-2 px-6 py-2.5 text-xs font-black text-white bg-gradient-to-r from-brand-600 to-brand-500 rounded-xl shadow-lg shadow-brand-500/20 disabled:opacity-50 transition-all uppercase tracking-wider"
+              className="ui-btn-primary text-xs uppercase tracking-wider"
             >
               <Upload className="w-4 h-4" />
               {isSubmitting ? "Importing..." : "Start Import"}

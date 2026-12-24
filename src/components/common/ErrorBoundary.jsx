@@ -56,15 +56,17 @@ export default class ErrorBoundary extends React.Component {
 
             <div className="flex gap-3 justify-center">
               <button
+                type="button"
                 onClick={this.handleReload}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm transition-colors shadow-sm cursor-pointer"
               >
                 <RefreshCw className="w-4 h-4" />
                 እንደገና ጫን (Reload)
               </button>
               <button
+                type="button"
                 onClick={this.handleGoHome}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 font-medium text-sm transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 font-medium text-sm transition-colors cursor-pointer"
               >
                 <Home className="w-4 h-4" />
                 ዋና ገጽ (Home)

@@ -160,10 +160,12 @@ export default function MobileAttendanceViewer() {
 
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={fetchSessionRoster}
               disabled={loading}
               className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 transition-colors"
               title="Refresh Roster"
+              aria-label="Refresh roster"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
             </button>
@@ -182,7 +184,8 @@ export default function MobileAttendanceViewer() {
           <select
             value={selectedAssignmentId}
             onChange={(e) => setSelectedAssignmentId(e.target.value)}
-            className="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2.5 text-xs font-black text-white select-on-dark focus:outline-none focus:ring-2 focus:ring-brand-500"
+            className="w-full bg-slate-900 border border-white/15 rounded-xl px-3 py-2.5 text-xs font-black text-white select-on-dark focus:outline-none focus:ring-2 focus:ring-brand-500 cursor-pointer"
+            aria-label="Select session"
           >
             {assignments.map((a) => {
               const title =
@@ -226,6 +229,7 @@ export default function MobileAttendanceViewer() {
         {/* Filter Pills */}
         <div className="flex gap-1.5 overflow-x-auto pb-1 text-[11px] font-bold custom-scrollbar">
           <button
+            type="button"
             onClick={() => setStatusFilter("all")}
             className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition-colors ${
               statusFilter === "all" ? "bg-white text-slate-950" : "bg-slate-900 text-slate-400 hover:text-white"
@@ -234,6 +238,7 @@ export default function MobileAttendanceViewer() {
             ሁሉም ({stats.total})
           </button>
           <button
+            type="button"
             onClick={() => setStatusFilter("Present")}
             className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition-colors ${
               statusFilter === "Present"
@@ -244,6 +249,7 @@ export default function MobileAttendanceViewer() {
             የተገኙ ({stats.present})
           </button>
           <button
+            type="button"
             onClick={() => setStatusFilter("Late")}
             className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition-colors ${
               statusFilter === "Late"
@@ -254,6 +260,7 @@ export default function MobileAttendanceViewer() {
             የዘገዩ ({stats.late || 0})
           </button>
           <button
+            type="button"
             onClick={() => setStatusFilter("Absent")}
             className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition-colors ${
               statusFilter === "Absent"
@@ -264,6 +271,7 @@ export default function MobileAttendanceViewer() {
             የቀሩ ({stats.absent})
           </button>
           <button
+            type="button"
             onClick={() => setStatusFilter("Excused")}
             className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition-colors ${
               statusFilter === "Excused"
@@ -274,6 +282,7 @@ export default function MobileAttendanceViewer() {
             ፈቃድ ({stats.excused})
           </button>
           <button
+            type="button"
             onClick={() => setStatusFilter("Unmarked")}
             className={`px-3 py-1.5 rounded-xl whitespace-nowrap transition-colors ${
               statusFilter === "Unmarked"
@@ -290,6 +299,7 @@ export default function MobileAttendanceViewer() {
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
+            aria-label="Search students"
             placeholder="ተማሪ በስም ወይም መለያ ፈልግ..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -352,6 +362,7 @@ export default function MobileAttendanceViewer() {
                 {/* Quick 1-Tap Toggle Buttons */}
                 <div className="flex items-center gap-1 shrink-0">
                   <button
+                    type="button"
                     onClick={() => handleUpdateStatus(st.id, "Present")}
                     disabled={isUpdating}
                     className={`w-8 h-8 rounded-lg font-black text-[11px] flex items-center justify-center transition-all ${
@@ -364,6 +375,7 @@ export default function MobileAttendanceViewer() {
                     P
                   </button>
                   <button
+                    type="button"
                     onClick={() => handleUpdateStatus(st.id, "Late")}
                     disabled={isUpdating}
                     className={`w-8 h-8 rounded-lg font-black text-[11px] flex items-center justify-center transition-all ${
@@ -376,6 +388,7 @@ export default function MobileAttendanceViewer() {
                     L
                   </button>
                   <button
+                    type="button"
                     onClick={() => handleUpdateStatus(st.id, "Absent")}
                     disabled={isUpdating}
                     className={`w-8 h-8 rounded-lg font-black text-[11px] flex items-center justify-center transition-all ${
@@ -388,6 +401,7 @@ export default function MobileAttendanceViewer() {
                     A
                   </button>
                   <button
+                    type="button"
                     onClick={() => handleUpdateStatus(st.id, "Excused")}
                     disabled={isUpdating}
                     className={`w-8 h-8 rounded-lg font-black text-[11px] flex items-center justify-center transition-all ${
