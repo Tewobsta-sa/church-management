@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { getDefaultRouteForRole, getPrimaryRole } from "../../App";
+import { formatApiError } from "../../services/api";
 
 export default function Login() {
   const { t } = useTranslation();
@@ -46,7 +47,7 @@ export default function Login() {
         setError(t("auth.invalidCredentials"));
       }
     } catch (err) {
-      setError(err.response?.data?.message || t("auth.loginFailed"));
+      setError(formatApiError(err, t("auth.loginFailed")));
     } finally {
       setIsLoading(false);
     }

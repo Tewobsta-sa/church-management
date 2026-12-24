@@ -544,6 +544,12 @@
       "securityAnswer": "የደህንነት መልስ",
       "updateUser": "ተጠቃሚውን አዘምን",
       "passwordsMismatch": "የይለፍ ቃሎች አይዛመዱም",
+      "passwordsMatch": "የይለፍ ቃሎች ይዛመዳሉ",
+      "pwRuleLength": "ቢያንስ 8 ቁምፊዎች",
+      "pwRuleCase": "ትልቅ እና ትናንሽ ፊደላት",
+      "pwRuleNumber": "ቢያንስ አንድ ቁጥር",
+      "pwRequirements": "የይለፍ ቃሉ ቢያንስ 8 ቁምፊ፣ ትልቅና ትናንሽ ፊደል እና ቁጥር ሊኖረው ይገባል",
+      "saveFailed": "ተጠቃሚውን ማስቀመጥ አልተቻለም",
       "usernameLocked": "የተጠቃሚ ስም መቀየር አይቻልም።"
     }
   },

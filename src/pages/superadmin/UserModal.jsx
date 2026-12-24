@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
-import { X, Save, UserPlus } from "lucide-react";
+import { X, Save, UserPlus, Check, Circle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useFeedback } from "../../context/FeedbackContext";
+import { useAuth } from "../../context/AuthContext";
+import { formatApiError } from "../../services/api";
 
 // Canonical 5 system roles only
 const availableRoles = [
@@ -21,6 +23,7 @@ export default function UserModal({
 }) {
   const { notify } = useFeedback();
   const { t } = useTranslation();
+  const { user: currentUser } = useAuth();
   const [formData, setFormData] = useState({
     name: "",
     username: "",
@@ -36,6 +39,11 @@ export default function UserModal({
   const isEdit = mode === "edit";
   const defaultRole = "super_admin";
   const selectableRoles = availableRoles;
+
+  // A super admin may not touch another super admin's credentials or
+  // recovery settings — hide those fields entirely for that case.
+  const targetRole = user?.roles?.[0]?.name || user?.role;
+  const isSuperAdminPeer = isEdit && targetRole === "super_admin" && user?.id !== currentUser?.id;
 
   useEffect(() => {
     if (user && isEdit) {
@@ -68,21 +76,69 @@ export default function UserModal({
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  const passwordRules = [
+    { test: (p) => p.length >= 8, label: t("users.modal.pwRuleLength") },
+    { test: (p) => /[a-z]/.test(p) && /[A-Z]/.test(p), label: t("users.modal.pwRuleCase") },
+    { test: (p) => /\d/.test(p), label: t("users.modal.pwRuleNumber") },
+  ];
+  const unmetRules = passwordRules.filter((r) => !r.test(formData.password));
+  const passwordEntered = formData.password.length > 0;
+  const confirmationEntered = formData.password_confirmation.length > 0;
+  const passwordsMatch = formData.password === formData.password_confirmation;
+
+  const passwordChecklist = passwordEntered && (
+    <ul className="mt-2 space-y-1">
+      {passwordRules.map((rule) => {
+        const ok = rule.test(formData.password);
+        return (
+          <li
+            key={rule.label}
+            className={`flex items-center gap-1.5 text-xs ${ok ? "text-emerald-600" : "text-slate-400"}`}
+          >
+            {ok ? <Check className="w-3.5 h-3.5" /> : <Circle className="w-3.5 h-3.5" />}
+            {rule.label}
+          </li>
+        );
+      })}
+    </ul>
+  );
+
+  const matchHint = confirmationEntered && (
+    <p className={`mt-1 text-xs ${passwordsMatch ? "text-emerald-600" : "text-red-500"}`}>
+      {passwordsMatch ? t("users.modal.passwordsMatch") : t("users.modal.passwordsMismatch")}
+    </p>
+  );
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (formData.password && formData.password !== formData.password_confirmation) {
-      notify(t("users.modal.passwordsMismatch"), "error");
-      return;
+    // On create both fields are required; on edit a blank password keeps
+    // the current one, so only validate when something was typed.
+    if (formData.password || formData.password_confirmation) {
+      if (!passwordsMatch) {
+        notify(t("users.modal.passwordsMismatch"), "error");
+        return;
+      }
+      if (unmetRules.length > 0) {
+        notify(t("users.modal.pwRequirements"), "error");
+        return;
+      }
     }
 
     setIsSubmitting(true);
     try {
-      await onSave(formData, isEdit ? user.id : null);
+      const payload = { ...formData };
+      if (isSuperAdminPeer) {
+        delete payload.email;
+        delete payload.password;
+        delete payload.password_confirmation;
+        delete payload.security_question;
+        delete payload.security_answer;
+      }
+      await onSave(payload, isEdit ? user.id : null);
       onClose();
     } catch (err) {
-      console.log(err.response);
-      notify(err.response?.data?.error || "Failed to save user", "error");
+      notify(formatApiError(err, t("users.modal.saveFailed")), "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -162,26 +218,28 @@ export default function UserModal({
             )}
           </div>
 
-          {/* Email (optional) */}
-          <div>
-            <label htmlFor="user-email" className="ui-label">
-              Email <span className="text-slate-400 font-normal lowercase">(optional)</span>
-            </label>
-            <input
-              id="user-email"
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              className="ui-input-soft"
-            />
-            <p className="mt-1 text-xs text-slate-500">
-              If provided, the user receives their login details and later
-              updates by email.
-            </p>
-          </div>
+          {/* Email (optional) — hidden for super admin peers */}
+          {!isSuperAdminPeer && (
+            <div>
+              <label htmlFor="user-email" className="ui-label">
+                Email <span className="text-slate-400 font-normal lowercase">(optional)</span>
+              </label>
+              <input
+                id="user-email"
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                className="ui-input-soft"
+              />
+              <p className="mt-1 text-xs text-slate-500">
+                If provided, the user receives their login details and later
+                updates by email.
+              </p>
+            </div>
+          )}
 
-          {/* Password (only create) */}
+          {/* Password — required on create; optional reset on edit */}
           {!isEdit ? (
             <>
               <div>
@@ -197,6 +255,7 @@ export default function UserModal({
                   required
                   className="ui-input-soft"
                 />
+                {passwordChecklist}
               </div>
 
               <div>
@@ -212,8 +271,15 @@ export default function UserModal({
                   required
                   className="ui-input-soft"
                 />
+                {matchHint}
               </div>
             </>
+          ) : isSuperAdminPeer ? (
+            <p className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs font-semibold text-slate-500">
+              This account is a Super Admin. Only its name and role can be
+              updated here — credentials and recovery settings are managed by
+              the account owner.
+            </p>
           ) : (
             <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-4 space-y-4">
               <p className="text-xs font-bold text-amber-800 uppercase tracking-wider">
@@ -231,6 +297,7 @@ export default function UserModal({
                   placeholder="Min. 8 characters"
                   className="ui-input"
                 />
+                {passwordChecklist}
               </div>
               <div>
                 <label htmlFor="user-confirm-new-password" className="ui-label">{t("users.modal.confirmNewPassword")}</label>
@@ -242,6 +309,7 @@ export default function UserModal({
                   onChange={handleChange}
                   className="ui-input"
                 />
+                {matchHint}
               </div>
             </div>
           )}

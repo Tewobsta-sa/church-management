@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "../../context/AuthContext";
 import { useFeedback } from "../../context/FeedbackContext";
 import { courseService } from "../../services/courseService";
+import { formatApiError } from "../../services/api";
 import { sectionService } from "../../services/sectionService";
 import CourseModal from "./CourseModal";
 import { translateTrack } from "../../i18n/tracks";
@@ -72,7 +73,7 @@ export default function CoursesManagement() {
       await courseService.remove(course.id);
       fetchCourses();
     } catch (err) {
-      notify(err.response?.data?.message || t("common.serverError"), "error");
+      notify(formatApiError(err, t("common.serverError")), "error");
     }
   };
 

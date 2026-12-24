@@ -1,8 +1,10 @@
 // St. Kidane Mehret Finote Semaetat Service Worker for Mobile Attendance PWA
-const CACHE_NAME = 'jkm-attendance-v3';
+// Bump CACHE_NAME on every sw.js change — activate() wipes every other store,
+// which is how stale precaches get flushed from already-installed clients.
+const CACHE_NAME = 'jkm-attendance-v4';
+// Only truly static files are precached. HTML is deliberately excluded:
+// precaching it can bake a stale app shell into installed clients.
 const ASSETS_TO_CACHE = [
-  '/',
-  '/index.html',
   '/manifest.json',
   '/logo.png'
 ];
@@ -62,9 +64,11 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Network-first for HTML/navigation: always try to serve the freshest
-  // build so deployed fixes reach installed PWAs. Fall back to cache offline.
+  // build so deployed fixes reach installed PWAs. cache:'no-cache' forces
+  // revalidation past any stale browser HTTP-cache entry. Fall back to
+  // cache when genuinely offline.
   event.respondWith(
-    fetch(event.request)
+    fetch(new Request(event.request, { cache: 'no-cache' }))
       .then((response) => {
         if (response.ok && url.origin === self.location.origin) {
           const clone = response.clone();

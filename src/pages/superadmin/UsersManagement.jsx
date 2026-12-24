@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { adminService } from "../../services/adminService";
+import { formatApiError } from "../../services/api";
 import { Plus, Trash2, Users, Search, Shield, Settings, Activity, KeyRound } from "lucide-react";
 import UserModal from "./UserModal";
 import SystemLogsViewer from "./SystemLogsViewer";
@@ -7,7 +8,7 @@ import { useAuth } from "../../context/AuthContext";
 import { useFeedback } from "../../context/FeedbackContext";
 
 export default function UsersManagement() {
-  const { hasRole } = useAuth();
+  const { hasRole, user: currentUser } = useAuth();
   const { notify, confirmAction } = useFeedback();
   const [users, setUsers] = useState([]);
   const [stats, setStats] = useState(null);
@@ -65,8 +66,7 @@ export default function UsersManagement() {
       if(isSuperAdmin) fetchStats();
       setModalOpen(false);
     } catch (err) {
-      const msgs = err.response?.data?.errors ? Object.values(err.response.data.errors).flat().join("\n") : err.response?.data?.error || "Operation failed";
-      notify(msgs, "error");
+      notify(formatApiError(err), "error");
     }
   };
 
@@ -83,7 +83,7 @@ export default function UsersManagement() {
       fetchUsers();
       if(isSuperAdmin) fetchStats();
     } catch (err) {
-      notify(err.response?.data?.error || err.response?.data?.message || "Delete failed", "error");
+      notify(formatApiError(err), "error");
     }
   };
 
@@ -191,12 +191,16 @@ export default function UsersManagement() {
                            <button type="button" onClick={() => openModal(user, "edit")} className="ui-btn-icon hover:text-amber-600 hover:bg-amber-50" title="Edit Admin" aria-label={`Edit ${user.name}`}>
                               <Settings className="w-4 h-4" />
                            </button>
-                           <button type="button" onClick={() => openModal(user, "edit")} className="ui-btn-icon hover:text-emerald-600 hover:bg-emerald-50" title="Reset Password" aria-label={`Reset password for ${user.name}`}>
-                              <KeyRound className="w-4 h-4" />
-                           </button>
-                           <button type="button" onClick={() => handleDelete(user.id)} className="ui-btn-icon hover:text-red-600 hover:bg-red-50" title="Delete User" aria-label={`Delete ${user.name}`}>
-                              <Trash2 className="w-4 h-4" />
-                           </button>
+                           {(user.id === currentUser?.id || getUserRole(user) !== 'super_admin') && (
+                             <button type="button" onClick={() => openModal(user, "edit")} className="ui-btn-icon hover:text-emerald-600 hover:bg-emerald-50" title="Reset Password" aria-label={`Reset password for ${user.name}`}>
+                                <KeyRound className="w-4 h-4" />
+                             </button>
+                           )}
+                           {user.id !== currentUser?.id && getUserRole(user) !== 'super_admin' && (
+                             <button type="button" onClick={() => handleDelete(user.id)} className="ui-btn-icon hover:text-red-600 hover:bg-red-50" title="Delete User" aria-label={`Delete ${user.name}`}>
+                                <Trash2 className="w-4 h-4" />
+                             </button>
+                           )}
                          </>
                       )}
                     </div>
