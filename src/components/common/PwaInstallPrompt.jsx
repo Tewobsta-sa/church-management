@@ -93,8 +93,10 @@ export default function PwaInstallPrompt() {
             </div>
           </div>
           <button
+            type="button"
             onClick={handleDismiss}
             className="text-slate-400 hover:text-white p-1 rounded-full transition-colors"
+            aria-label="Dismiss install prompt"
           >
             <X className="w-4 h-4" />
           </button>
@@ -116,6 +118,7 @@ export default function PwaInstallPrompt() {
               </li>
             </ol>
             <button
+              type="button"
               onClick={() => setShowIosInstructions(false)}
               className="w-full py-1.5 bg-brand-700 hover:bg-brand-600 rounded-xl text-white font-bold text-[11px] mt-1"
             >
@@ -125,12 +128,14 @@ export default function PwaInstallPrompt() {
         ) : (
           <div className="flex gap-2 pt-1">
             <button
+              type="button"
               onClick={handleDismiss}
               className="flex-1 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-white/5 transition-all"
             >
               አሁን አይደለም (Later)
             </button>
             <button
+              type="button"
               onClick={handleInstallClick}
               className="flex-1 py-2 px-4 rounded-xl text-xs font-black bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-slate-950 flex items-center justify-center gap-1.5 shadow-lg shadow-gold-500/20 hover:scale-[1.02] transition-all"
             >

@@ -479,8 +479,7 @@ export default function AssignmentsTasks() {
     },
   });
 
-  const inputCls =
-    "w-full px-4 py-3 bg-white border border-slate-200 rounded-xl font-bold text-slate-800 outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-500/10 transition-all shadow-xs text-sm";
+  const inputCls = "ui-input font-bold";
 
   return (
     <div className="space-y-6 animate-[fade-in_0.4s_ease-out]">
@@ -498,7 +497,7 @@ export default function AssignmentsTasks() {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-2xl font-black text-slate-900 tracking-tight">
+              <h1 className="ui-page-title">
                 Schedule &amp; Timetable
               </h1>
               <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-black uppercase tracking-wider border border-amber-300/60">
@@ -530,8 +529,9 @@ export default function AssignmentsTasks() {
               </button>
             )}
             <button
+              type="button"
               onClick={() => setModalOpen(true)}
-              className="flex items-center justify-center gap-2 bg-gradient-to-r from-brand-700 via-brand-800 to-brand-900 hover:from-brand-600 hover:to-brand-800 text-white px-5 py-3 rounded-2xl font-bold shadow-lg shadow-brand-900/20 hover:-translate-y-0.5 transition-all text-xs uppercase tracking-wider shrink-0 active:scale-[0.98]"
+              className="flex items-center justify-center gap-2 bg-gradient-to-r from-brand-700 via-brand-800 to-brand-900 hover:from-brand-600 hover:to-brand-800 text-white px-5 py-3 rounded-2xl font-bold shadow-lg shadow-brand-900/20 hover:-translate-y-0.5 transition-all text-xs uppercase tracking-wider shrink-0 active:scale-[0.98] cursor-pointer"
             >
               <Plus className="w-4 h-4 text-amber-400" />
               New Schedule Entry
@@ -544,6 +544,7 @@ export default function AssignmentsTasks() {
         <div className="p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold rounded-2xl flex items-center justify-between">
           <span>{endSemesterNotice}</span>
           <button
+            type="button"
             onClick={() => setEndSemesterNotice(null)}
             className="text-emerald-600 hover:text-emerald-900 text-xs underline"
           >
@@ -616,6 +617,7 @@ export default function AssignmentsTasks() {
         {/* View Switcher */}
         <div className="inline-flex bg-slate-100 p-1 rounded-xl shrink-0">
           <button
+            type="button"
             onClick={() => setViewMode("board")}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-black uppercase tracking-wider transition-all ${
               viewMode === "board"
@@ -627,6 +629,7 @@ export default function AssignmentsTasks() {
             Weekly Board
           </button>
           <button
+            type="button"
             onClick={() => setViewMode("calendar")}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-black uppercase tracking-wider transition-all ${
               viewMode === "calendar"
@@ -638,6 +641,7 @@ export default function AssignmentsTasks() {
             Calendar
           </button>
           <button
+            type="button"
             onClick={() => setViewMode("agenda")}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-black uppercase tracking-wider transition-all ${
               viewMode === "agenda"
@@ -654,13 +658,14 @@ export default function AssignmentsTasks() {
         <div className="flex flex-wrap items-center gap-2 flex-1 md:justify-end">
           {/* Search box */}
           <div className="relative min-w-[200px] flex-1 max-w-xs">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
+              aria-label="Search schedule"
               placeholder="Search course, teacher, hall…"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 placeholder:text-slate-400 outline-none focus:border-brand-600 focus:bg-white transition-all"
+              className="w-full pl-10 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-800 placeholder:text-slate-400 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 focus:bg-white transition-all"
             />
           </div>
 
@@ -668,7 +673,7 @@ export default function AssignmentsTasks() {
           <select
             value={filterSection}
             onChange={(e) => setFilterSection(e.target.value)}
-            className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none hover:border-brand-300 focus:ring-2 focus:ring-brand-500/15 focus:border-brand-500 transition-all shadow-xs"
+            className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none hover:border-brand-300 focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-all shadow-xs cursor-pointer"
           >
             <option value="all">All Sections</option>
             {sections.map((sec) => (
@@ -682,7 +687,7 @@ export default function AssignmentsTasks() {
           <select
             value={filterType}
             onChange={(e) => setFilterType(e.target.value)}
-            className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none hover:border-brand-300 focus:ring-2 focus:ring-brand-500/15 focus:border-brand-500 transition-all shadow-xs"
+            className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none hover:border-brand-300 focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-all shadow-xs cursor-pointer"
           >
             <option value="all">All Types</option>
             <option value="Course">Academic Courses</option>
@@ -693,7 +698,7 @@ export default function AssignmentsTasks() {
           <select
             value={filterShift}
             onChange={(e) => setFilterShift(e.target.value)}
-            className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none hover:border-brand-300 focus:ring-2 focus:ring-brand-500/15 focus:border-brand-500 transition-all shadow-xs"
+            className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none hover:border-brand-300 focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-all shadow-xs cursor-pointer"
           >
             <option value="all">All Shifts (ቀን & ማታ)</option>
             <option value="day">☀️ Day Only (ቀን ብቻ)</option>
@@ -832,6 +837,7 @@ export default function AssignmentsTasks() {
                               {/* Actions */}
                               <div className="flex items-center gap-1.5 pt-2 border-t border-slate-100">
                                 <button
+                                  type="button"
                                   onClick={() =>
                                     navigate(
                                       `/attendance?assignment_id=${item.id}`,
@@ -847,6 +853,7 @@ export default function AssignmentsTasks() {
                                   isAcademicAdmin ||
                                   isMezmurAdmin) && (
                                   <button
+                                    type="button"
                                     onClick={() =>
                                       handleDeleteSchedule(item.id)
                                     }
@@ -875,6 +882,7 @@ export default function AssignmentsTasks() {
             <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <button
+                  type="button"
                   onClick={() => {
                     const d = new Date(currentDate);
                     if (calendarView === "month") d.setMonth(d.getMonth() - 1);
@@ -888,12 +896,14 @@ export default function AssignmentsTasks() {
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
+                  type="button"
                   onClick={() => setCurrentDate(new Date())}
                   className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors"
                 >
                   Today
                 </button>
                 <button
+                  type="button"
                   onClick={() => {
                     const d = new Date(currentDate);
                     if (calendarView === "month") d.setMonth(d.getMonth() + 1);
@@ -919,6 +929,7 @@ export default function AssignmentsTasks() {
                 {["month", "week", "day"].map((v) => (
                   <button
                     key={v}
+                    type="button"
                     onClick={() => setCalendarView(v)}
                     className={`px-3 py-1.5 rounded-lg text-xs font-black uppercase tracking-wider transition-all ${
                       calendarView === v
@@ -1058,6 +1069,7 @@ export default function AssignmentsTasks() {
 
                     <div className="flex items-center gap-2 shrink-0">
                       <button
+                        type="button"
                         onClick={() =>
                           navigate(`/attendance?assignment_id=${item.id}`)
                         }
@@ -1088,8 +1100,8 @@ export default function AssignmentsTasks() {
 
       {/* ── CREATE NEW ENTRY MODAL ── */}
       {modalOpen && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-md flex items-center justify-center z-50 p-4 animate-[fade-in_0.2s_ease-out]">
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-slate-100">
+        <div className="ui-modal-backdrop">
+          <div className="ui-modal-panel max-w-2xl overflow-y-auto custom-scrollbar border border-slate-100">
             {/* Modal Header */}
             <div className="px-8 py-6 border-b border-slate-100 flex justify-between items-center bg-linear-to-r from-brand-900 via-brand-800 to-brand-950 text-white rounded-t-3xl sticky top-0 z-20">
               <div className="flex items-center gap-3">
@@ -1112,8 +1124,10 @@ export default function AssignmentsTasks() {
                 </div>
               </div>
               <button
+                type="button"
                 onClick={() => setModalOpen(false)}
                 className="p-2 hover:bg-white/10 rounded-xl transition-colors text-white/80 hover:text-white"
+                aria-label="Close dialog"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1123,7 +1137,7 @@ export default function AssignmentsTasks() {
               {/* Type selector (super_admin only) */}
               {isSuperAdmin && (
                 <div className="space-y-2">
-                  <label className="text-xs font-black text-slate-500 uppercase tracking-wider block">
+                  <label className="ui-label">
                     Assignment Type
                   </label>
                   <div className="grid grid-cols-2 gap-3">
@@ -1161,7 +1175,7 @@ export default function AssignmentsTasks() {
 
               {/* Schedule Pattern Selector: Periodic vs One-Time */}
               <div className="space-y-2">
-                <label className="text-xs font-black text-slate-500 uppercase tracking-wider block">
+                <label className="ui-label">
                   Schedule Pattern
                 </label>
                 <div className="grid grid-cols-2 gap-3 bg-slate-100 p-1.5 rounded-2xl">
@@ -1213,7 +1227,7 @@ export default function AssignmentsTasks() {
                 <div className="space-y-4 p-5 bg-slate-50 rounded-2xl border border-slate-200/80">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-slate-700">
+                      <label className="ui-label">
                         Target Section *
                       </label>
                       <select
@@ -1237,7 +1251,7 @@ export default function AssignmentsTasks() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-slate-700">
+                      <label className="ui-label">
                         Course / Subject *
                       </label>
                       <select
@@ -1262,7 +1276,7 @@ export default function AssignmentsTasks() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-700">
+                    <label className="ui-label">
                       Assigned Teacher *
                     </label>
                     <select
@@ -1289,7 +1303,7 @@ export default function AssignmentsTasks() {
                 <div className="space-y-4 p-5 bg-slate-50 rounded-2xl border border-slate-200/80">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-slate-700">
+                      <label className="ui-label">
                         Lead Trainer
                       </label>
                       <input
@@ -1307,7 +1321,7 @@ export default function AssignmentsTasks() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-slate-700">
+                      <label className="ui-label">
                         Target Section (Optional)
                       </label>
                       <select
@@ -1337,7 +1351,7 @@ export default function AssignmentsTasks() {
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {formData.recurrence_type === "periodic" ? (
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold text-slate-700">
+                      <label className="ui-label">
                         Day of Week *
                       </label>
                       <select
@@ -1373,7 +1387,7 @@ export default function AssignmentsTasks() {
                   )}
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-700">
+                    <label className="ui-label">
                       Start Time *
                     </label>
                     <input
@@ -1388,7 +1402,7 @@ export default function AssignmentsTasks() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-slate-700">
+                    <label className="ui-label">
                       End Time *
                     </label>
                     <input
@@ -1404,7 +1418,7 @@ export default function AssignmentsTasks() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-700">
+                  <label className="ui-label">
                     Venue / Classroom / Hall
                   </label>
                   <input
@@ -1459,7 +1473,7 @@ export default function AssignmentsTasks() {
 
       {/* ── End Semester Confirmation Modal ── */}
       {endSemesterModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in duration-200">
+        <div className="ui-modal-backdrop">
           <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
             <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto">
               <RefreshCcw className="w-6 h-6" />

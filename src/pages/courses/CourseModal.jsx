@@ -128,42 +128,44 @@ export default function CourseModal({ isOpen, onClose, course = null, onSuccess 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col">
-        <div className="flex items-center justify-between border-b border-slate-100 px-6 py-5">
-          <h2 className="text-xl font-bold text-slate-800">
+    <div className="ui-modal-backdrop">
+      <div className="ui-modal-panel max-w-3xl">
+        <div className="ui-modal-header">
+          <h2 className="ui-modal-title">
             {isEdit ? t("courses.editCourse") : t("courses.createCourse")}
           </h2>
-          <button onClick={onClose} className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-500 rounded-full transition-colors">
+          <button type="button" onClick={onClose} className="ui-modal-close" aria-label="Close dialog">
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
+        <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto px-6 py-5 space-y-6 custom-scrollbar">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="md:col-span-2">
-              <label className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1">{t("courses.fields.name")}</label>
+              <label htmlFor="course-name" className="ui-label">{t("courses.fields.name")}</label>
               <input
+                id="course-name"
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                className="w-full px-3 py-2 border border-slate-200 rounded-lg outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+                className="ui-input-soft"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1">{t("courses.fields.creditHour")}</label>
+              <label htmlFor="course-credit" className="ui-label">{t("courses.fields.creditHour")}</label>
               <input
+                id="course-credit"
                 type="number"
                 min={1}
                 value={creditHour}
                 onChange={(e) => setCreditHour(e.target.value)}
                 required
-                className="w-full px-3 py-2 border border-slate-200 rounded-lg outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20"
+                className="ui-input-soft"
               />
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-2">ሴሚስተር / Semesters</label>
+              <label className="ui-label mb-2">ሴሚስተር / Semesters</label>
               <div className="flex items-center gap-4 pt-1.5">
                 <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 cursor-pointer select-none bg-slate-50 hover:bg-slate-100 px-3 py-2 rounded-lg border border-slate-200 transition-colors">
                   <input
@@ -186,12 +188,13 @@ export default function CourseModal({ isOpen, onClose, course = null, onSuccess 
               </div>
             </div>
             <div className="md:col-span-2">
-              <label className="block text-xs font-bold text-slate-600 uppercase tracking-widest mb-1">{t("courses.fields.programType")}</label>
+              <label htmlFor="course-program-type" className="ui-label">{t("courses.fields.programType")}</label>
               <select
+                id="course-program-type"
                 value={programTypeName}
                 onChange={(e) => setProgramTypeName(e.target.value)}
                 required
-                className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl outline-none hover:border-brand-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 transition-all bg-white font-medium text-slate-800 shadow-xs"
+                className="ui-input"
               >
                 <option value="">{t("common.select")}…</option>
                 {programTypes.map((pt) => (
@@ -212,7 +215,7 @@ export default function CourseModal({ isOpen, onClose, course = null, onSuccess 
               <button
                 type="button"
                 onClick={addAssessment}
-                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-brand-700 bg-brand-50 border border-brand-200 rounded-lg hover:bg-brand-100"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-brand-700 bg-brand-50 border border-brand-200 rounded-xl hover:bg-brand-100 transition-colors cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 {t("courses.assessments.add")}
@@ -242,23 +245,26 @@ export default function CourseModal({ isOpen, onClose, course = null, onSuccess 
                       value={a.title}
                       required
                       placeholder={t("courses.assessments.titleField")}
+                      aria-label={t("courses.assessments.titleField")}
                       onChange={(e) => updateAssessment(idx, "title", e.target.value)}
-                      className="px-2 py-1.5 bg-white border border-slate-200 rounded-md text-sm"
+                      className="px-2.5 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/10 transition-all"
                     />
                     <input
                       type="text"
                       value={a.type}
                       placeholder={t("courses.assessments.typeField")}
+                      aria-label={t("courses.assessments.typeField")}
                       onChange={(e) => updateAssessment(idx, "type", e.target.value)}
-                      className="px-2 py-1.5 bg-white border border-slate-200 rounded-md text-sm"
+                      className="px-2.5 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/10 transition-all"
                     />
                     <input
                       type="number"
                       min={1}
                       value={a.max_score}
                       required
+                      aria-label={t("courses.assessments.maxScore")}
                       onChange={(e) => updateAssessment(idx, "max_score", e.target.value)}
-                      className="px-2 py-1.5 bg-white border border-slate-200 rounded-md text-sm"
+                      className="px-2.5 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/10 transition-all"
                     />
                     <input
                       type="number"
@@ -267,13 +273,15 @@ export default function CourseModal({ isOpen, onClose, course = null, onSuccess 
                       step="0.01"
                       value={a.weight}
                       required
+                      aria-label={t("courses.assessments.weight")}
                       onChange={(e) => updateAssessment(idx, "weight", e.target.value)}
-                      className="px-2 py-1.5 bg-white border border-slate-200 rounded-md text-sm"
+                      className="px-2.5 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/10 transition-all"
                     />
                     <button
                       type="button"
                       onClick={() => removeAssessment(idx)}
-                      className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-md"
+                      className="ui-btn-icon hover:text-red-600 hover:bg-red-50"
+                      aria-label={t("common.delete", "Delete")}
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -297,18 +305,18 @@ export default function CourseModal({ isOpen, onClose, course = null, onSuccess 
             </div>
           )}
 
-          <div className="flex justify-end gap-3 pt-2 border-t border-slate-100">
+          <div className="ui-modal-footer -mx-6 -mb-5 mt-4">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-sm font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50"
+              className="ui-btn-secondary"
             >
               {t("common.cancel")}
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2 text-sm font-bold text-white bg-gradient-to-r from-brand-600 to-brand-500 rounded-lg shadow disabled:opacity-50"
+              className="ui-btn-primary"
             >
               {submitting ? t("common.saving") : t("common.save")}
             </button>

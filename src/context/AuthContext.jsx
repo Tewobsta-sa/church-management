@@ -5,6 +5,7 @@ import { useFeedback } from "./FeedbackContext";
 const AuthContext = createContext();
 
 const ACTIVITY_KEY = "last_activity_at";
+const INIT_FLAG_KEY = "system_initialized";
 const INACTIVITY_LIMIT_MS = 10 * 60 * 1000; // 10 minutes
 
 const clearSession = () => {
@@ -24,8 +25,16 @@ export const useAuth = () => useContext(AuthContext);
 export const AuthProvider = ({ children }) => {
   const { alertAction } = useFeedback();
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [isInitialized, setIsInitialized] = useState(null); // null until API returns
+  // Once the backend has confirmed the system is initialized we persist that
+  // verdict so repeat visits don't block rendering on /system/status — the
+  // check still runs in the background and will redirect to /setup if the
+  // answer ever changes.
+  const [isInitialized, setIsInitialized] = useState(() =>
+    localStorage.getItem(INIT_FLAG_KEY) === "1" ? true : null,
+  );
+  const [loading, setLoading] = useState(
+    () => localStorage.getItem(INIT_FLAG_KEY) !== "1",
+  );
 
   // Fetch user from localStorage only if token exists
   const fetchUser = async () => {
@@ -45,21 +54,28 @@ export const AuthProvider = ({ children }) => {
   const checkSystemStatus = async () => {
     try {
       const res = await api.get("/system/status");
-      setIsInitialized(!res.data.needs_initialization);
+      const initialized = !res.data.needs_initialization;
+      setIsInitialized(initialized);
+      if (initialized) {
+        localStorage.setItem(INIT_FLAG_KEY, "1");
+      } else {
+        localStorage.removeItem(INIT_FLAG_KEY);
+      }
     } catch (e) {
       console.error("Failed to check system status", e);
       // Do not force setup on transient API/network failures.
       // Keep login accessible unless backend explicitly reports initialization is required.
-      setIsInitialized(true);
+      setIsInitialized((prev) => prev ?? true);
     }
   };
 
-  // Initialize auth context on app load
+  // Initialize auth context on app load. When a cached init verdict exists we
+  // don't block — the status check runs in the background and self-corrects.
   useEffect(() => {
     const init = async () => {
       try {
+        fetchUser();
         await checkSystemStatus();
-        await fetchUser();
       } catch (e) {
         console.error("Auth initialization failed", e);
       } finally {

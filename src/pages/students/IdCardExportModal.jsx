@@ -211,16 +211,16 @@ export default function IdCardExportModal({ isOpen, onClose, students = [] }) {
   };
 
   return (
-    <div className="fixed inset-0 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center z-50 p-3 sm:p-6 animate-[fade-in_0.2s_ease-out]">
-      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-6xl max-h-[94vh] flex flex-col overflow-hidden border border-slate-200">
+    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-[fade-in_0.2s_ease-out]">
+      <div className="ui-modal-panel max-w-6xl max-h-[94vh]">
         {/* Header Bar */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/80 gap-3">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between px-6 py-4 sm:py-5 border-b border-slate-100 bg-slate-50/70 gap-3 shrink-0">
           <div>
             <div className="flex items-center gap-2">
               <span className="p-1.5 rounded-lg bg-brand-50 text-brand-700">
                 <QrCode className="w-5 h-5 text-brand-600" />
               </span>
-              <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+              <h2 className="ui-modal-title">
                 የተማሪዎች መታወቂያ ካርድ ማተሚያ (ID Card Center)
               </h2>
             </div>
@@ -231,9 +231,10 @@ export default function IdCardExportModal({ isOpen, onClose, students = [] }) {
 
           <div className="flex items-center gap-2.5 self-end sm:self-auto">
             <button
+              type="button"
               onClick={handleDownloadPDF}
               disabled={downloading}
-              className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-brand-700 to-brand-600 hover:from-brand-600 hover:to-brand-500 text-white rounded-xl font-bold shadow-md shadow-brand-700/20 transition-all text-xs uppercase tracking-wider disabled:opacity-50"
+              className="ui-btn-primary text-xs uppercase tracking-wider"
             >
               {downloading ? (
                 <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
@@ -248,17 +249,20 @@ export default function IdCardExportModal({ isOpen, onClose, students = [] }) {
             </button>
 
             <button
+              type="button"
               onClick={handlePrint}
               disabled={printing}
-              className="flex items-center gap-2 px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-xs uppercase tracking-wider transition-all disabled:opacity-50"
+              className="ui-btn-secondary text-xs uppercase tracking-wider"
             >
               <Printer className="w-4 h-4" />
               {printing ? "Preparing..." : "Print"}
             </button>
 
             <button
+              type="button"
               onClick={onClose}
-              className="p-2 bg-slate-100 hover:bg-slate-200 text-slate-500 rounded-full transition-colors ml-1"
+              className="ui-modal-close ml-1"
+              aria-label="Close dialog"
             >
               <X className="w-5 h-5" />
             </button>
@@ -303,11 +307,11 @@ export default function IdCardExportModal({ isOpen, onClose, students = [] }) {
         {/* ID Cards Preview Container */}
         <div
           id="id-cards-print-section"
-          className="flex-1 overflow-y-auto p-6 custom-scrollbar bg-slate-100/70"
+          className="flex-1 overflow-y-auto px-4 sm:px-5 py-5 custom-scrollbar bg-slate-100/70"
         >
           <div
             ref={containerRef}
-            className="id-card-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto"
+            className="id-card-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-[1112px] mx-auto justify-items-center"
           >
             {students.slice(0, previewLimit).map((st) => (
               <IdCardItem
@@ -321,12 +325,13 @@ export default function IdCardExportModal({ isOpen, onClose, students = [] }) {
           {previewLimit < students.length && (
             <div className="flex justify-center mt-4">
               <button
+                type="button"
                 onClick={() =>
                   setPreviewLimit((c) =>
                     Math.min(c + PREVIEW_BATCH, students.length)
                   )
                 }
-                className="px-5 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 rounded-xl font-bold text-xs uppercase tracking-wider shadow-sm transition-all"
+                className="ui-btn-secondary text-xs uppercase tracking-wider"
               >
                 Show more ({students.length - previewLimit} remaining — all{" "}
                 {students.length} are included in the export)
@@ -360,13 +365,13 @@ export default function IdCardExportModal({ isOpen, onClose, students = [] }) {
                   width: "297mm",
                   height: "210mm",
                   boxSizing: "border-box",
-                  padding: "10mm 12mm",
+                  padding: "6mm",
                   backgroundColor: "#ffffff",
                   display: "grid",
-                  gridTemplateColumns: "repeat(3, 88mm)",
-                  gridTemplateRows: "repeat(3, 58mm)",
-                  columnGap: "4mm",
-                  rowGap: "6mm",
+                  gridTemplateColumns: "repeat(3, 93mm)",
+                  gridTemplateRows: "repeat(3, 64mm)",
+                  columnGap: "3mm",
+                  rowGap: "3mm",
                   justifyContent: "center",
                   alignContent: "center",
                 }}
@@ -390,8 +395,9 @@ export default function IdCardExportModal({ isOpen, onClose, students = [] }) {
             Showing <strong className="text-slate-800">{students.length}</strong> selected student ID card(s) across <strong className="text-slate-800">{chunkedPages.length}</strong> page(s) (9 IDs per page).
           </span>
           <button
+            type="button"
             onClick={onClose}
-            className="px-5 py-2 font-bold text-slate-600 hover:text-slate-900 rounded-xl hover:bg-slate-100 transition-colors"
+            className="ui-btn-ghost"
           >
             Close (ዝጋ)
           </button>
@@ -401,6 +407,17 @@ export default function IdCardExportModal({ isOpen, onClose, students = [] }) {
   );
 }
 
+function formatCardAddress(st) {
+  const addr = st?.address;
+  if (!addr) return "Addis Ababa";
+  const subcity = addr.subcity?.trim();
+  const woreda = (addr.woreda || addr.district || "").toString().trim();
+  if (subcity && woreda) return `${subcity}, W.${woreda}`;
+  if (subcity) return subcity;
+  if (woreda) return `${addr.city?.trim() || "Addis Ababa"}, W.${woreda}`;
+  return addr.city?.trim() || "Addis Ababa";
+}
+
 function IdCardItem({ st, theme, isExportMode = false }) {
   const isNight = Boolean(st.is_night);
   const [imgFailed, setImgFailed] = useState(false);
@@ -408,196 +425,190 @@ function IdCardItem({ st, theme, isExportMode = false }) {
   // Sparse payload keeps the QR modules large and easy to scan; the backend
   // resolves the raw student_id (e.g. "REG/001") directly.
   const qrValue = st.student_id || "";
+  const addressText = formatCardAddress(st);
+  const sectionText = st.section?.name || st.section_name || "Unassigned";
+  const phoneText = st.family_guardian_phone || st.phone_number || "N/A";
 
   return (
     <div
-      className={`id-card-item bg-white rounded-xl shadow-sm border-2 ${theme.borderClass} overflow-hidden flex flex-col relative select-none`}
-      style={
-        isExportMode
-          ? { width: "88mm", height: "58mm", margin: "0 auto", boxSizing: "border-box" }
-          : { width: "340px", height: "220px", margin: "0 auto" }
-      }
+      className={`id-card-item bg-white rounded-xl shadow-sm ${theme.borderClass} overflow-hidden flex flex-row relative select-none`}
+      style={{
+        width: "93mm",
+        height: "64mm",
+        borderStyle: "solid",
+        borderWidth: "1.5px",
+        boxSizing: "border-box",
+        margin: "0 auto",
+      }}
     >
-      {/* Top Banner */}
+      {/* Left White Panel: Centered 3×4 cm Photo (top) | ID + Logo beside Student Name & Grouped Details (bottom) */}
       <div
-        className={`bg-gradient-to-r ${theme.headerGradient} text-white ${
-          isExportMode ? "px-2 py-1" : "px-3 py-1.5"
-        } flex items-center justify-between border-b border-white/20`}
+        className="flex-1 min-w-0 h-full flex flex-col justify-between bg-white overflow-hidden"
+        style={{ padding: "1.6mm 2.2mm", boxSizing: "border-box" }}
       >
-        <div className="flex items-center gap-1.5 min-w-0">
+        {/* Top Row: Centered Standard 3×4 cm (30mm × 40mm) Photo Slot */}
+        <div className="flex items-center justify-center shrink-0">
           <div
-            className={`${
-              isExportMode ? "w-5 h-5 rounded" : "w-6 h-6 rounded-lg"
-            } bg-white p-0.5 flex items-center justify-center shadow-sm shrink-0`}
+            className="shrink-0 overflow-hidden rounded-md"
+            style={{ width: "30mm", height: "40mm", boxSizing: "border-box" }}
           >
-            <img
-              src="/logo.png"
-              alt="Logo"
-              className="w-full h-full object-contain"
-              onError={(e) => {
-                e.target.style.display = "none";
-              }}
-            />
-          </div>
-          <div className="min-w-0">
-            <h4
-              className={`${
-                isExportMode ? "text-[8px]" : "text-[10px]"
-              } font-black tracking-wide uppercase leading-tight truncate text-white`}
-            >
-              ጃቴ ቅ/ኪዳነ ምሕረት ፍ/ሰ/ሰ/ት/ቤት
-            </h4>
-            <p
-              className={`${
-                isExportMode ? "text-[6px]" : "text-[7px]"
-              } font-bold text-amber-200 uppercase tracking-wider leading-none truncate`}
-            >
-              Jate Kidane Mehret Fnote Semaetat S.S.
-            </p>
+            {st.picture_url && !imgFailed ? (
+              <img
+                src={st.picture_url}
+                alt={st.name}
+                loading={isExportMode ? "eager" : "lazy"}
+                className="w-full h-full object-cover rounded-md border border-slate-300 shadow-sm block"
+                crossOrigin="anonymous"
+                referrerPolicy="no-referrer"
+                onError={() => setImgFailed(true)}
+              />
+            ) : (
+              <div className="w-full h-full rounded-md bg-slate-50 border border-dashed border-slate-400 flex flex-col items-center justify-center text-slate-400 gap-1">
+                <span className="text-2xl font-black leading-none">
+                  {st.name?.charAt(0) || "S"}
+                </span>
+                <span className="text-[7.5px] font-bold uppercase tracking-wider text-slate-400 leading-none">
+                  3×4 cm
+                </span>
+              </div>
+            )}
           </div>
         </div>
 
-        <div className="flex items-center gap-1 shrink-0">
-          {isNight && (
+        {/* Bottom Block: ID above Logo (left) beside Name, Christian Name, Section, Address & Phone (right) */}
+        <div
+          className="border-t border-slate-200/90 flex items-center flex-1 min-h-0 overflow-hidden"
+          style={{ marginTop: "1.4mm", paddingTop: "1.2mm", gap: "2mm" }}
+        >
+          {/* Left: Student ID above School Logo */}
+          <div
+            className="shrink-0 flex flex-col items-center justify-center"
+            style={{ width: "14mm", gap: "0.9mm" }}
+          >
             <span
-              className={`${
-                isExportMode ? "text-[6.5px] px-1" : "text-[8px] px-1.5"
-              } py-0.5 rounded bg-amber-400 text-slate-950 font-black flex items-center gap-0.5 shadow-sm`}
+              className="w-full text-center rounded bg-slate-100 border border-slate-300/90 text-[6.8px] font-black text-slate-900 tracking-tight uppercase leading-tight break-all"
+              style={{ padding: "0.55mm 0.8mm", boxSizing: "border-box" }}
             >
-              <Moon className={isExportMode ? "w-2 h-2 fill-slate-950" : "w-2.5 h-2.5 fill-slate-950"} />
-              ማታ
+              {st.student_id || "—"}
             </span>
-          )}
-          <span
-            className={`${
-              isExportMode ? "text-[6.5px] px-1" : "text-[8px] px-1.5"
-            } font-extrabold py-0.5 rounded border ${theme.badgeBg}`}
-          >
-            {theme.categoryTitleAm}
-          </span>
-        </div>
-      </div>
-
-      {/* Card Main Body */}
-      <div className={`flex-1 ${isExportMode ? "p-2 gap-2" : "p-3 gap-3"} flex items-center bg-white`}>
-        {/* Photo & Student ID */}
-        <div className="shrink-0 flex flex-col items-center">
-          {st.picture_url && !imgFailed ? (
-            <img
-              src={st.picture_url}
-              alt={st.name}
-              loading={isExportMode ? "eager" : "lazy"}
-              className={`${
-                isExportMode ? "rounded-lg" : "rounded-xl"
-              } object-cover border border-slate-300 shadow-sm`}
-              style={
-                isExportMode
-                  ? { width: "18mm", height: "23mm" }
-                  : { width: "70px", height: "86px" }
-              }
-              crossOrigin="anonymous"
-              referrerPolicy="no-referrer"
-              onError={() => setImgFailed(true)}
-            />
-          ) : (
             <div
-              className={`${
-                isExportMode ? "rounded-lg text-sm" : "rounded-xl text-xl"
-              } bg-slate-100 border border-slate-300 flex flex-col items-center justify-center text-slate-400 font-black shadow-inner`}
-              style={
-                isExportMode
-                  ? { width: "18mm", height: "23mm" }
-                  : { width: "70px", height: "86px" }
-              }
+              className="rounded-full bg-white p-0.5 border border-slate-200 shadow-sm flex items-center justify-center shrink-0"
+              style={{ width: "9.5mm", height: "9.5mm" }}
             >
-              {st.name?.charAt(0) || "S"}
+              <img
+                src="/logo.png"
+                alt="Logo"
+                className="w-full h-full object-contain"
+                onError={(e) => {
+                  e.target.style.display = "none";
+                }}
+              />
             </div>
-          )}
-          <span
-            className={`${
-              isExportMode ? "text-[7px]" : "text-[8.5px]"
-            } font-black text-slate-900 tracking-wider uppercase mt-1 truncate max-w-[18mm]`}
-          >
-            {st.student_id}
-          </span>
-        </div>
+          </div>
 
-        {/* Details Column */}
-        <div className="flex-1 min-w-0 space-y-0.5">
-          <div>
-            <h3
-              className={`${
-                isExportMode ? "text-[8.5px]" : "text-xs"
-              } font-black text-slate-900 leading-snug truncate`}
-            >
+          {/* Right: Name, Christian Name & Grouped Section/Address/Phone */}
+          <div className="flex-1 min-w-0 flex flex-col justify-center overflow-hidden">
+            <h3 className="text-[9.5px] font-black text-slate-900 leading-[1.2] truncate min-w-0">
               {st.name}
             </h3>
             {st.christian_name && (
-              <p
-                className={`${
-                  isExportMode ? "text-[7px]" : "text-[9.5px]"
-                } font-bold text-brand-700 truncate`}
-              >
+              <p className="text-[7.5px] font-bold text-brand-700 leading-[1.18] truncate">
                 {st.christian_name}
               </p>
             )}
+            <div className="text-[7.5px] leading-[1.25] text-slate-800 space-y-[0.35mm] mt-[0.55mm] min-w-0">
+              <div className="flex items-baseline min-w-0">
+                <span
+                  className="font-bold text-slate-400 text-[6.5px] shrink-0"
+                  style={{ width: "8mm" }}
+                >
+                  ክፍል:
+                </span>
+                <span className="font-bold text-slate-900 truncate flex-1 min-w-0">
+                  {sectionText}
+                </span>
+              </div>
+              <div className="flex items-baseline min-w-0">
+                <span
+                  className="font-bold text-slate-400 text-[6.5px] shrink-0"
+                  style={{ width: "8mm" }}
+                >
+                  አድራሻ:
+                </span>
+                <span className="font-semibold text-slate-800 truncate flex-1 min-w-0">
+                  {addressText}
+                </span>
+              </div>
+              <div className="flex items-baseline min-w-0">
+                <span
+                  className="font-bold text-slate-400 text-[6.5px] shrink-0"
+                  style={{ width: "8mm" }}
+                >
+                  ስልክ:
+                </span>
+                <span className="font-semibold text-slate-800 tabular-nums whitespace-nowrap flex-1 min-w-0">
+                  {phoneText}
+                </span>
+              </div>
+            </div>
           </div>
-
-          <div
-            className={`pt-1 border-t border-slate-100 ${
-              isExportMode ? "text-[6.5px]" : "text-[9px]"
-            } space-y-0.5 text-slate-600`}
-          >
-            <p className="truncate">
-              <span className="font-bold text-slate-400 uppercase text-[6px] mr-1">ክፍል:</span>
-              <span className="font-bold text-slate-800">
-                {st.section?.name || st.section_name || "Unassigned"}
-              </span>
-            </p>
-            <p className="truncate">
-              <span className="font-bold text-slate-400 uppercase text-[6px] mr-1">አድራሻ:</span>
-              <span>
-                {st.address?.subcity
-                  ? `${st.address.subcity}, W.${st.address.woreda || ""}`
-                  : "Addis Ababa"}
-              </span>
-            </p>
-            <p className="truncate">
-              <span className="font-bold text-slate-400 uppercase text-[6px] mr-1">ስልክ:</span>
-              <span>{st.family_guardian_phone || st.phone_number || "N/A"}</span>
-            </p>
-          </div>
-        </div>
-
-        {/* QR Code — large enough for reliable phone scanning at print size;
-            marginSize adds the required quiet zone around the modules. */}
-        <div className="shrink-0 flex flex-col items-center bg-white p-1 rounded-xl border border-slate-200">
-          <QRCodeCanvas
-            value={qrValue}
-            size={isExportMode ? 88 : 112}
-            level="H"
-            marginSize={2}
-            bgColor="#ffffff"
-            fgColor="#0f172a"
-          />
-          <span
-            className={`${
-              isExportMode ? "text-[5.5px]" : "text-[6.5px]"
-            } font-black text-slate-400 uppercase mt-0.5 tracking-wider`}
-          >
-            SCAN ME
-          </span>
         </div>
       </div>
 
-      {/* Card Bottom Strip */}
+      {/* Right Colored Panel: Category/Night Badges + Giant 30mm Black-on-White QR + Year */}
       <div
-        className={`bg-slate-50 ${
-          isExportMode ? "px-2 py-0.5 text-[6px]" : "px-3 py-1 text-[7.5px]"
-        } border-t border-slate-100 flex justify-between items-center text-slate-400 font-bold uppercase`}
+        className={`bg-gradient-to-b ${theme.headerGradient} text-white shrink-0 h-full flex flex-col items-center justify-between overflow-hidden`}
+        style={{ width: "36mm", padding: "2.2mm 1.8mm", boxSizing: "border-box" }}
       >
-        <span className="truncate">ፍኖተ ሰማዕታት ሰንበት ት/ቤት</span>
-        <span className="shrink-0 text-slate-500">{toEthiopianDate().year} E.C.</span>
+        {/* Top Badges */}
+        <div className="w-full flex flex-col items-center gap-1 shrink-0">
+          <span
+            className={`text-[7px] px-1.5 py-0.5 font-extrabold rounded border leading-none whitespace-nowrap ${theme.badgeBg}`}
+          >
+            {theme.categoryTitleAm}
+          </span>
+          {isNight && (
+            <span className="text-[6.8px] px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 font-black flex items-center gap-0.5 shadow-sm leading-none whitespace-nowrap">
+              <Moon className="w-2.5 h-2.5 fill-slate-950 shrink-0" />
+              ማታ
+            </span>
+          )}
+        </div>
+
+        {/* Giant High-Contrast QR Code (30mm × 30mm, level M, 2-module quiet zone ≈ 1.2mm dots) */}
+        <div className="flex-1 flex items-center justify-center w-full">
+          <div
+            className="bg-white rounded-lg shadow-sm"
+            style={{ padding: "1mm" }}
+          >
+            <QRCodeCanvas
+              value={qrValue}
+              size={256}
+              level="M"
+              marginSize={2}
+              bgColor="#ffffff"
+              fgColor="#000000"
+              style={{
+                width: "30mm",
+                height: "30mm",
+                display: "block",
+                imageRendering: "pixelated",
+              }}
+            />
+          </div>
+        </div>
+
+        {/* Bottom Footer — aligned uniformly across every card */}
+        <div className="w-full text-center shrink-0 space-y-0.5">
+          <p className="text-[6.2px] font-bold text-white/90 leading-[1.25] text-center">
+            ጃቴ መ/ሕ/ቅ ኪዳነ ምሕረት ቤ/ክ
+            <br />
+            ፍኖተ ሰማዕታት ሰንበት ትምህርት ቤት
+          </p>
+          <p className="text-[7.5px] font-black text-amber-200 uppercase leading-none tabular-nums whitespace-nowrap">
+            {toEthiopianDate().year} E.C.
+          </p>
+        </div>
       </div>
     </div>
   );

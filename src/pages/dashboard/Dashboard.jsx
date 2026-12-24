@@ -82,8 +82,9 @@ export default function Dashboard() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-brand-600"></div>
+      <div className="flex flex-col items-center justify-center min-h-[60vh] gap-3">
+        <div className="animate-spin rounded-full h-10 w-10 border-4 border-brand-200 border-t-brand-600"></div>
+        <p className="text-sm font-medium text-slate-500">Loading dashboard...</p>
       </div>
     );
   }
@@ -296,8 +297,16 @@ export default function Dashboard() {
         {kpis.map((kpi) => (
           <div
             key={kpi.label}
+            role="button"
+            tabIndex={0}
             onClick={() => navigate(kpi.link)}
-            className="glass-panel p-5 cursor-pointer group hover:border-brand-300 hover:-translate-y-0.5 transition-all active:scale-[0.98]"
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                navigate(kpi.link);
+              }
+            }}
+            className="glass-panel p-5 cursor-pointer group hover:border-brand-300 hover:-translate-y-0.5 transition-all active:scale-[0.98] focus:outline-none focus:ring-4 focus:ring-brand-500/15"
           >
             <div className="flex justify-between items-start mb-4">
               <div
@@ -344,8 +353,16 @@ export default function Dashboard() {
 
       {/* ── Promotion pipeline ───────────────────────────────────── */}
       <div
+        role="button"
+        tabIndex={0}
         onClick={() => navigate("/promotions")}
-        className="glass-panel p-6 cursor-pointer group hover:border-brand-300 transition-all"
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            navigate("/promotions");
+          }
+        }}
+        className="glass-panel p-6 cursor-pointer group hover:border-brand-300 transition-all focus:outline-none focus:ring-4 focus:ring-brand-500/15"
       >
         <div className="flex justify-between items-center mb-5">
           <h3 className="font-black text-slate-800 uppercase tracking-widest text-xs flex items-center gap-2">

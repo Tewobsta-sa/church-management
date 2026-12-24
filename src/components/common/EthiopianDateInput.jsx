@@ -129,7 +129,7 @@ export default function EthiopianDateInput({
 
   return (
     <div ref={wrapperRef} className="relative">
-      <label className="text-xs font-bold text-slate-500 tracking-wide uppercase">
+      <label className="ui-label">
         {label} {required && <span className="text-red-500">*</span>}
       </label>
       <button

@@ -587,10 +587,11 @@ export default function StudentPromotion() {
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
+              aria-label="Search candidates"
               placeholder="በስም ወይም መለያ ፈልግ..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 text-xs font-bold rounded-xl border border-slate-200 bg-white/80 focus:ring-2 focus:ring-brand-500 focus:outline-none transition-all placeholder:text-slate-400"
+              className="ui-input pl-10 text-xs font-bold"
             />
           </div>
 
@@ -602,7 +603,8 @@ export default function StudentPromotion() {
             <select
               value={selectedSection}
               onChange={(e) => setSelectedSection(e.target.value)}
-              className="text-xs font-bold py-2.5 px-3 rounded-xl border border-slate-200 bg-white/90 focus:ring-2 focus:ring-brand-500 focus:outline-none hover:border-brand-400 transition-all shadow-xs"
+              aria-label="Section filter"
+              className="text-xs font-bold py-2.5 px-3 rounded-xl border border-slate-200 bg-white/90 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 hover:border-brand-400 transition-all shadow-xs cursor-pointer"
             >
               <option value="all">ሁሉም ክፍሎች (All Sections)</option>
               {sections.map((s) => (
@@ -621,7 +623,8 @@ export default function StudentPromotion() {
             <select
               value={minGradeFilter}
               onChange={(e) => setMinGradeFilter(e.target.value)}
-              className="text-xs font-bold py-2.5 px-3 rounded-xl border border-slate-200 bg-white/90 focus:ring-2 focus:ring-brand-500 focus:outline-none text-slate-700 hover:border-brand-400 transition-all shadow-xs"
+              aria-label="Grade filter"
+              className="text-xs font-bold py-2.5 px-3 rounded-xl border border-slate-200 bg-white/90 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 text-slate-700 hover:border-brand-400 transition-all shadow-xs cursor-pointer"
             >
               <option value="all">ሁሉም ውጤት (All Grades)</option>
               <option value="75">⭐ ከፍተኛ / Distinction (≥ 75%)</option>
@@ -638,7 +641,8 @@ export default function StudentPromotion() {
             <select
               value={minAttendanceFilter}
               onChange={(e) => setMinAttendanceFilter(e.target.value)}
-              className="text-xs font-bold py-2.5 px-3 rounded-xl border border-slate-200 bg-white/90 focus:ring-2 focus:ring-brand-500 focus:outline-none text-slate-700 hover:border-brand-400 transition-all shadow-xs"
+              aria-label="Attendance filter"
+              className="text-xs font-bold py-2.5 px-3 rounded-xl border border-slate-200 bg-white/90 outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/10 text-slate-700 hover:border-brand-400 transition-all shadow-xs cursor-pointer"
             >
               <option value="all">ሁሉም መገኘት (All Attendance)</option>
               <option value="80">🟢 ከፍተኛ መገኘት (≥ 80%)</option>
@@ -725,9 +729,9 @@ export default function StudentPromotion() {
       {/* Main Candidate Table */}
       <div className="glass-panel rounded-3xl overflow-hidden border border-slate-200/80 shadow-glass">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
+          <table className="ui-table w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50/80 border-b border-slate-200/80 text-slate-500 text-[11px] uppercase tracking-wider font-black">
+              <tr className="ui-table-head">
                 {activeTab !== "history" && (
                   <th className="px-5 py-4 w-12 text-center">
                     <button
@@ -1025,8 +1029,8 @@ export default function StudentPromotion() {
 
       {/* MODAL 1: Interactive Academic Grades Breakdown */}
       {activeGradeStudent && (
-        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-hidden flex flex-col shadow-2xl border border-slate-100 animate-scale-in">
+        <div className="ui-modal-backdrop">
+          <div className="ui-modal-panel max-w-2xl max-h-[85vh]">
             {/* Header */}
             <div className="p-6 bg-gradient-to-r from-brand-950 via-brand-900 to-slate-900 text-white flex justify-between items-start">
               <div>
@@ -1111,7 +1115,7 @@ export default function StudentPromotion() {
 
                       {/* Assessments Table */}
                       <div className="overflow-x-auto">
-                        <table className="w-full text-left text-xs">
+                        <table className="ui-table w-full text-left text-xs">
                           <thead>
                             <tr className="text-slate-400 font-bold border-b border-slate-100">
                               <th className="py-1.5">ግምገማ (Assessment)</th>
@@ -1150,10 +1154,11 @@ export default function StudentPromotion() {
               </div>
             </div>
 
-            <div className="p-4 bg-slate-50 border-t border-slate-100 flex justify-end">
+            <div className="ui-modal-footer">
               <button
+                type="button"
                 onClick={() => setActiveGradeStudent(null)}
-                className="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl transition-all"
+                className="ui-btn-secondary text-xs"
               >
                 ዝጋ (Close)
               </button>
@@ -1164,8 +1169,8 @@ export default function StudentPromotion() {
 
       {/* MODAL 2: Interactive Attendance Breakdown */}
       {activeAttendanceStudent && (
-        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-hidden flex flex-col shadow-2xl border border-slate-100 animate-scale-in">
+        <div className="ui-modal-backdrop">
+          <div className="ui-modal-panel max-w-2xl max-h-[85vh]">
             {/* Header */}
             <div className="p-6 bg-gradient-to-r from-slate-950 via-slate-900 to-brand-950 text-white flex justify-between items-start">
               <div>
@@ -1317,10 +1322,11 @@ export default function StudentPromotion() {
               </div>
             </div>
 
-            <div className="p-4 bg-slate-50 border-t border-slate-100 flex justify-end">
+            <div className="ui-modal-footer">
               <button
+                type="button"
                 onClick={() => setActiveAttendanceStudent(null)}
-                className="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl transition-all"
+                className="ui-btn-secondary text-xs"
               >
                 ዝጋ (Close)
               </button>
@@ -1331,8 +1337,8 @@ export default function StudentPromotion() {
 
       {/* MODAL 3: Tmhrt Nomination Modal */}
       {isNominateModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100 animate-scale-in">
+        <div className="ui-modal-backdrop">
+          <div className="ui-modal-panel max-w-lg">
             <div className="p-6 bg-gradient-to-r from-brand-950 to-slate-950 text-white">
               <h3 className="text-xl font-black flex items-center gap-2">
                 <Award className="w-5 h-5 text-gold-400" />
@@ -1383,17 +1389,19 @@ export default function StudentPromotion() {
               </div>
             </div>
 
-            <div className="p-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+            <div className="ui-modal-footer">
               <button
+                type="button"
                 onClick={() => setIsNominateModalOpen(false)}
-                className="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-200 rounded-xl transition-colors"
+                className="ui-btn-secondary text-xs"
               >
                 ይቅር (Cancel)
               </button>
               <button
+                type="button"
                 onClick={handleConfirmNomination}
                 disabled={actionLoading}
-                className="px-6 py-2.5 bg-gradient-to-r from-brand-700 to-brand-600 hover:from-brand-600 hover:to-brand-500 text-white font-black text-xs rounded-xl shadow-md transition-all disabled:opacity-50"
+                className="ui-btn-primary text-xs"
               >
                 {actionLoading
                   ? "እየተላከ ነው..."
@@ -1406,8 +1414,8 @@ export default function StudentPromotion() {
 
       {/* MODAL 3.5: Ye Sew Habt Endorsement Modal */}
       {isEndorseModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100 animate-scale-in">
+        <div className="ui-modal-backdrop">
+          <div className="ui-modal-panel max-w-lg">
             <div className="p-6 bg-gradient-to-r from-amber-700 via-amber-800 to-slate-950 text-white">
               <h3 className="text-xl font-black flex items-center gap-2">
                 <ShieldCheck className="w-5 h-5 text-amber-300" />
@@ -1438,17 +1446,19 @@ export default function StudentPromotion() {
               </div>
             </div>
 
-            <div className="p-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+            <div className="ui-modal-footer">
               <button
+                type="button"
                 onClick={() => setIsEndorseModalOpen(false)}
-                className="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-200 rounded-xl transition-colors"
+                className="ui-btn-secondary text-xs"
               >
                 ይቅር (Cancel)
               </button>
               <button
+                type="button"
                 onClick={handleEndorsePromotion}
                 disabled={actionLoading}
-                className="px-6 py-2.5 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-white font-black text-xs rounded-xl shadow-md transition-all disabled:opacity-50"
+                className="inline-flex items-center justify-center px-6 py-2.5 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-white font-black text-xs rounded-xl shadow-md transition-all disabled:opacity-50 cursor-pointer"
               >
                 {actionLoading
                   ? "እየተላከ ነው..."
@@ -1461,8 +1471,8 @@ export default function StudentPromotion() {
 
       {/* MODAL 4: Ye Sew Habt Return / Rejection Modal */}
       {isRejectModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100 animate-scale-in">
+        <div className="ui-modal-backdrop">
+          <div className="ui-modal-panel max-w-lg">
             <div className="p-6 bg-gradient-to-r from-rose-950 to-slate-950 text-white">
               <h3 className="text-xl font-black flex items-center gap-2">
                 <RotateCcw className="w-5 h-5 text-rose-400" />
@@ -1488,17 +1498,19 @@ export default function StudentPromotion() {
               </div>
             </div>
 
-            <div className="p-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+            <div className="ui-modal-footer">
               <button
+                type="button"
                 onClick={() => setIsRejectModalOpen(false)}
-                className="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-200 rounded-xl transition-colors"
+                className="ui-btn-secondary text-xs"
               >
                 ይቅር (Cancel)
               </button>
               <button
+                type="button"
                 onClick={handleConfirmReject}
                 disabled={actionLoading || !rejectReason.trim()}
-                className="px-6 py-2.5 bg-rose-700 hover:bg-rose-600 text-white font-black text-xs rounded-xl shadow-md transition-all disabled:opacity-50"
+                className="inline-flex items-center justify-center px-6 py-2.5 bg-rose-700 hover:bg-rose-600 text-white font-black text-xs rounded-xl shadow-md transition-all disabled:opacity-50 cursor-pointer"
               >
                 {actionLoading ? "እየተላከ ነው..." : "መልስ (Return to Tmhrt)"}
               </button>
@@ -1509,8 +1521,8 @@ export default function StudentPromotion() {
 
       {/* MODAL 5: Full Note / Return Reason Viewer */}
       {activeNotesStudent && (
-        <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100 animate-scale-in">
+        <div className="ui-modal-backdrop">
+          <div className="ui-modal-panel max-w-lg">
             <div className="p-6 bg-gradient-to-r from-slate-900 to-slate-950 text-white">
               <h3 className="text-xl font-black flex items-center gap-2">
                 <FileText className="w-5 h-5 text-gold-400" />
@@ -1560,10 +1572,11 @@ export default function StudentPromotion() {
               </div>
             </div>
 
-            <div className="p-4 bg-slate-50 border-t border-slate-100 flex justify-end">
+            <div className="ui-modal-footer">
               <button
+                type="button"
                 onClick={() => setActiveNotesStudent(null)}
-                className="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl transition-all"
+                className="ui-btn-secondary text-xs"
               >
                 ዝጋ (Close)
               </button>

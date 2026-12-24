@@ -142,16 +142,16 @@ export default function ReportsHub() {
   ];
 
   const selectCls =
-    "px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none hover:border-brand-400 focus:ring-2 focus:ring-brand-500/15 focus:border-brand-500 transition-all shadow-xs";
+    "px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 outline-none hover:border-brand-400 focus:ring-4 focus:ring-brand-500/10 focus:border-brand-500 transition-all shadow-xs cursor-pointer";
 
   return (
     <div className="space-y-8 animate-[fade-in_0.4s_ease-out]">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div className="ui-page-header">
         <div>
-          <h1 className="text-3xl font-extrabold text-slate-800 tracking-tight">
+          <h1 className="ui-page-title">
             Reports & Exports
           </h1>
-          <p className="text-slate-500 font-medium mt-1 uppercase text-xs tracking-widest">
+          <p className="ui-page-subtitle uppercase text-xs tracking-widest">
             Generate archival data, administrative spreadsheets, and printable PDF documents
           </p>
         </div>
@@ -179,6 +179,7 @@ export default function ReportsHub() {
 
         <div className="relative z-10 flex-shrink-0">
           <button
+            type="button"
             onClick={() => setBulkModalOpen(true)}
             className="flex items-center gap-3 px-6 py-4 bg-brand-500 hover:bg-brand-600 text-white rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-brand-900/50 hover:scale-105 transition-all cursor-pointer"
           >
@@ -319,9 +320,10 @@ export default function ReportsHub() {
             </div>
 
             <button
+              type="button"
               onClick={() => handleExport(report.id)}
               disabled={loading === report.id}
-              className={`w-full flex items-center justify-center gap-3 py-4 rounded-3xl font-black uppercase tracking-[0.2em] text-[10px] transition-all ${
+              className={`w-full flex items-center justify-center gap-3 py-4 rounded-3xl font-black uppercase tracking-[0.2em] text-[10px] transition-all cursor-pointer ${
                 loading === report.id
                   ? "bg-slate-100 text-slate-400"
                   : "bg-slate-900 text-white hover:bg-brand-600 shadow-xl shadow-slate-200"

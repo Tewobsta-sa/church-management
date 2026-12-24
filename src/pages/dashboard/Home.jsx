@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import {
   Users,
@@ -20,12 +21,12 @@ export default function Home() {
   const isTeacher = hasRole("teacher");
 
   return (
-    <div>
-      <div className="mb-8">
-        <h1 className="text-2xl md:text-3xl font-bold text-gray-900">
+    <div className="space-y-6">
+      <div>
+        <h1 className="ui-page-title">
           Welcome back, {user?.name?.split(" ")[0] || "User"}
         </h1>
-        <p className="mt-1 text-gray-600">
+        <p className="ui-page-subtitle">
           {isOfficeAdmin
             ? "Office Administrator"
             : isTeacher
@@ -101,19 +102,19 @@ function QuickCard({ icon: Icon, title, description, color, link }) {
   };
 
   return (
-    <a
-      href={link}
-      className={`block p-6 border rounded-xl transition-all hover:shadow-md hover:-translate-y-1 ${colors[color]}`}
+    <Link
+      to={link}
+      className={`glass-panel block p-6 border transition-all hover:shadow-md hover:-translate-y-1 ${colors[color]}`}
     >
       <div className="flex items-center gap-4 mb-4">
         <div
-          className={`p-3 rounded-lg ${colors[color].split(" ")[0]} bg-opacity-40`}
+          className={`p-3 rounded-xl ${colors[color].split(" ")[0]}/60`}
         >
           <Icon className="h-7 w-7" />
         </div>
-        <h3 className="font-semibold text-lg">{title}</h3>
+        <h3 className="font-bold text-lg">{title}</h3>
       </div>
       <p className="text-sm opacity-90">{description}</p>
-    </a>
+    </Link>
   );
 }
